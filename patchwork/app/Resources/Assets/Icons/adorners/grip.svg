@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Original artwork authored for EIAIO. Public domain / CC0, free to use, modify and redistribute. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14">
+  <rect x="0.5" y="0.5" width="13" height="13" rx="2" fill="#00BFFF" stroke="#FFFFFF" stroke-width="1"/>
+  <path d="M7 2.5v9M2.5 7h9M7 2.5l-1.5 1.5M7 2.5l1.5 1.5M7 11.5l-1.5-1.5M7 11.5l1.5-1.5M2.5 7l1.5-1.5M2.5 7l1.5 1.5M11.5 7l-1.5-1.5M11.5 7l-1.5 1.5" fill="none" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,170 @@
+{
+  "$description": "Skin refresh (2026-11-04): the Amber house Skin, Dark Mode. Neutral dark surfaces, borders and text; EIAIO Amber kept as the one accent. References Primitive names only.",
+  "color": {
+    "$type": "color",
+    "action": {
+      "primary": {
+        "$value": "{primitive.color.amber.500}"
+      }
+    },
+    "on-action": {
+      "primary": {
+        "$value": "{primitive.color.neutral.950}"
+      }
+    },
+    "border": {
+      "action": {
+        "$value": "{primitive.color.amber.400}"
+      },
+      "subtle": {
+        "$value": "{primitive.color.neutral.700}"
+      },
+      "divider": {
+        "$value": "{primitive.color.neutral.800}"
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "{primitive.color.neutral.50}"
+      },
+      "secondary": {
+        "$value": "{primitive.color.neutral.400}"
+      }
+    },
+    "surface": {
+      "default": {
+        "$value": "{primitive.color.neutral.900}"
+      },
+      "muted": {
+        "$value": "{primitive.color.neutral.800}"
+      }
+    },
+    "accent": {
+      "$description": "Manager accents, one per Manager by its permanent id. Skin refresh: plain dark surfaces with plain text, so panels read as one family.",
+      "1": {
+        "surface": {
+          "$value": "{primitive.color.neutral.900}"
+        },
+        "text": {
+          "$value": "{primitive.color.neutral.50}"
+        }
+      },
+      "2": {
+        "surface": {
+          "$value": "{primitive.color.neutral.900}"
+        },
+        "text": {
+          "$value": "{primitive.color.neutral.50}"
+        }
+      },
+      "3": {
+        "surface": {
+          "$value": "{primitive.color.neutral.900}"
+        },
+        "text": {
+          "$value": "{primitive.color.neutral.50}"
+        }
+      },
+      "4": {
+        "surface": {
+          "$value": "{primitive.color.neutral.900}"
+        },
+        "text": {
+          "$value": "{primitive.color.neutral.50}"
+        }
+      },
+      "5": {
+        "surface": {
+          "$value": "{primitive.color.neutral.900}"
+        },
+        "text": {
+          "$value": "{primitive.color.neutral.50}"
+        }
+      },
+      "6": {
+        "surface": {
+          "$value": "{primitive.color.neutral.900}"
+        },
+        "text": {
+          "$value": "{primitive.color.neutral.50}"
+        }
+      }
+    },
+    "status": {
+      "error": {
+        "$value": "{primitive.color.rose.300}"
+      },
+      "warning": {
+        "$value": "{primitive.color.amber.300}"
+      },
+      "success": {
+        "$value": "{primitive.color.green.300}"
+      }
+    }
+  },
+  "weight": {
+    "$type": "fontWeight",
+    "emphasis": {
+      "$value": "{primitive.fontWeight.bold}"
+    },
+    "regular": {
+      "$value": "{primitive.fontWeight.regular}"
+    },
+    "heading": {
+      "$value": "{primitive.fontWeight.semibold}",
+      "$description": "Headings and panel titles: lighter than bold."
+    }
+  },
+  "border": {
+    "$type": "dimension",
+    "thick": {
+      "$value": "{primitive.dimension.2}"
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "gap": {
+      "$value": "{primitive.space.4}",
+      "$description": "Between siblings in a stack."
+    },
+    "inset": {
+      "$value": "{primitive.space.12}"
+    },
+    "section": {
+      "$value": "{primitive.space.16}"
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "control": {
+      "$value": "{primitive.radius.4}",
+      "$description": "Buttons, text boxes and drop-downs: one quiet 4px corner everywhere."
+    }
+  },
+  "size": {
+    "text": {
+      "$type": "dimension",
+      "caption": {
+        "$value": "{primitive.fontSize.12}"
+      },
+      "body": {
+        "$value": "{primitive.fontSize.14}"
+      },
+      "subheading": {
+        "$value": "{primitive.fontSize.16}"
+      },
+      "heading": {
+        "$value": "{primitive.fontSize.18}"
+      },
+      "title": {
+        "$value": "{primitive.fontSize.24}"
+      }
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "body": {
+      "$value": "{primitive.fontFamily.sans}"
+    }
+  }
+}

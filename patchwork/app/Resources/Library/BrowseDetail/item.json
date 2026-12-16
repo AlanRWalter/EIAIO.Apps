@@ -1,0 +1,6 @@
+{
+  "title": "Browse & Detail",
+  "description": "Three columns: Categories on the left, the Items in the selected Category in the middle, and the selected Item's details on the right. Starts with sample records you can rename or replace on the Model tab.",
+  "kind": "App",
+  "order": 4
+}

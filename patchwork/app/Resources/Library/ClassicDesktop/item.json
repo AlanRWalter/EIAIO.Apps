@@ -1,0 +1,6 @@
+{
+  "title": "Classic Desktop",
+  "description": "A menu bar, a toolbar, a workspace and a status bar. File > Exit closes the app; New, Open and Save on the menu and the toolbar each post one message for you to wire.",
+  "kind": "App",
+  "order": 2
+}

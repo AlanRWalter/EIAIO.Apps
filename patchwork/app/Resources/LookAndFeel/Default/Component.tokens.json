@@ -1,0 +1,45 @@
+{
+  "$description": "Default Skin Component layer. Skins phase 1 (house look for every app): every app without its own Skin now uses this one, so it is a quiet, balanced standard look -- white buttons with dark text and a subtle border (icon-only buttons stay legible, since the house icons are blue), regular-weight labels, and inputs sharing one subtle border colour. The house blue is kept for accents (links, progress, focus). Skins phase 2 adds the scales: rounded corners on buttons and inputs, stack gaps from the spacing scale, and the heading style (Label.Heading*) that a Manager's Finder and Maintainer headers take. Skins phase 3 adds Manager accents (Manager.Accent1..6, one per Finder, picked by the Manager's permanent id) and quiet surfaces for Toolbar, StatusBar and MenuBar. Replaces Phase D's filled-blue bold buttons and bold labels, which crowded layouts once every app used them. References Semantic names only (Skin_Foundations_Spec.md §3 Decision 3).",
+  "Button": {
+    "Background": { "$type": "color", "$value": "{semantic.color.surface.default}" },
+    "Color": { "$type": "color", "$value": "{semantic.color.text.primary}" },
+    "BorderBrush": { "$type": "color", "$value": "{semantic.color.border.subtle}" },
+    "FontWeight": { "$type": "fontWeight", "$value": "{semantic.weight.regular}" },
+    "CornerRadius": { "$type": "dimension", "$value": "{semantic.radius.control}" }
+  },
+  "Label": {
+    "Color": { "$type": "color", "$value": "{semantic.color.text.primary}" },
+    "FontWeight": { "$type": "fontWeight", "$value": "{semantic.weight.regular}" },
+    "HeadingFontSize": { "$type": "dimension", "$value": "{semantic.size.text.heading}" },
+    "HeadingFontWeight": { "$type": "fontWeight", "$value": "{semantic.weight.emphasis}" }
+  },
+  "CheckBox": { "Color": { "$type": "color", "$value": "{semantic.color.text.primary}" } },
+  "RadioButton": { "Color": { "$type": "color", "$value": "{semantic.color.text.primary}" } },
+  "ComboBox": {
+    "BorderBrush": { "$type": "color", "$value": "{semantic.color.border.subtle}" },
+    "CornerRadius": { "$type": "dimension", "$value": "{semantic.radius.control}" }
+  },
+  "TextBox": { "CornerRadius": { "$type": "dimension", "$value": "{semantic.radius.control}" } },
+  "TextArea": { "CornerRadius": { "$type": "dimension", "$value": "{semantic.radius.control}" } },
+  "NumberBox": { "CornerRadius": { "$type": "dimension", "$value": "{semantic.radius.control}" } },
+  "PasswordBox": { "CornerRadius": { "$type": "dimension", "$value": "{semantic.radius.control}" } },
+  "StackPanel": { "Spacing": { "$type": "dimension", "$value": "{semantic.space.gap}" } },
+  "Stack": { "Spacing": { "$type": "dimension", "$value": "{semantic.space.gap}" } },
+  "Manager": {
+    "Accent1Background": { "$type": "color", "$value": "{semantic.color.accent.1.surface}" },
+    "Accent1Color": { "$type": "color", "$value": "{semantic.color.accent.1.text}" },
+    "Accent2Background": { "$type": "color", "$value": "{semantic.color.accent.2.surface}" },
+    "Accent2Color": { "$type": "color", "$value": "{semantic.color.accent.2.text}" },
+    "Accent3Background": { "$type": "color", "$value": "{semantic.color.accent.3.surface}" },
+    "Accent3Color": { "$type": "color", "$value": "{semantic.color.accent.3.text}" },
+    "Accent4Background": { "$type": "color", "$value": "{semantic.color.accent.4.surface}" },
+    "Accent4Color": { "$type": "color", "$value": "{semantic.color.accent.4.text}" },
+    "Accent5Background": { "$type": "color", "$value": "{semantic.color.accent.5.surface}" },
+    "Accent5Color": { "$type": "color", "$value": "{semantic.color.accent.5.text}" },
+    "Accent6Background": { "$type": "color", "$value": "{semantic.color.accent.6.surface}" },
+    "Accent6Color": { "$type": "color", "$value": "{semantic.color.accent.6.text}" }
+  },
+  "Toolbar": { "Spacing": { "$type": "dimension", "$value": "{semantic.space.gap}" }, "Background": { "$type": "color", "$value": "{semantic.color.surface.muted}" } },
+  "StatusBar": { "Background": { "$type": "color", "$value": "{semantic.color.surface.muted}" } },
+  "MenuBar": { "Background": { "$type": "color", "$value": "{semantic.color.surface.default}" }, "Color": { "$type": "color", "$value": "{semantic.color.text.primary}" } }
+}

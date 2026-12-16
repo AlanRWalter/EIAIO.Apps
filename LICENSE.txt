@@ -1,0 +1,18 @@
+EIAIO apps and EIAIO Runner - free-use licence
+
+Copyright (c) 2026 Alan R Walter. All rights reserved.
+
+You may download, install, use and share these published apps, free of charge,
+provided you share them unchanged and with this licence.
+
+You may not sell them, modify, decompile or reverse-engineer the EIAIO Runner,
+or remove this notice.
+
+The apps are provided "as is", without warranty of any kind. In no event shall the
+copyright holder be liable for any claim, damages or other liability arising from
+their use.
+
+"EIAIO" is used as the name of this framework and its apps.
+
+Open-source components included in the apps keep their own licences; see
+THIRD-PARTY-NOTICES.txt.

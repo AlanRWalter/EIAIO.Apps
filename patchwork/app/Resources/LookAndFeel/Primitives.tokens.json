@@ -1,0 +1,142 @@
+{
+  "$description": "Skin tract Phase D (TP-Skin-PhaseD-RealHousePaletteAndContent): the real, Alan-approved house Primitive ramp, superseding Phase C's placeholder content. Amber/Blue ramps computed from the two real seed hex values (#E1A100/#1E5EFF, exact full-channel RGB inversions of each other -- Skin_Foundations_Spec.md §3 Decision 6) via HSL math; Neutral is a standard gray scale. Presented to Alan as a live visual proposal (color swatches, worked Light/Dark preview) and approved verbatim ('I am happy with the colors as shown.'). Shared by every Skin and every Mode, per §4. Skins phase 3: green, teal, violet and rose ramps added (same lightness and saturation steps as blue, saturation x0.85), so the Default Skin has six accent hues for Managers.",
+  "color": {
+    "$type": "color",
+    "amber": {
+      "50": { "$value": "#F9F8F3" },
+      "100": { "$value": "#F4EEDF" },
+      "200": { "$value": "#F1DFB1" },
+      "300": { "$value": "#F4D076" },
+      "400": { "$value": "#FABF2C" },
+      "500": { "$value": "#F8B100" },
+      "600": { "$value": "#E1A100", "$description": "The seed color -- Skin_Foundations_Spec.md §3 Decision 6." },
+      "700": { "$value": "#B18003" },
+      "800": { "$value": "#825E05" },
+      "900": { "$value": "#574107" }
+    },
+    "blue": {
+      "50": { "$value": "#F6F7FB" },
+      "100": { "$value": "#E6EAF7" },
+      "200": { "$value": "#C2D0F4" },
+      "300": { "$value": "#93AFF6" },
+      "400": { "$value": "#5886FB" },
+      "500": { "$value": "#306BFF" },
+      "600": { "$value": "#1E5EFF", "$description": "The seed color -- Skin_Foundations_Spec.md §3 Decision 6." },
+      "700": { "$value": "#0342E1" },
+      "800": { "$value": "#0734A4" },
+      "900": { "$value": "#09266F" }
+    },
+    "green": {
+      "50": { "$value": "#F7FBF8" },
+      "100": { "$value": "#E7F6ED" },
+      "200": { "$value": "#C6F0D8" },
+      "300": { "$value": "#9BEFBE" },
+      "400": { "$value": "#36EA81" },
+      "500": { "$value": "#15EC6F" },
+      "600": { "$value": "#12E068" },
+      "700": { "$value": "#11B154" },
+      "800": { "$value": "#10813F" },
+      "900": { "$value": "#0E582D" }
+    },
+    "teal": {
+      "50": { "$value": "#F7FBFB" },
+      "100": { "$value": "#E7F6F6" },
+      "200": { "$value": "#C6F0F0" },
+      "300": { "$value": "#9BEFEF" },
+      "400": { "$value": "#36EAEA" },
+      "500": { "$value": "#15ECEC" },
+      "600": { "$value": "#12E0E0" },
+      "700": { "$value": "#11B1B1" },
+      "800": { "$value": "#108181" },
+      "900": { "$value": "#0E5858" }
+    },
+    "violet": {
+      "50": { "$value": "#F8F7FB" },
+      "100": { "$value": "#EDE7F6" },
+      "200": { "$value": "#D8C6F0" },
+      "300": { "$value": "#BE9BEF" },
+      "400": { "$value": "#9E64EF" },
+      "500": { "$value": "#893FEF" },
+      "600": { "$value": "#7F2FEE" },
+      "700": { "$value": "#6214D0" },
+      "800": { "$value": "#4A1398" },
+      "900": { "$value": "#351167" }
+    },
+    "rose": {
+      "50": { "$value": "#FBF7F8" },
+      "100": { "$value": "#F6E7EB" },
+      "200": { "$value": "#F0C6D0" },
+      "300": { "$value": "#EF9BB0" },
+      "400": { "$value": "#EF6487" },
+      "500": { "$value": "#EF3F6B" },
+      "600": { "$value": "#EE2F5F" },
+      "700": { "$value": "#D01443" },
+      "800": { "$value": "#981334" },
+      "900": { "$value": "#671126" }
+    },
+    "transparent": {
+      "$value": "#00000000"
+    },
+    "neutral": {
+      "0": { "$value": "#FFFFFF" },
+      "50": { "$value": "#FAFAFA" },
+      "100": { "$value": "#F5F5F5" },
+      "150": { "$value": "#EDEDED" },
+      "200": { "$value": "#DEDEDE" },
+      "300": { "$value": "#BFBFBF" },
+      "400": { "$value": "#9E9E9E" },
+      "500": { "$value": "#808080" },
+      "600": { "$value": "#616161" },
+      "700": { "$value": "#474747" },
+      "800": { "$value": "#2E2E2E" },
+      "900": { "$value": "#1C1C1C" },
+      "950": { "$value": "#121212" },
+      "1000": { "$value": "#000000" }
+    }
+  },
+  "fontWeight": {
+    "$type": "fontWeight",
+    "regular": { "$value": "Normal" },
+    "semibold": { "$value": "SemiBold" },
+    "bold": { "$value": "Bold" }
+  },
+  "dimension": {
+    "$type": "dimension",
+    "$description": "The one real dimension value real content needs today (Classic.NumberBox.BorderThickness). Spacing, radius and type sizes have their own scales below (Skins phase 2).",
+    "2": { "$value": "2" }
+  },
+  "space": {
+    "$type": "dimension",
+    "$description": "Skins phase 2: the house spacing scale, in device-independent pixels. Gaps between children, insets and section breaks come from here via the Semantic layer.",
+    "0": { "$value": "0" },
+    "2": { "$value": "2" },
+    "4": { "$value": "4" },
+    "8": { "$value": "8" },
+    "12": { "$value": "12" },
+    "16": { "$value": "16" },
+    "24": { "$value": "24" },
+    "32": { "$value": "32" }
+  },
+  "radius": {
+    "$type": "dimension",
+    "$description": "Skins phase 2: the house corner radius scale.",
+    "0": { "$value": "0" },
+    "2": { "$value": "2" },
+    "4": { "$value": "4" },
+    "8": { "$value": "8" }
+  },
+  "fontSize": {
+    "$type": "dimension",
+    "$description": "Skins phase 2: the house type scale (caption 12, body 14, subheading 16, heading 18, title 24).",
+    "12": { "$value": "12" },
+    "14": { "$value": "14" },
+    "16": { "$value": "16" },
+    "18": { "$value": "18" },
+    "24": { "$value": "24" }
+  },
+  "fontFamily": {
+    "$type": "fontFamily",
+    "$description": "Skins phase 2: one family list that looks right on every platform. Segoe UI on Windows, then Inter, Helvetica Neue (macOS) and Arial, with the platform sans-serif last.",
+    "sans": { "$value": "Segoe UI, Inter, Helvetica Neue, Arial, sans-serif" }
+  }
+}
