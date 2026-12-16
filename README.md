@@ -14,11 +14,10 @@ Open **https://alanrwalter.github.io/EIAIO.Apps/patchwork/** in Edge or Chrome.
 
 ## Desktop downloads (Windows)
 
-Go to **Releases** (right-hand side of this page), pick the newest release and
-download the zip for the app you want:
+Download the zip for the app you want (Windows 10/11, 64-bit):
 
-- `PictureLab-win-x64.zip`
-- `Patchwork-win-x64.zip`
+- [PictureLab-win-x64.zip](https://alanrwalter.github.io/EIAIO.Apps/downloads/PictureLab-win-x64.zip) (75 MB)
+- [Patchwork-win-x64.zip](https://alanrwalter.github.io/EIAIO.Apps/downloads/Patchwork-win-x64.zip) (68 MB)
 
 Unzip it into a folder of your own (for example Documents\EIAIO\PictureLab), open
 the folder and double-click the app. Nothing needs installing; .NET is included.
