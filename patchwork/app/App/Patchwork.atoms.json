@@ -640,18 +640,16 @@
 {"s": 60, "n": "target", "v": "ShowSizes"}
 {"d": 61, "t": "InvokeBehavior", "in": "b19682bdb", "at": 20}
 {"s": 61, "n": "target", "v": "MakeSquares"}
-{"d": 62, "t": "InvokeBehavior", "in": "b19682bdb", "at": 21}
-{"s": 62, "n": "target", "v": "ShowStamps"}
-{"d": 63, "t": "If", "in": "b19682bdb", "at": 22}
+{"d": 63, "t": "If", "in": "b19682bdb", "at": 21}
 {"s": 63, "n": "condition", "v": "Count(Bands) == 0 && GroundStarter != 'The picture on the Picture tab'"}
 {"d": 64, "t": "Then", "in": 63, "at": 0}
 {"d": 65, "t": "InvokeBehavior", "in": 64, "at": 0}
 {"s": 65, "n": "target", "v": "UseGroundStarter"}
-{"d": 66, "t": "InvokeBehavior", "in": "b19682bdb", "at": 23}
+{"d": 66, "t": "InvokeBehavior", "in": "b19682bdb", "at": 22}
 {"s": 66, "n": "target", "v": "NameBandColours"}
-{"d": 67, "t": "InvokeBehavior", "in": "b19682bdb", "at": 24}
+{"d": 67, "t": "InvokeBehavior", "in": "b19682bdb", "at": 23}
 {"s": 67, "n": "target", "v": "ForgetChosenBand"}
-{"d": 68, "t": "If", "in": "b19682bdb", "at": 25}
+{"d": 68, "t": "If", "in": "b19682bdb", "at": 24}
 {"s": 68, "n": "condition", "v": "Count(Snips) == 0 || Field(First(Settings), 'ShapeLibrary') != '2'"}
 {"d": 69, "t": "Then", "in": 68, "at": 0}
 {"d": 70, "t": "InvokeBehavior", "in": 69, "at": 0}
@@ -664,9 +662,7 @@
 {"d": 73, "t": "Argument", "in": 71, "at": 1}
 {"s": 73, "n": "input", "v": "ShapeLibrary"}
 {"s": 73, "n": "valueExpression", "v": "'2'"}
-{"d": 74, "t": "InvokeBehavior", "in": "b19682bdb", "at": 26}
-{"s": 74, "n": "target", "v": "ShowLibrary"}
-{"d": 75, "t": "If", "in": "b19682bdb", "at": 27}
+{"d": 75, "t": "If", "in": "b19682bdb", "at": 25}
 {"s": 75, "n": "condition", "v": "IsEmpty(Field(First(Settings), 'SnipExamples'))"}
 {"d": 76, "t": "Then", "in": 75, "at": 0}
 {"d": 77, "t": "If", "in": 76, "at": 0}
@@ -682,14 +678,14 @@
 {"d": 82, "t": "Argument", "in": 80, "at": 1}
 {"s": 82, "n": "input", "v": "SnipExamples"}
 {"s": 82, "n": "valueExpression", "v": "'Added'"}
-{"d": 83, "t": "InvokeBehavior", "in": "b19682bdb", "at": 28}
-{"s": 83, "n": "target", "v": "ShowGround"}
-{"d": 84, "t": "InvokeBehavior", "in": "b19682bdb", "at": 29}
+{"d": 74, "t": "InvokeBehavior", "in": "b19682bdb", "at": 26}
+{"s": 74, "n": "target", "v": "ShowPictorialIfOpen"}
+{"d": 84, "t": "InvokeBehavior", "in": "b19682bdb", "at": 27}
 {"s": 84, "n": "target", "v": "ShowBlocks"}
-{"d": 85, "t": "SetVariable", "in": "b19682bdb", "at": 30}
+{"d": 85, "t": "SetVariable", "in": "b19682bdb", "at": 28}
 {"s": 85, "n": "target", "v": "Seed"}
 {"s": 85, "n": "valueExpression", "v": "1"}
-{"d": 86, "t": "If", "in": "b19682bdb", "at": 31}
+{"d": 86, "t": "If", "in": "b19682bdb", "at": 29}
 {"s": 86, "n": "condition", "v": "Count(UsedBlocks) > 0"}
 {"d": 87, "t": "Then", "in": 86, "at": 0}
 {"d": 88, "t": "SetVariable", "in": 87, "at": 0}
@@ -6817,6 +6813,7 @@
 {"d": "c79f5b225", "t": "TabControl", "in": "c3aa52586", "at": 0}
 {"s": "c79f5b225", "n": "name", "v": "Modes"}
 {"s": "c79f5b225", "n": "selectedIndexBinding", "v": "{Mode}"}
+{"s": "c79f5b225", "n": "event", "v": "ModeChosen"}
 {"d": "c0fe6bb30", "t": "StackPanel", "in": "c79f5b225", "at": 0}
 {"s": "c0fe6bb30", "n": "name", "v": "DesignTab"}
 {"s": "c0fe6bb30", "n": "header", "v": "Design"}
@@ -11198,3 +11195,27 @@
 {"d": 2634, "t": "Variable", "in": "Patchwork", "at": 635}
 {"s": 2634, "n": "name", "v": "TraditionRecord"}
 {"s": 2634, "n": "type", "v": "object"}
+{"d": "b7a5e0c31", "t": "Behaviour", "in": "Patchwork", "at": 636}
+{"s": "b7a5e0c31", "n": "name", "v": "ShowPictorialIfOpen"}
+{"s": "b7a5e0c31", "n": "description", "v": "Draws the Pictorial tab's library and ground the first time the tab is open, so starting Patchwork doesn't wait for a tab nobody is looking at."}
+{"d": 2635, "t": "Input", "in": "b7a5e0c31", "at": 0}
+{"s": 2635, "n": "name", "v": "value"}
+{"s": 2635, "n": "type", "v": "Number"}
+{"s": "b7a5e0c31", "n": "owner", "v": "Modes"}
+{"s": "b7a5e0c31", "n": "triggerKind", "v": "OnUIEvent"}
+{"s": "b7a5e0c31", "n": "triggerSource", "v": "ModeChosen"}
+{"d": 2636, "t": "If", "in": "b7a5e0c31", "at": 1}
+{"s": 2636, "n": "@in", "v": "actions"}
+{"s": 2636, "n": "condition", "v": "(Mode == 5 || value == 5) && !PictorialReady"}
+{"d": 2637, "t": "Then", "in": 2636, "at": 0}
+{"d": 2638, "t": "SetVariable", "in": 2637, "at": 0}
+{"s": 2638, "n": "target", "v": "PictorialReady"}
+{"s": 2638, "n": "valueExpression", "v": "true"}
+{"d": 2639, "t": "InvokeBehavior", "in": 2637, "at": 1}
+{"s": 2639, "n": "target", "v": "ShowLibrary"}
+{"d": 2640, "t": "InvokeBehavior", "in": 2637, "at": 2}
+{"s": 2640, "n": "target", "v": "ShowGround"}
+{"d": 2641, "t": "Variable", "in": "Patchwork", "at": 637}
+{"s": 2641, "n": "name", "v": "PictorialReady"}
+{"s": 2641, "n": "type", "v": "boolean"}
+{"s": 2641, "n": "default", "v": false}

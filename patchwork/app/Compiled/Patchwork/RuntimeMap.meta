@@ -8,13 +8,13 @@
     "/home/user/eiaio_v41/src/Schema/EIAIOBaseDefaults.json"
   ],
   "sourceHashes": {
-    "/home/user/eiaio_v41/apps/Patchwork/Patchwork.atoms.json": "c5f2491bb4e2974fd3d7cf0741feaccf8cb9561975474e8fe31169eb1c121441",
+    "/home/user/eiaio_v41/apps/Patchwork/Patchwork.atoms.json": "1f18c1c548aa47b4da4d802e5c160ae16d0a6b61f938f1b140389ec2bd0bc096",
     "/home/user/eiaio_v41/BuildOutput/Compiled/FrozenSchema.bin": "b4070430118b2e0cfa28acaf4fb8c48176149c24f0b7f7ce6dbe36420fb5a023",
     "/home/user/eiaio_v41/resources/LookAndFeel/Primitives.tokens.json": "06c0eb84ede79aa07d509cb8c04fd3874e3489afd1a1fbec0ce0370bbdf6c329",
     "/home/user/eiaio_v41/resources/LookAndFeel/Amber/Semantic.Light.tokens.json": "02f8868bff23cdc022fd3e117bca538d70c82d102d7f0a596c54f94a8430d6ec",
     "/home/user/eiaio_v41/resources/LookAndFeel/Amber/Component.tokens.json": "77d4238a83942d29e744a0da369d09d67cb930511f6742d5dce13b15c2fc9d6d",
     "/home/user/eiaio_v41/src/Schema/EIAIOBaseDefaults.json": "2621193ce3718c7b7d07526c76006dc81ebb57c4378ca3b346d6e0bc76d2d517"
   },
-  "buildTimestampUtc": "2026-12-16T01:40:20.9185659Z",
+  "buildTimestampUtc": "2026-12-16T04:32:46.8120548Z",
   "compilerVersion": "1.0.0.0"
 }

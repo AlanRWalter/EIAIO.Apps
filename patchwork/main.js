@@ -7,7 +7,9 @@ import { files } from './files.js';
 const status = text => { document.getElementById('status-text').textContent = text; };
 const started = performance.now();
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('service-worker.js');
+// A browser that keeps no offline copy (some built-in or private browsers refuse) still runs the app; it just needs
+// the network each time.
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('service-worker.js').catch(e => console.info('No offline copy:', e.message));
 
 // Replacing the page takes focus from a field, whose change then draws the screen again while the first drawing
 // is still under way; the later screen waits and is drawn straight after.
