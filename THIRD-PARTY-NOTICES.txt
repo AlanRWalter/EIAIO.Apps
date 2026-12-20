@@ -23,3 +23,8 @@ texts are at the addresses given.
 - XmpCore (Apache-2.0) - https://github.com/drewnoakes/xmp-core-dotnet
 - Tmds.DBus.Protocol (MIT) - https://github.com/tmds/Tmds.DBus
 - MicroCom.Runtime (MIT) - https://github.com/kekekeks/MicroCom
+
+Models fetched by the apps (from models/ here, after asking)
+
+- NIMA aesthetic model weights on MobileNet, Copyright 2018 idealo internet GmbH (Apache-2.0) -
+  https://github.com/idealo/image-quality-assessment, converted to ONNX (PictureLab's Looks model)
