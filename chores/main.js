@@ -3,6 +3,7 @@
 import { dotnet } from './_framework/dotnet.js';
 import { recordKeeper } from './records.js';
 import { files } from './files.js';
+import { household } from './household.js';
 
 // Avalonia.Browser 11.2 reads a screen's real pixel size from devicePixelContentBoxSize, which Chrome and Edge give
 // (Safari doesn't), then sizes its drawing surface wrongly: on a screen with more than one pixel per point (most
@@ -35,9 +36,12 @@ const show = html => {
 
 const bundle = await (await fetch('app/bundle.json')).json();
 const records = recordKeeper(bundle, status);
+const shared = household(bundle, status);
+// After each Save the records are kept, and a household member's change is handed over shortly after.
+const saveRecords = (k, json) => { records.saveRecords(k, json); shared.changed(); };
 
 const runtime = await dotnet.create();
-runtime.setModuleImports('main.js', { show, loadRecords: records.loadRecords, saveRecords: records.saveRecords });
+runtime.setModuleImports('main.js', { show, loadRecords: records.loadRecords, saveRecords });
 runtime.setModuleImports('files.js', files);
 const exports = (await runtime.getAssemblyExports(runtime.getConfig().mainAssemblyName)).EIAIO.WebHost;
 const host = exports.WebHost;
@@ -60,6 +64,9 @@ if (missing) console.warn(missing);
 
 await records.open();
 records.wire();
+await shared.open(exports);
+shared.wire();
+const where = () => shared.where() ?? records.where();
 
 // The desktop look draws the same screen the desktop app shows; the light look is plain HTML, quicker on a phone.
 // The app's publisher picks one; ?look=light or ?look=desktop in the address overrides it.
@@ -68,6 +75,7 @@ document.body.classList.add(`look-${look}`);
 const problem = look === 'light' ? host.Start(bundle.app) : await host.StartWithDesktopLook(bundle.app, 'app');
 if (problem) status(`${bundle.title} could not start: ${problem}`);
 else {
-  status(`${bundle.title} · ready in ${Math.round(performance.now() - started)} ms · records ${records.where()}`);
+  status(`${bundle.title} · ready in ${Math.round(performance.now() - started)} ms · records ${where()}`);
+  shared.follow();
   setTimeout(() => document.getElementById('status-text').classList.add('quiet'), 3000);
 }

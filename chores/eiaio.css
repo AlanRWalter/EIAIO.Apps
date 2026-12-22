@@ -66,3 +66,23 @@ tr.chosen td, li.chosen { background: var(--chosen); }
 fieldset { border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
 legend { color: var(--muted); font-size: 12px; padding: 0 4px; }
 @media (prefers-color-scheme: dark) { button img { filter: invert(.85); } }
+/* Starting and inviting a household: a plain sheet over the app, sized for a phone. */
+dialog.household { width: min(440px, calc(100vw - 32px)); box-sizing: border-box; padding: 18px 20px; border: 1px solid var(--line);
+                   border-radius: 12px; background: var(--surface); color: var(--text); box-shadow: 0 12px 32px rgba(0,0,0,.25); }
+dialog.household::backdrop { background: rgba(0,0,0,.35); }
+dialog.household h2 { margin: 0 0 8px; font-size: 18px; }
+dialog.household p, dialog.household li { font-size: 14px; line-height: 1.45; }
+dialog.household ol { padding-left: 20px; margin: 8px 0; }
+dialog.household li { margin-bottom: 8px; }
+dialog.household a { color: var(--accent); }
+dialog.household input { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 8px; font-size: 14px;
+                         border: 1px solid var(--line); border-radius: 6px; background: var(--page); color: var(--text); }
+dialog.household button { font-size: 14px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 6px;
+                          background: var(--page); color: var(--text); cursor: pointer; }
+dialog.household button.main { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+dialog.household button[hidden] { display: none; }
+dialog.household menu { display: flex; justify-content: flex-end; gap: 8px; padding: 0; margin: 14px 0 0; }
+dialog.household .problem { color: var(--bad); min-height: 1em; margin: 4px 0 0; }
+#household-qr { width: min(240px, 70vw); margin: 8px auto; background: #fff; padding: 6px; border-radius: 8px; }
+#household-qr svg { display: block; width: 100%; height: auto; }
+dialog.household button.step { display: block; margin-top: 6px; }

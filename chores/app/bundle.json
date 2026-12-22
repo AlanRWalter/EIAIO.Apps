@@ -3,6 +3,7 @@
   "title": "Chores",
   "files": [
     "App/Chores.atoms.json",
+    "App/Household.md",
     "Compiled/Chores/RuntimeMap.bin",
     "Compiled/Chores/RuntimeMap.meta",
     "Compiled/FrozenSchema.bin",

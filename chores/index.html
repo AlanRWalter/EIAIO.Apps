@@ -26,11 +26,38 @@
         <button id="use-file" title="Use records kept in a file, for example from another computer">Use a kept file…</button>
         <button id="reconnect">Reconnect the kept file</button>
         <button id="unlink">Stop keeping in the file</button>
+        <button id="household-start" title="Share these records with everyone in your household, through a script in your Google account">Start a household…</button>
+        <button id="household-invite">Invite your household…</button>
+        <button id="household-leave">Stop sharing on this device</button>
       </div>
       <input id="import-file" type="file" accept=".json,application/json" hidden />
     </details>
   </header>
   <main id="app"></main>
+  <dialog id="household-start-dialog" class="household">
+    <form method="dialog">
+      <h2>Start a household</h2>
+      <p>Everyone in the household will share these records. They are kept in your Google Drive, by a small script that runs in your Google account.</p>
+      <ol>
+        <li>Open <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">a new Apps Script project</a>, signed in to your Google account.</li>
+        <li>Replace everything in the project's Code.gs with the household script, and save.<button type="button" id="copy-script" class="step">Copy the household script</button></li>
+        <li>Choose <b>Deploy</b>, <b>New deployment</b>, type <b>Web app</b>. Set <b>Execute as: Me</b> and <b>Who has access: Anyone</b>. Deploy, allow access, and copy the <b>Web app URL</b>.</li>
+        <li>Paste it here:<input id="household-url" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec" /></li>
+      </ol>
+      <p id="household-problem" class="problem" role="alert"></p>
+      <menu><button value="cancel">Cancel</button><button id="household-go" class="main">Start</button></menu>
+    </form>
+  </dialog>
+  <dialog id="household-share" class="household">
+    <form method="dialog">
+      <h2>Invite your household</h2>
+      <p>On each phone, scan this with the camera, or open the link. Anyone with it can see and change these records.</p>
+      <div id="household-qr"></div>
+      <input id="household-link" readonly />
+      <menu><button type="button" id="copy-link">Copy the link</button><button type="button" id="share-link">Share…</button><button class="main" autofocus>Done</button></menu>
+    </form>
+  </dialog>
+  <script src="qrcode.js"></script>
   <script type="module" src="main.js"></script>
 </body>
 </html>

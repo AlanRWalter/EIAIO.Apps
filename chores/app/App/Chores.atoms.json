@@ -169,6 +169,7 @@
 {"d": "eea3d9d75", "t": "Entity", "in": "Chores", "at": 4}
 {"s": "eea3d9d75", "n": "@in", "v": "worldModel.entities"}
 {"s": "eea3d9d75", "n": "name", "v": "Setting"}
+{"s": "eea3d9d75", "n": "keptOnThisDevice", "v": true}
 {"d": "fe8b7f29b", "t": "Field", "in": "eea3d9d75", "at": 0}
 {"s": "fe8b7f29b", "n": "name", "v": "Key"}
 {"s": "fe8b7f29b", "n": "type", "v": "string"}
@@ -1446,17 +1447,29 @@
 {"s": "bdb8b241e", "n": "description", "v": "Shows the week again after someone is added or renamed."}
 {"d": 434, "t": "InvokeBehavior", "in": "bdb8b241e", "at": 0}
 {"s": 434, "n": "target", "v": "ShowWeek"}
-{"d": 435, "t": "Function", "in": "Chores", "at": 36}
-{"s": 435, "n": "name", "v": "RenderMainWindow"}
-{"s": 435, "n": "type", "v": "UIStateFunction"}
-{"d": 436, "t": "DeclarativeUI", "in": 435, "at": 0}
-{"s": 436, "n": "@as", "v": "implementation"}
-{"s": 436, "n": "uiRoot", "v": "MainWindow"}
-{"d": 437, "t": "Window", "in": "Chores", "at": 37}
-{"s": 437, "n": "@in", "v": "uiModel.windows"}
-{"s": 437, "n": "name", "v": "MainWindow"}
-{"s": 437, "n": "title", "v": "Chores"}
-{"d": "c41276e4a", "t": "DockPanel", "in": 437, "at": 0}
+{"d": "bf104a1b9", "t": "Behaviour", "in": "Chores", "at": 36}
+{"s": "bf104a1b9", "n": "name", "v": "ShowHouseholdChanges"}
+{"s": "bf104a1b9", "n": "description", "v": "Shows the queue, the steps being edited and the week again when someone else in the household changed them."}
+{"d": 435, "t": "InvokeBehavior", "in": "bf104a1b9", "at": 0}
+{"s": 435, "n": "target", "v": "ShowQueue"}
+{"d": 436, "t": "If", "in": "bf104a1b9", "at": 1}
+{"s": 436, "n": "condition", "v": "HasEditChore"}
+{"d": 437, "t": "Then", "in": 436, "at": 0}
+{"d": 438, "t": "InvokeBehavior", "in": 437, "at": 0}
+{"s": 438, "n": "target", "v": "ShowEditSteps"}
+{"d": 439, "t": "InvokeBehavior", "in": "bf104a1b9", "at": 2}
+{"s": 439, "n": "target", "v": "ShowWeek"}
+{"d": 440, "t": "Function", "in": "Chores", "at": 37}
+{"s": 440, "n": "name", "v": "RenderMainWindow"}
+{"s": 440, "n": "type", "v": "UIStateFunction"}
+{"d": 441, "t": "DeclarativeUI", "in": 440, "at": 0}
+{"s": 441, "n": "@as", "v": "implementation"}
+{"s": 441, "n": "uiRoot", "v": "MainWindow"}
+{"d": 442, "t": "Window", "in": "Chores", "at": 38}
+{"s": 442, "n": "@in", "v": "uiModel.windows"}
+{"s": 442, "n": "name", "v": "MainWindow"}
+{"s": 442, "n": "title", "v": "Chores"}
+{"d": "c41276e4a", "t": "DockPanel", "in": 442, "at": 0}
 {"s": "c41276e4a", "n": "@as", "v": "content"}
 {"s": "c41276e4a", "n": "name", "v": "MainPanel"}
 {"d": "c77083d59", "t": "DockPanel", "in": "c41276e4a", "at": 0}
@@ -1617,6 +1630,7 @@
 {"s": "c7dda78ca", "n": "name", "v": "AllChores"}
 {"s": "c7dda78ca", "n": "entity", "v": "Chore"}
 {"s": "c7dda78ca", "n": "producer", "v": "Static"}
+{"s": "c7dda78ca", "n": "announces.ChangedElsewhere", "v": "ChoresChangedElsewhere"}
 {"d": "c3fcd6351", "t": "Manager", "in": "c87842473", "at": 2}
 {"s": "c3fcd6351", "n": "name", "v": "AllChoresManager"}
 {"s": "c3fcd6351", "n": "managerOrientation", "v": "Vertical"}
@@ -1646,57 +1660,57 @@
 {"s": "c0fe5328a", "n": "@as", "v": "maintainer"}
 {"s": "c0fe5328a", "n": "name", "v": "AllChoresMaintainer"}
 {"s": "c0fe5328a", "n": "commandsOrientation", "v": "Horizontal"}
-{"d": 438, "t": "fieldLayout", "in": "c0fe5328a", "at": 0}
-{"s": 438, "n": "@in", "v": "fieldLayout"}
-{"s": 438, "n": "group", "v": "NameGroup"}
-{"s": 438, "n": "orientation", "v": "Horizontal"}
-{"s": 438, "n": "labelPosition", "v": "Above"}
-{"d": 439, "t": "fields", "in": 438, "at": 0}
-{"s": 439, "n": "@in", "v": "fields"}
-{"s": 439, "n": "field", "v": "Name"}
-{"d": 440, "t": "fieldLayout", "in": "c0fe5328a", "at": 1}
-{"s": 440, "n": "group", "v": "WhereGroup"}
-{"s": 440, "n": "orientation", "v": "Horizontal"}
-{"s": 440, "n": "labelPosition", "v": "Above"}
-{"d": 441, "t": "fields", "in": 440, "at": 0}
-{"s": 441, "n": "@in", "v": "fields"}
-{"s": 441, "n": "field", "v": "Where"}
-{"d": 442, "t": "fields", "in": 440, "at": 1}
-{"s": 442, "n": "field", "v": "Minutes"}
-{"d": 443, "t": "fieldLayout", "in": "c0fe5328a", "at": 2}
-{"s": 443, "n": "group", "v": "RepeatGroup"}
+{"d": 443, "t": "fieldLayout", "in": "c0fe5328a", "at": 0}
+{"s": 443, "n": "@in", "v": "fieldLayout"}
+{"s": 443, "n": "group", "v": "NameGroup"}
 {"s": 443, "n": "orientation", "v": "Horizontal"}
 {"s": 443, "n": "labelPosition", "v": "Above"}
 {"d": 444, "t": "fields", "in": 443, "at": 0}
 {"s": 444, "n": "@in", "v": "fields"}
-{"s": 444, "n": "field", "v": "Priority"}
-{"d": 445, "t": "fields", "in": 443, "at": 1}
-{"s": 445, "n": "field", "v": "Repeats"}
-{"d": 446, "t": "fieldLayout", "in": "c0fe5328a", "at": 3}
-{"s": 446, "n": "group", "v": "EveryGroup"}
-{"s": 446, "n": "orientation", "v": "Horizontal"}
-{"s": 446, "n": "labelPosition", "v": "Above"}
-{"d": 447, "t": "fields", "in": 446, "at": 0}
-{"s": 447, "n": "@in", "v": "fields"}
-{"s": 447, "n": "field", "v": "Every"}
-{"d": 448, "t": "fields", "in": 446, "at": 1}
-{"s": 448, "n": "field", "v": "OnDays"}
-{"d": 449, "t": "fieldLayout", "in": "c0fe5328a", "at": 4}
-{"s": 449, "n": "group", "v": "WhenGroup"}
-{"s": 449, "n": "orientation", "v": "Horizontal"}
-{"s": 449, "n": "labelPosition", "v": "Above"}
-{"d": 450, "t": "fields", "in": 449, "at": 0}
-{"s": 450, "n": "@in", "v": "fields"}
-{"s": 450, "n": "field", "v": "CountsFrom"}
-{"d": 451, "t": "fields", "in": 449, "at": 1}
-{"s": 451, "n": "field", "v": "Season"}
-{"d": 452, "t": "fieldLayout", "in": "c0fe5328a", "at": 5}
-{"s": 452, "n": "group", "v": "StepsGroup"}
-{"s": 452, "n": "orientation", "v": "Horizontal"}
-{"s": 452, "n": "labelPosition", "v": "Above"}
-{"d": 453, "t": "fields", "in": 452, "at": 0}
-{"s": 453, "n": "@in", "v": "fields"}
-{"s": 453, "n": "field", "v": "StepsTicked"}
+{"s": 444, "n": "field", "v": "Name"}
+{"d": 445, "t": "fieldLayout", "in": "c0fe5328a", "at": 1}
+{"s": 445, "n": "group", "v": "WhereGroup"}
+{"s": 445, "n": "orientation", "v": "Horizontal"}
+{"s": 445, "n": "labelPosition", "v": "Above"}
+{"d": 446, "t": "fields", "in": 445, "at": 0}
+{"s": 446, "n": "@in", "v": "fields"}
+{"s": 446, "n": "field", "v": "Where"}
+{"d": 447, "t": "fields", "in": 445, "at": 1}
+{"s": 447, "n": "field", "v": "Minutes"}
+{"d": 448, "t": "fieldLayout", "in": "c0fe5328a", "at": 2}
+{"s": 448, "n": "group", "v": "RepeatGroup"}
+{"s": 448, "n": "orientation", "v": "Horizontal"}
+{"s": 448, "n": "labelPosition", "v": "Above"}
+{"d": 449, "t": "fields", "in": 448, "at": 0}
+{"s": 449, "n": "@in", "v": "fields"}
+{"s": 449, "n": "field", "v": "Priority"}
+{"d": 450, "t": "fields", "in": 448, "at": 1}
+{"s": 450, "n": "field", "v": "Repeats"}
+{"d": 451, "t": "fieldLayout", "in": "c0fe5328a", "at": 3}
+{"s": 451, "n": "group", "v": "EveryGroup"}
+{"s": 451, "n": "orientation", "v": "Horizontal"}
+{"s": 451, "n": "labelPosition", "v": "Above"}
+{"d": 452, "t": "fields", "in": 451, "at": 0}
+{"s": 452, "n": "@in", "v": "fields"}
+{"s": 452, "n": "field", "v": "Every"}
+{"d": 453, "t": "fields", "in": 451, "at": 1}
+{"s": 453, "n": "field", "v": "OnDays"}
+{"d": 454, "t": "fieldLayout", "in": "c0fe5328a", "at": 4}
+{"s": 454, "n": "group", "v": "WhenGroup"}
+{"s": 454, "n": "orientation", "v": "Horizontal"}
+{"s": 454, "n": "labelPosition", "v": "Above"}
+{"d": 455, "t": "fields", "in": 454, "at": 0}
+{"s": 455, "n": "@in", "v": "fields"}
+{"s": 455, "n": "field", "v": "CountsFrom"}
+{"d": 456, "t": "fields", "in": 454, "at": 1}
+{"s": 456, "n": "field", "v": "Season"}
+{"d": 457, "t": "fieldLayout", "in": "c0fe5328a", "at": 5}
+{"s": 457, "n": "group", "v": "StepsGroup"}
+{"s": 457, "n": "orientation", "v": "Horizontal"}
+{"s": 457, "n": "labelPosition", "v": "Above"}
+{"d": 458, "t": "fields", "in": 457, "at": 0}
+{"s": 458, "n": "@in", "v": "fields"}
+{"s": 458, "n": "field", "v": "StepsTicked"}
 {"s": "c0fe5328a", "n": "fields", "v": ["Name","Where","Minutes","Priority","Repeats","Every","OnDays","CountsFrom","Season","StepsTicked"]}
 {"s": "c0fe5328a", "n": "announces.Saved", "v": "AllChoresSaved"}
 {"d": "cc115ddbe", "t": "Border", "in": "c87842473", "at": 3}
@@ -1825,9 +1839,9 @@
 {"s": "c9fed296a", "n": "@as", "v": "maintainer"}
 {"s": "c9fed296a", "n": "name", "v": "PeopleMaintainer"}
 {"s": "c9fed296a", "n": "commandsOrientation", "v": "Horizontal"}
-{"d": 454, "t": "fieldLayout", "in": "c9fed296a", "at": 0}
-{"s": 454, "n": "@in", "v": "fieldLayout"}
-{"s": 454, "n": "field", "v": "Name"}
+{"d": 459, "t": "fieldLayout", "in": "c9fed296a", "at": 0}
+{"s": 459, "n": "@in", "v": "fieldLayout"}
+{"s": 459, "n": "field", "v": "Name"}
 {"s": "c9fed296a", "n": "fields", "v": ["Name"]}
 {"s": "c9fed296a", "n": "announces.Saved", "v": "PeopleSaved"}
 {"d": "cb1cab892", "t": "StackPanel", "in": "caf4fc874", "at": 3}
@@ -1870,255 +1884,258 @@
 {"s": "c99166be4", "n": "name", "v": "Steps"}
 {"s": "c99166be4", "n": "entity", "v": "Step"}
 {"s": "c99166be4", "n": "producer", "v": "Static"}
-{"d": 455, "t": "Command", "in": "Chores", "at": 38}
-{"s": 455, "n": "name", "v": "DoneButtonPressed"}
-{"s": 455, "n": "behavior", "v": "DoneChore"}
-{"d": 456, "t": "Command", "in": "Chores", "at": 39}
-{"s": 456, "n": "name", "v": "OnItButtonPressed"}
-{"s": 456, "n": "behavior", "v": "TakeChore"}
-{"d": 457, "t": "Command", "in": "Chores", "at": 40}
-{"s": 457, "n": "name", "v": "LetGoButtonPressed"}
-{"s": 457, "n": "behavior", "v": "LetChoreGo"}
-{"d": 458, "t": "Command", "in": "Chores", "at": 41}
-{"s": 458, "n": "name", "v": "SnoozeButtonPressed"}
-{"s": 458, "n": "behavior", "v": "SnoozeChore"}
-{"d": 459, "t": "Command", "in": "Chores", "at": 42}
-{"s": 459, "n": "name", "v": "QueueChoreChosen"}
-{"s": 459, "n": "behavior", "v": "ChooseQueueChore"}
-{"d": 460, "t": "Command", "in": "Chores", "at": 43}
-{"s": 460, "n": "name", "v": "StepDoneButtonPressed"}
-{"s": 460, "n": "behavior", "v": "TickStep"}
-{"d": 461, "t": "Command", "in": "Chores", "at": 44}
-{"s": 461, "n": "name", "v": "ChosenStepPicked"}
-{"s": 461, "n": "behavior", "v": "ChooseChosenStep"}
-{"d": 462, "t": "Command", "in": "Chores", "at": 45}
-{"s": 462, "n": "name", "v": "ChoreToEdit"}
-{"s": 462, "n": "behavior", "v": "EditChoreSteps"}
-{"d": 463, "t": "Command", "in": "Chores", "at": 46}
-{"s": 463, "n": "name", "v": "EditStepPicked"}
-{"s": 463, "n": "behavior", "v": "ChooseEditStep"}
-{"d": 464, "t": "Command", "in": "Chores", "at": 47}
-{"s": 464, "n": "name", "v": "AddStepButtonPressed"}
-{"s": 464, "n": "behavior", "v": "AddStep"}
-{"d": 465, "t": "Command", "in": "Chores", "at": 48}
-{"s": 465, "n": "name", "v": "RemoveStepButtonPressed"}
-{"s": 465, "n": "behavior", "v": "RemoveStep"}
-{"d": 466, "t": "Command", "in": "Chores", "at": 49}
-{"s": 466, "n": "name", "v": "StepUpButtonPressed"}
-{"s": 466, "n": "behavior", "v": "MoveStepUp"}
-{"d": 467, "t": "Command", "in": "Chores", "at": 50}
-{"s": 467, "n": "name", "v": "AllChoresSaved"}
-{"s": 467, "n": "behavior", "v": "ChoresChanged"}
-{"d": 468, "t": "Command", "in": "Chores", "at": 51}
-{"s": 468, "n": "name", "v": "PeopleSaved"}
-{"s": 468, "n": "behavior", "v": "PeopleChanged"}
-{"d": 469, "t": "Variable", "in": "Chores", "at": 52}
-{"s": 469, "n": "name", "v": "Mode"}
-{"s": 469, "n": "type", "v": "int"}
-{"s": 469, "n": "default", "v": 0}
-{"d": 470, "t": "Variable", "in": "Chores", "at": 53}
-{"s": 470, "n": "name", "v": "Me"}
-{"s": 470, "n": "type", "v": "string"}
-{"s": 470, "n": "default", "v": ""}
-{"d": 471, "t": "Variable", "in": "Chores", "at": 54}
-{"s": 471, "n": "name", "v": "SettingKey"}
-{"s": 471, "n": "type", "v": "string"}
-{"s": 471, "n": "default", "v": ""}
-{"d": 472, "t": "Variable", "in": "Chores", "at": 55}
-{"s": 472, "n": "name", "v": "MinutesFree"}
-{"s": 472, "n": "type", "v": "string"}
-{"s": 472, "n": "default", "v": "Any"}
-{"d": 473, "t": "Variable", "in": "Chores", "at": 56}
-{"s": 473, "n": "name", "v": "TodayText"}
-{"s": 473, "n": "type", "v": "string"}
-{"s": 473, "n": "default", "v": ""}
-{"d": 474, "t": "Variable", "in": "Chores", "at": 57}
-{"s": 474, "n": "name", "v": "QueueNote"}
-{"s": 474, "n": "type", "v": "string"}
-{"s": 474, "n": "default", "v": ""}
-{"d": 475, "t": "Variable", "in": "Chores", "at": 58}
-{"s": 475, "n": "name", "v": "ChosenKey"}
-{"s": 475, "n": "type", "v": "string"}
-{"s": 475, "n": "default", "v": ""}
-{"d": 476, "t": "Variable", "in": "Chores", "at": 59}
-{"s": 476, "n": "name", "v": "ChosenWords"}
+{"d": 460, "t": "Command", "in": "Chores", "at": 39}
+{"s": 460, "n": "name", "v": "DoneButtonPressed"}
+{"s": 460, "n": "behavior", "v": "DoneChore"}
+{"d": 461, "t": "Command", "in": "Chores", "at": 40}
+{"s": 461, "n": "name", "v": "OnItButtonPressed"}
+{"s": 461, "n": "behavior", "v": "TakeChore"}
+{"d": 462, "t": "Command", "in": "Chores", "at": 41}
+{"s": 462, "n": "name", "v": "LetGoButtonPressed"}
+{"s": 462, "n": "behavior", "v": "LetChoreGo"}
+{"d": 463, "t": "Command", "in": "Chores", "at": 42}
+{"s": 463, "n": "name", "v": "SnoozeButtonPressed"}
+{"s": 463, "n": "behavior", "v": "SnoozeChore"}
+{"d": 464, "t": "Command", "in": "Chores", "at": 43}
+{"s": 464, "n": "name", "v": "QueueChoreChosen"}
+{"s": 464, "n": "behavior", "v": "ChooseQueueChore"}
+{"d": 465, "t": "Command", "in": "Chores", "at": 44}
+{"s": 465, "n": "name", "v": "StepDoneButtonPressed"}
+{"s": 465, "n": "behavior", "v": "TickStep"}
+{"d": 466, "t": "Command", "in": "Chores", "at": 45}
+{"s": 466, "n": "name", "v": "ChosenStepPicked"}
+{"s": 466, "n": "behavior", "v": "ChooseChosenStep"}
+{"d": 467, "t": "Command", "in": "Chores", "at": 46}
+{"s": 467, "n": "name", "v": "ChoreToEdit"}
+{"s": 467, "n": "behavior", "v": "EditChoreSteps"}
+{"d": 468, "t": "Command", "in": "Chores", "at": 47}
+{"s": 468, "n": "name", "v": "EditStepPicked"}
+{"s": 468, "n": "behavior", "v": "ChooseEditStep"}
+{"d": 469, "t": "Command", "in": "Chores", "at": 48}
+{"s": 469, "n": "name", "v": "AddStepButtonPressed"}
+{"s": 469, "n": "behavior", "v": "AddStep"}
+{"d": 470, "t": "Command", "in": "Chores", "at": 49}
+{"s": 470, "n": "name", "v": "RemoveStepButtonPressed"}
+{"s": 470, "n": "behavior", "v": "RemoveStep"}
+{"d": 471, "t": "Command", "in": "Chores", "at": 50}
+{"s": 471, "n": "name", "v": "StepUpButtonPressed"}
+{"s": 471, "n": "behavior", "v": "MoveStepUp"}
+{"d": 472, "t": "Command", "in": "Chores", "at": 51}
+{"s": 472, "n": "name", "v": "AllChoresSaved"}
+{"s": 472, "n": "behavior", "v": "ChoresChanged"}
+{"d": 473, "t": "Command", "in": "Chores", "at": 52}
+{"s": 473, "n": "name", "v": "ChoresChangedElsewhere"}
+{"s": 473, "n": "behavior", "v": "ShowHouseholdChanges"}
+{"d": 474, "t": "Command", "in": "Chores", "at": 53}
+{"s": 474, "n": "name", "v": "PeopleSaved"}
+{"s": 474, "n": "behavior", "v": "PeopleChanged"}
+{"d": 475, "t": "Variable", "in": "Chores", "at": 54}
+{"s": 475, "n": "name", "v": "Mode"}
+{"s": 475, "n": "type", "v": "int"}
+{"s": 475, "n": "default", "v": 0}
+{"d": 476, "t": "Variable", "in": "Chores", "at": 55}
+{"s": 476, "n": "name", "v": "Me"}
 {"s": 476, "n": "type", "v": "string"}
 {"s": 476, "n": "default", "v": ""}
-{"d": 477, "t": "Variable", "in": "Chores", "at": 60}
-{"s": 477, "n": "name", "v": "HasChosen"}
-{"s": 477, "n": "type", "v": "boolean"}
-{"s": 477, "n": "default", "v": false}
-{"d": 478, "t": "Variable", "in": "Chores", "at": 61}
-{"s": 478, "n": "name", "v": "ChosenIsOnIt"}
-{"s": 478, "n": "type", "v": "boolean"}
-{"s": 478, "n": "default", "v": false}
-{"d": 479, "t": "Variable", "in": "Chores", "at": 62}
-{"s": 479, "n": "name", "v": "Who"}
+{"d": 477, "t": "Variable", "in": "Chores", "at": 56}
+{"s": 477, "n": "name", "v": "SettingKey"}
+{"s": 477, "n": "type", "v": "string"}
+{"s": 477, "n": "default", "v": ""}
+{"d": 478, "t": "Variable", "in": "Chores", "at": 57}
+{"s": 478, "n": "name", "v": "MinutesFree"}
+{"s": 478, "n": "type", "v": "string"}
+{"s": 478, "n": "default", "v": "Any"}
+{"d": 479, "t": "Variable", "in": "Chores", "at": 58}
+{"s": 479, "n": "name", "v": "TodayText"}
 {"s": 479, "n": "type", "v": "string"}
 {"s": 479, "n": "default", "v": ""}
-{"d": 480, "t": "Variable", "in": "Chores", "at": 63}
-{"s": 480, "n": "name", "v": "Due"}
+{"d": 480, "t": "Variable", "in": "Chores", "at": 59}
+{"s": 480, "n": "name", "v": "QueueNote"}
 {"s": 480, "n": "type", "v": "string"}
 {"s": 480, "n": "default", "v": ""}
-{"d": 481, "t": "Variable", "in": "Chores", "at": 64}
-{"s": 481, "n": "name", "v": "Note"}
+{"d": 481, "t": "Variable", "in": "Chores", "at": 60}
+{"s": 481, "n": "name", "v": "ChosenKey"}
 {"s": 481, "n": "type", "v": "string"}
 {"s": 481, "n": "default", "v": ""}
-{"d": 482, "t": "Variable", "in": "Chores", "at": 65}
-{"s": 482, "n": "name", "v": "WeekStart"}
+{"d": 482, "t": "Variable", "in": "Chores", "at": 61}
+{"s": 482, "n": "name", "v": "ChosenWords"}
 {"s": 482, "n": "type", "v": "string"}
 {"s": 482, "n": "default", "v": ""}
-{"d": 483, "t": "Variable", "in": "Chores", "at": 66}
-{"s": 483, "n": "name", "v": "OnItNow"}
+{"d": 483, "t": "Variable", "in": "Chores", "at": 62}
+{"s": 483, "n": "name", "v": "HasChosen"}
 {"s": 483, "n": "type", "v": "boolean"}
 {"s": 483, "n": "default", "v": false}
-{"d": 484, "t": "Variable", "in": "Chores", "at": 67}
-{"s": 484, "n": "name", "v": "Show"}
+{"d": 484, "t": "Variable", "in": "Chores", "at": 63}
+{"s": 484, "n": "name", "v": "ChosenIsOnIt"}
 {"s": 484, "n": "type", "v": "boolean"}
 {"s": 484, "n": "default", "v": false}
-{"d": 485, "t": "Variable", "in": "Chores", "at": 68}
-{"s": 485, "n": "name", "v": "Base"}
-{"s": 485, "n": "type", "v": "int"}
-{"s": 485, "n": "default", "v": 0}
-{"d": 486, "t": "Variable", "in": "Chores", "at": 69}
-{"s": 486, "n": "name", "v": "Waited"}
-{"s": 486, "n": "type", "v": "int"}
-{"s": 486, "n": "default", "v": 0}
-{"d": 487, "t": "Variable", "in": "Chores", "at": 70}
-{"s": 487, "n": "name", "v": "Raised"}
-{"s": 487, "n": "type", "v": "int"}
-{"s": 487, "n": "default", "v": 0}
-{"d": 488, "t": "Variable", "in": "Chores", "at": 71}
-{"s": 488, "n": "name", "v": "Level"}
-{"s": 488, "n": "type", "v": "int"}
-{"s": 488, "n": "default", "v": 0}
-{"d": 489, "t": "Variable", "in": "Chores", "at": 72}
-{"s": 489, "n": "name", "v": "Count"}
-{"s": 489, "n": "type", "v": "int"}
-{"s": 489, "n": "default", "v": 0}
-{"d": 490, "t": "Variable", "in": "Chores", "at": 73}
-{"s": 490, "n": "name", "v": "Total"}
-{"s": 490, "n": "type", "v": "int"}
-{"s": 490, "n": "default", "v": 0}
-{"d": 491, "t": "Variable", "in": "Chores", "at": 74}
-{"s": 491, "n": "name", "v": "QueueRows"}
-{"s": 491, "n": "type", "v": "object"}
-{"d": 492, "t": "Variable", "in": "Chores", "at": 75}
-{"s": 492, "n": "name", "v": "WeekRows"}
-{"s": 492, "n": "type", "v": "object"}
-{"d": 493, "t": "Variable", "in": "Chores", "at": 76}
-{"s": 493, "n": "name", "v": "Rows"}
-{"s": 493, "n": "type", "v": "object"}
-{"d": 494, "t": "Variable", "in": "Chores", "at": 77}
-{"s": 494, "n": "name", "v": "Week"}
-{"s": 494, "n": "type", "v": "object"}
-{"d": 495, "t": "Variable", "in": "Chores", "at": 78}
-{"s": 495, "n": "name", "v": "Row"}
-{"s": 495, "n": "type", "v": "object"}
-{"d": 496, "t": "Variable", "in": "Chores", "at": 79}
-{"s": 496, "n": "name", "v": "Chosen"}
-{"s": 496, "n": "type", "v": "object"}
-{"d": 497, "t": "Variable", "in": "Chores", "at": 80}
-{"s": 497, "n": "name", "v": "Short"}
-{"s": 497, "n": "type", "v": "string"}
-{"s": 497, "n": "default", "v": ""}
-{"d": 498, "t": "Variable", "in": "Chores", "at": 81}
-{"s": 498, "n": "name", "v": "StepsAll"}
-{"s": 498, "n": "type", "v": "int"}
-{"s": 498, "n": "default", "v": 0}
-{"d": 499, "t": "Variable", "in": "Chores", "at": 82}
-{"s": 499, "n": "name", "v": "StepsDone"}
-{"s": 499, "n": "type", "v": "int"}
-{"s": 499, "n": "default", "v": 0}
-{"d": 500, "t": "Variable", "in": "Chores", "at": 83}
-{"s": 500, "n": "name", "v": "SmallestStep"}
-{"s": 500, "n": "type", "v": "int"}
-{"s": 500, "n": "default", "v": 0}
-{"d": 501, "t": "Variable", "in": "Chores", "at": 84}
-{"s": 501, "n": "name", "v": "NextOrder"}
-{"s": 501, "n": "type", "v": "int"}
-{"s": 501, "n": "default", "v": 0}
-{"d": 502, "t": "Variable", "in": "Chores", "at": 85}
-{"s": 502, "n": "name", "v": "ByStep"}
-{"s": 502, "n": "type", "v": "boolean"}
-{"s": 502, "n": "default", "v": false}
-{"d": 503, "t": "Variable", "in": "Chores", "at": 86}
-{"s": 503, "n": "name", "v": "ChosenByStep"}
-{"s": 503, "n": "type", "v": "boolean"}
-{"s": 503, "n": "default", "v": false}
-{"d": 504, "t": "Variable", "in": "Chores", "at": 87}
-{"s": 504, "n": "name", "v": "ChosenHasSteps"}
-{"s": 504, "n": "type", "v": "boolean"}
-{"s": 504, "n": "default", "v": false}
-{"d": 505, "t": "Variable", "in": "Chores", "at": 88}
-{"s": 505, "n": "name", "v": "CanTickStep"}
-{"s": 505, "n": "type", "v": "boolean"}
-{"s": 505, "n": "default", "v": false}
-{"d": 506, "t": "Variable", "in": "Chores", "at": 89}
-{"s": 506, "n": "name", "v": "HasEditChore"}
-{"s": 506, "n": "type", "v": "boolean"}
-{"s": 506, "n": "default", "v": false}
-{"d": 507, "t": "Variable", "in": "Chores", "at": 90}
-{"s": 507, "n": "name", "v": "HasEditStep"}
-{"s": 507, "n": "type", "v": "boolean"}
-{"s": 507, "n": "default", "v": false}
-{"d": 508, "t": "Variable", "in": "Chores", "at": 91}
-{"s": 508, "n": "name", "v": "ChosenStepKey"}
-{"s": 508, "n": "type", "v": "string"}
-{"s": 508, "n": "default", "v": ""}
-{"d": 509, "t": "Variable", "in": "Chores", "at": 92}
-{"s": 509, "n": "name", "v": "ChosenStepsNote"}
-{"s": 509, "n": "type", "v": "string"}
-{"s": 509, "n": "default", "v": ""}
-{"d": 510, "t": "Variable", "in": "Chores", "at": 93}
-{"s": 510, "n": "name", "v": "EditKey"}
-{"s": 510, "n": "type", "v": "string"}
-{"s": 510, "n": "default", "v": ""}
-{"d": 511, "t": "Variable", "in": "Chores", "at": 94}
-{"s": 511, "n": "name", "v": "EditStepKey"}
-{"s": 511, "n": "type", "v": "string"}
-{"s": 511, "n": "default", "v": ""}
-{"d": 512, "t": "Variable", "in": "Chores", "at": 95}
-{"s": 512, "n": "name", "v": "EditStepsHeading"}
-{"s": 512, "n": "type", "v": "string"}
-{"s": 512, "n": "default", "v": ""}
-{"d": 513, "t": "Variable", "in": "Chores", "at": 96}
-{"s": 513, "n": "name", "v": "EditStepsNote"}
-{"s": 513, "n": "type", "v": "string"}
-{"s": 513, "n": "default", "v": ""}
-{"d": 514, "t": "Variable", "in": "Chores", "at": 97}
-{"s": 514, "n": "name", "v": "NewStepName"}
+{"d": 485, "t": "Variable", "in": "Chores", "at": 64}
+{"s": 485, "n": "name", "v": "Who"}
+{"s": 485, "n": "type", "v": "string"}
+{"s": 485, "n": "default", "v": ""}
+{"d": 486, "t": "Variable", "in": "Chores", "at": 65}
+{"s": 486, "n": "name", "v": "Due"}
+{"s": 486, "n": "type", "v": "string"}
+{"s": 486, "n": "default", "v": ""}
+{"d": 487, "t": "Variable", "in": "Chores", "at": 66}
+{"s": 487, "n": "name", "v": "Note"}
+{"s": 487, "n": "type", "v": "string"}
+{"s": 487, "n": "default", "v": ""}
+{"d": 488, "t": "Variable", "in": "Chores", "at": 67}
+{"s": 488, "n": "name", "v": "WeekStart"}
+{"s": 488, "n": "type", "v": "string"}
+{"s": 488, "n": "default", "v": ""}
+{"d": 489, "t": "Variable", "in": "Chores", "at": 68}
+{"s": 489, "n": "name", "v": "OnItNow"}
+{"s": 489, "n": "type", "v": "boolean"}
+{"s": 489, "n": "default", "v": false}
+{"d": 490, "t": "Variable", "in": "Chores", "at": 69}
+{"s": 490, "n": "name", "v": "Show"}
+{"s": 490, "n": "type", "v": "boolean"}
+{"s": 490, "n": "default", "v": false}
+{"d": 491, "t": "Variable", "in": "Chores", "at": 70}
+{"s": 491, "n": "name", "v": "Base"}
+{"s": 491, "n": "type", "v": "int"}
+{"s": 491, "n": "default", "v": 0}
+{"d": 492, "t": "Variable", "in": "Chores", "at": 71}
+{"s": 492, "n": "name", "v": "Waited"}
+{"s": 492, "n": "type", "v": "int"}
+{"s": 492, "n": "default", "v": 0}
+{"d": 493, "t": "Variable", "in": "Chores", "at": 72}
+{"s": 493, "n": "name", "v": "Raised"}
+{"s": 493, "n": "type", "v": "int"}
+{"s": 493, "n": "default", "v": 0}
+{"d": 494, "t": "Variable", "in": "Chores", "at": 73}
+{"s": 494, "n": "name", "v": "Level"}
+{"s": 494, "n": "type", "v": "int"}
+{"s": 494, "n": "default", "v": 0}
+{"d": 495, "t": "Variable", "in": "Chores", "at": 74}
+{"s": 495, "n": "name", "v": "Count"}
+{"s": 495, "n": "type", "v": "int"}
+{"s": 495, "n": "default", "v": 0}
+{"d": 496, "t": "Variable", "in": "Chores", "at": 75}
+{"s": 496, "n": "name", "v": "Total"}
+{"s": 496, "n": "type", "v": "int"}
+{"s": 496, "n": "default", "v": 0}
+{"d": 497, "t": "Variable", "in": "Chores", "at": 76}
+{"s": 497, "n": "name", "v": "QueueRows"}
+{"s": 497, "n": "type", "v": "object"}
+{"d": 498, "t": "Variable", "in": "Chores", "at": 77}
+{"s": 498, "n": "name", "v": "WeekRows"}
+{"s": 498, "n": "type", "v": "object"}
+{"d": 499, "t": "Variable", "in": "Chores", "at": 78}
+{"s": 499, "n": "name", "v": "Rows"}
+{"s": 499, "n": "type", "v": "object"}
+{"d": 500, "t": "Variable", "in": "Chores", "at": 79}
+{"s": 500, "n": "name", "v": "Week"}
+{"s": 500, "n": "type", "v": "object"}
+{"d": 501, "t": "Variable", "in": "Chores", "at": 80}
+{"s": 501, "n": "name", "v": "Row"}
+{"s": 501, "n": "type", "v": "object"}
+{"d": 502, "t": "Variable", "in": "Chores", "at": 81}
+{"s": 502, "n": "name", "v": "Chosen"}
+{"s": 502, "n": "type", "v": "object"}
+{"d": 503, "t": "Variable", "in": "Chores", "at": 82}
+{"s": 503, "n": "name", "v": "Short"}
+{"s": 503, "n": "type", "v": "string"}
+{"s": 503, "n": "default", "v": ""}
+{"d": 504, "t": "Variable", "in": "Chores", "at": 83}
+{"s": 504, "n": "name", "v": "StepsAll"}
+{"s": 504, "n": "type", "v": "int"}
+{"s": 504, "n": "default", "v": 0}
+{"d": 505, "t": "Variable", "in": "Chores", "at": 84}
+{"s": 505, "n": "name", "v": "StepsDone"}
+{"s": 505, "n": "type", "v": "int"}
+{"s": 505, "n": "default", "v": 0}
+{"d": 506, "t": "Variable", "in": "Chores", "at": 85}
+{"s": 506, "n": "name", "v": "SmallestStep"}
+{"s": 506, "n": "type", "v": "int"}
+{"s": 506, "n": "default", "v": 0}
+{"d": 507, "t": "Variable", "in": "Chores", "at": 86}
+{"s": 507, "n": "name", "v": "NextOrder"}
+{"s": 507, "n": "type", "v": "int"}
+{"s": 507, "n": "default", "v": 0}
+{"d": 508, "t": "Variable", "in": "Chores", "at": 87}
+{"s": 508, "n": "name", "v": "ByStep"}
+{"s": 508, "n": "type", "v": "boolean"}
+{"s": 508, "n": "default", "v": false}
+{"d": 509, "t": "Variable", "in": "Chores", "at": 88}
+{"s": 509, "n": "name", "v": "ChosenByStep"}
+{"s": 509, "n": "type", "v": "boolean"}
+{"s": 509, "n": "default", "v": false}
+{"d": 510, "t": "Variable", "in": "Chores", "at": 89}
+{"s": 510, "n": "name", "v": "ChosenHasSteps"}
+{"s": 510, "n": "type", "v": "boolean"}
+{"s": 510, "n": "default", "v": false}
+{"d": 511, "t": "Variable", "in": "Chores", "at": 90}
+{"s": 511, "n": "name", "v": "CanTickStep"}
+{"s": 511, "n": "type", "v": "boolean"}
+{"s": 511, "n": "default", "v": false}
+{"d": 512, "t": "Variable", "in": "Chores", "at": 91}
+{"s": 512, "n": "name", "v": "HasEditChore"}
+{"s": 512, "n": "type", "v": "boolean"}
+{"s": 512, "n": "default", "v": false}
+{"d": 513, "t": "Variable", "in": "Chores", "at": 92}
+{"s": 513, "n": "name", "v": "HasEditStep"}
+{"s": 513, "n": "type", "v": "boolean"}
+{"s": 513, "n": "default", "v": false}
+{"d": 514, "t": "Variable", "in": "Chores", "at": 93}
+{"s": 514, "n": "name", "v": "ChosenStepKey"}
 {"s": 514, "n": "type", "v": "string"}
 {"s": 514, "n": "default", "v": ""}
-{"d": 515, "t": "Variable", "in": "Chores", "at": 98}
-{"s": 515, "n": "name", "v": "NewStepMinutes"}
+{"d": 515, "t": "Variable", "in": "Chores", "at": 94}
+{"s": 515, "n": "name", "v": "ChosenStepsNote"}
 {"s": 515, "n": "type", "v": "string"}
 {"s": 515, "n": "default", "v": ""}
-{"d": 516, "t": "Variable", "in": "Chores", "at": 99}
-{"s": 516, "n": "name", "v": "StarterKey"}
+{"d": 516, "t": "Variable", "in": "Chores", "at": 95}
+{"s": 516, "n": "name", "v": "EditKey"}
 {"s": 516, "n": "type", "v": "string"}
 {"s": 516, "n": "default", "v": ""}
-{"d": 517, "t": "Variable", "in": "Chores", "at": 100}
-{"s": 517, "n": "name", "v": "ChosenStepRows"}
-{"s": 517, "n": "type", "v": "object"}
-{"d": 518, "t": "Variable", "in": "Chores", "at": 101}
-{"s": 518, "n": "name", "v": "EditStepRows"}
-{"s": 518, "n": "type", "v": "object"}
-{"d": 519, "t": "Variable", "in": "Chores", "at": 102}
-{"s": 519, "n": "name", "v": "StepList"}
-{"s": 519, "n": "type", "v": "object"}
-{"d": 520, "t": "Variable", "in": "Chores", "at": 103}
-{"s": 520, "n": "name", "v": "ChosenStep"}
-{"s": 520, "n": "type", "v": "object"}
-{"d": 521, "t": "Variable", "in": "Chores", "at": 104}
-{"s": 521, "n": "name", "v": "EditChore"}
-{"s": 521, "n": "type", "v": "object"}
-{"d": 522, "t": "Variable", "in": "Chores", "at": 105}
-{"s": 522, "n": "name", "v": "Moving"}
-{"s": 522, "n": "type", "v": "object"}
-{"d": 523, "t": "Variable", "in": "Chores", "at": 106}
-{"s": 523, "n": "name", "v": "Before"}
+{"d": 517, "t": "Variable", "in": "Chores", "at": 96}
+{"s": 517, "n": "name", "v": "EditStepKey"}
+{"s": 517, "n": "type", "v": "string"}
+{"s": 517, "n": "default", "v": ""}
+{"d": 518, "t": "Variable", "in": "Chores", "at": 97}
+{"s": 518, "n": "name", "v": "EditStepsHeading"}
+{"s": 518, "n": "type", "v": "string"}
+{"s": 518, "n": "default", "v": ""}
+{"d": 519, "t": "Variable", "in": "Chores", "at": 98}
+{"s": 519, "n": "name", "v": "EditStepsNote"}
+{"s": 519, "n": "type", "v": "string"}
+{"s": 519, "n": "default", "v": ""}
+{"d": 520, "t": "Variable", "in": "Chores", "at": 99}
+{"s": 520, "n": "name", "v": "NewStepName"}
+{"s": 520, "n": "type", "v": "string"}
+{"s": 520, "n": "default", "v": ""}
+{"d": 521, "t": "Variable", "in": "Chores", "at": 100}
+{"s": 521, "n": "name", "v": "NewStepMinutes"}
+{"s": 521, "n": "type", "v": "string"}
+{"s": 521, "n": "default", "v": ""}
+{"d": 522, "t": "Variable", "in": "Chores", "at": 101}
+{"s": 522, "n": "name", "v": "StarterKey"}
+{"s": 522, "n": "type", "v": "string"}
+{"s": 522, "n": "default", "v": ""}
+{"d": 523, "t": "Variable", "in": "Chores", "at": 102}
+{"s": 523, "n": "name", "v": "ChosenStepRows"}
 {"s": 523, "n": "type", "v": "object"}
-{"d": 524, "t": "Variable", "in": "Chores", "at": 107}
-{"s": 524, "n": "name", "v": "Counting"}
+{"d": 524, "t": "Variable", "in": "Chores", "at": 103}
+{"s": 524, "n": "name", "v": "EditStepRows"}
 {"s": 524, "n": "type", "v": "object"}
+{"d": 525, "t": "Variable", "in": "Chores", "at": 104}
+{"s": 525, "n": "name", "v": "StepList"}
+{"s": 525, "n": "type", "v": "object"}
+{"d": 526, "t": "Variable", "in": "Chores", "at": 105}
+{"s": 526, "n": "name", "v": "ChosenStep"}
+{"s": 526, "n": "type", "v": "object"}
+{"d": 527, "t": "Variable", "in": "Chores", "at": 106}
+{"s": 527, "n": "name", "v": "EditChore"}
+{"s": 527, "n": "type", "v": "object"}
+{"d": 528, "t": "Variable", "in": "Chores", "at": 107}
+{"s": 528, "n": "name", "v": "Moving"}
+{"s": 528, "n": "type", "v": "object"}
+{"d": 529, "t": "Variable", "in": "Chores", "at": 108}
+{"s": 529, "n": "name", "v": "Before"}
+{"s": 529, "n": "type", "v": "object"}
+{"d": 530, "t": "Variable", "in": "Chores", "at": 109}
+{"s": 530, "n": "name", "v": "Counting"}
+{"s": 530, "n": "type", "v": "object"}
