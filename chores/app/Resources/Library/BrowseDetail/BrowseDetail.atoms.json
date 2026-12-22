@@ -1,0 +1,150 @@
+{"d": "AppConfig", "t": "Document", "at": 0}
+{"s": "AppConfig", "n": "$schema", "v": "https://eiaio.dev/schema/v5.1_ApplicationConfig.schema.json"}
+{"s": "AppConfig", "n": "application.name", "v": "NewApp"}
+{"s": "AppConfig", "n": "application.appId", "v": "dev.eiaio.newapp"}
+{"s": "AppConfig", "n": "application.version", "v": "0.1.0"}
+{"s": "AppConfig", "n": "application.description", "v": "Three columns: Categories on the left, the Items in the selected Category in the middle, and the selected Item's details on the right. Starts with sample records you can rename or replace on the Model tab."}
+{"d": 1, "t": "Assembly", "in": "AppConfig", "at": 0}
+{"s": 1, "n": "name", "v": "NewApp"}
+{"s": 1, "n": "path", "v": "NewApp.assembly.json"}
+{"s": "AppConfig", "n": "startup.behavior", "v": "Init"}
+{"s": "AppConfig", "n": "startup.function", "v": "RenderMainWindow"}
+{"s": "AppConfig", "n": "routing.initialScreen", "v": "MainWindow"}
+{"s": "AppConfig", "n": "capabilities.actions", "v": []}
+{"d": "NewApp", "t": "Document", "at": 1}
+{"s": "NewApp", "n": "$schema", "v": "https://eiaio.dev/schema/v5.1_Assembly.schema.json"}
+{"s": "NewApp", "n": "assembly.name", "v": "NewApp"}
+{"s": "NewApp", "n": "assembly.version", "v": "0.1.0"}
+{"s": "NewApp", "n": "assembly.description", "v": "Three columns: Categories on the left, the Items in the selected Category in the middle, and the selected Item's details on the right. Starts with sample records you can rename or replace on the Model tab."}
+{"d": 2, "t": "Behaviour", "in": "NewApp", "at": 0}
+{"s": 2, "n": "name", "v": "Init"}
+{"s": 2, "n": "trigger", "v": "AppStart"}
+{"s": 2, "n": "function", "v": "Init"}
+{"s": 2, "n": "parameters", "v": {}}
+{"d": 3, "t": "Function", "in": "NewApp", "at": 1}
+{"s": 3, "n": "name", "v": "RenderMainWindow"}
+{"s": 3, "n": "type", "v": "UIStateFunction"}
+{"d": 4, "t": "DeclarativeUI", "in": 3, "at": 0}
+{"s": 4, "n": "@as", "v": "implementation"}
+{"s": 4, "n": "uiRoot", "v": "MainWindow"}
+{"d": 5, "t": "Window", "in": "NewApp", "at": 2}
+{"s": 5, "n": "@in", "v": "uiModel.windows"}
+{"s": 5, "n": "name", "v": "MainWindow"}
+{"s": 5, "n": "title", "v": "NewApp"}
+{"d": 6, "t": "Grid", "in": 5, "at": 0}
+{"s": 6, "n": "@as", "v": "content"}
+{"s": 6, "n": "name", "v": "MainGrid"}
+{"s": 6, "n": "rows", "v": 1}
+{"s": 6, "n": "columns", "v": 2}
+{"s": 6, "n": "rowHeights", "v": ["*"]}
+{"s": 6, "n": "columnWidths", "v": ["200","*"]}
+{"d": 7, "t": "Collection", "in": 6, "at": 0}
+{"s": 7, "n": "name", "v": "Categories"}
+{"s": 7, "n": "entity", "v": "Category"}
+{"s": 7, "n": "producer", "v": "Static"}
+{"d": 8, "t": "Entry", "in": 7, "at": 0}
+{"s": 8, "n": "Name", "v": "Books"}
+{"d": 9, "t": "Entry", "in": 7, "at": 1}
+{"s": 9, "n": "Name", "v": "Music"}
+{"d": 10, "t": "Entry", "in": 7, "at": 2}
+{"s": 10, "n": "Name", "v": "Films"}
+{"d": 11, "t": "Collection", "in": 6, "at": 1}
+{"s": 11, "n": "name", "v": "Items"}
+{"s": 11, "n": "producer", "v": "Static"}
+{"d": 12, "t": "Entry", "in": 11, "at": 0}
+{"s": 12, "n": "Name", "v": "The Hobbit"}
+{"s": 12, "n": "Description", "v": "A fantasy novel"}
+{"s": 12, "n": "Category", "v": "Books"}
+{"d": 13, "t": "Entry", "in": 11, "at": 1}
+{"s": 13, "n": "Name", "v": "Dune"}
+{"s": 13, "n": "Description", "v": "A science fiction novel"}
+{"s": 13, "n": "Category", "v": "Books"}
+{"d": 14, "t": "Entry", "in": 11, "at": 2}
+{"s": 14, "n": "Name", "v": "Kind of Blue"}
+{"s": 14, "n": "Description", "v": "A jazz album"}
+{"s": 14, "n": "Category", "v": "Music"}
+{"d": 15, "t": "Entry", "in": 11, "at": 3}
+{"s": 15, "n": "Name", "v": "Abbey Road"}
+{"s": 15, "n": "Description", "v": "A rock album"}
+{"s": 15, "n": "Category", "v": "Music"}
+{"d": 16, "t": "Entry", "in": 11, "at": 4}
+{"s": 16, "n": "Name", "v": "Casablanca"}
+{"s": 16, "n": "Description", "v": "A classic film"}
+{"s": 16, "n": "Category", "v": "Films"}
+{"d": 17, "t": "Finder", "in": 6, "at": 2}
+{"s": 17, "n": "name", "v": "CategoryFinder"}
+{"d": 18, "t": "TextBlock", "in": 17, "at": 0}
+{"s": 18, "n": "@as", "v": "heading"}
+{"s": 18, "n": "name", "v": "CategoryFinderHeading"}
+{"s": 18, "n": "text", "v": "Categories"}
+{"d": 19, "t": "Collection", "in": 17, "at": 1}
+{"s": 19, "n": "@as", "v": "collection"}
+{"s": 19, "n": "name", "v": "FilteredCategories"}
+{"s": 19, "n": "entity", "v": "Category"}
+{"s": 19, "n": "producer", "v": "Filter"}
+{"s": 19, "n": "sourceCollection", "v": "Categories"}
+{"d": 20, "t": "Viewer", "in": 17, "at": 2}
+{"s": 20, "n": "@as", "v": "viewer"}
+{"s": 20, "n": "name", "v": "CategoryViewer"}
+{"s": 20, "n": "selectionSurface", "v": "List"}
+{"s": 17, "n": "announces.Selected", "v": "CategorySelected"}
+{"d": 21, "t": "Manager", "in": 6, "at": 3}
+{"s": 21, "n": "name", "v": "ItemManager"}
+{"s": 21, "n": "entity", "v": "Item"}
+{"s": 21, "n": "managerOrientation", "v": "Horizontal"}
+{"s": 21, "n": "gridColumn", "v": 1}
+{"d": 22, "t": "Finder", "in": 21, "at": 0}
+{"s": 22, "n": "@as", "v": "finder"}
+{"s": 22, "n": "name", "v": "ItemFinder"}
+{"d": 23, "t": "TextBlock", "in": 22, "at": 0}
+{"s": 23, "n": "@as", "v": "heading"}
+{"s": 23, "n": "name", "v": "ItemFinderHeading"}
+{"s": 23, "n": "text", "v": "Items"}
+{"d": 24, "t": "Criteria", "in": 22, "at": 1}
+{"s": 24, "n": "@as", "v": "filterSet"}
+{"s": 24, "n": "name", "v": "ItemFilterSet"}
+{"s": 24, "n": "orientation", "v": "Horizontal"}
+{"s": 24, "n": "triggerMode", "v": "Manual"}
+{"d": 25, "t": "Collection", "in": 22, "at": 2}
+{"s": 25, "n": "@as", "v": "collection"}
+{"s": 25, "n": "name", "v": "FilteredItems"}
+{"s": 25, "n": "producer", "v": "Filter"}
+{"s": 25, "n": "sourceCollection", "v": "Items"}
+{"d": 26, "t": "Viewer", "in": 22, "at": 3}
+{"s": 26, "n": "@as", "v": "viewer"}
+{"s": 26, "n": "name", "v": "ItemViewer"}
+{"s": 26, "n": "selectionSurface", "v": "Table"}
+{"s": 22, "n": "listens.Requery", "v": "CategorySelected"}
+{"s": 22, "n": ["picks","Requery.Category"], "v": "Name"}
+{"d": 27, "t": "TextBlock", "in": 21, "at": 1}
+{"s": 27, "n": "@as", "v": "maintainerHeader"}
+{"s": 27, "n": "name", "v": "ItemMaintainerHeading"}
+{"s": 27, "n": "text", "v": "Item"}
+{"d": 28, "t": "Maintainer", "in": 21, "at": 2}
+{"s": 28, "n": "@as", "v": "maintainer"}
+{"s": 28, "n": "name", "v": "ItemMaintainer"}
+{"s": 28, "n": "commandsOrientation", "v": "Horizontal"}
+{"d": 29, "t": "Entity", "in": "NewApp", "at": 3}
+{"s": 29, "n": "@in", "v": "worldModel.entities"}
+{"s": 29, "n": "name", "v": "Category"}
+{"d": 30, "t": "Field", "in": 29, "at": 0}
+{"s": 30, "n": "name", "v": "Name"}
+{"s": 30, "n": "type", "v": "string"}
+{"s": 30, "n": "isKey", "v": true}
+{"s": 30, "n": "required", "v": true}
+{"s": 30, "n": "searchable", "v": true}
+{"d": 31, "t": "Entity", "in": "NewApp", "at": 4}
+{"s": 31, "n": "@in", "v": "worldModel.entities"}
+{"s": 31, "n": "name", "v": "Item"}
+{"d": 32, "t": "Field", "in": 31, "at": 0}
+{"s": 32, "n": "name", "v": "Name"}
+{"s": 32, "n": "type", "v": "string"}
+{"s": 32, "n": "required", "v": true}
+{"s": 32, "n": "searchable", "v": true}
+{"d": 33, "t": "Field", "in": 31, "at": 1}
+{"s": 33, "n": "name", "v": "Description"}
+{"s": 33, "n": "type", "v": "string"}
+{"d": 34, "t": "Field", "in": 31, "at": 2}
+{"s": 34, "n": "name", "v": "Category"}
+{"s": 34, "n": "type", "v": "string"}
+{"s": 34, "n": "required", "v": true}

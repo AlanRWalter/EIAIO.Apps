@@ -1,0 +1,163 @@
+{
+  "format": "EIAIO Lists of Values",
+  "lists": [
+    {
+      "name": "YesNo",
+      "help": "A plain yes or no.",
+      "values": [
+        {
+          "code": "Yes",
+          "label": "Yes"
+        },
+        {
+          "code": "No",
+          "label": "No"
+        }
+      ]
+    },
+    {
+      "name": "Orientation",
+      "help": "Which way a panel lays out its parts.",
+      "values": [
+        {
+          "code": "Horizontal",
+          "label": "Horizontal"
+        },
+        {
+          "code": "Vertical",
+          "label": "Vertical"
+        }
+      ]
+    },
+    {
+      "name": "HorizontalAlignment",
+      "help": "Where a part sits across the space it is given.",
+      "values": [
+        {
+          "code": "Left",
+          "label": "Left"
+        },
+        {
+          "code": "Center",
+          "label": "Centre"
+        },
+        {
+          "code": "Right",
+          "label": "Right"
+        },
+        {
+          "code": "Stretch",
+          "label": "Stretch"
+        }
+      ]
+    },
+    {
+      "name": "VerticalAlignment",
+      "help": "Where a part sits up and down in the space it is given.",
+      "values": [
+        {
+          "code": "Top",
+          "label": "Top"
+        },
+        {
+          "code": "Center",
+          "label": "Centre"
+        },
+        {
+          "code": "Bottom",
+          "label": "Bottom"
+        },
+        {
+          "code": "Stretch",
+          "label": "Stretch"
+        }
+      ]
+    },
+    {
+      "name": "StrokeStyle",
+      "help": "How a line is drawn.",
+      "values": [
+        {
+          "code": "Solid",
+          "label": "Solid"
+        },
+        {
+          "code": "Dashed",
+          "label": "Dashed"
+        },
+        {
+          "code": "Dotted",
+          "label": "Dotted"
+        }
+      ]
+    },
+    {
+      "name": "DateStyle",
+      "help": "How long a date is when it is shown.",
+      "values": [
+        {
+          "code": "short",
+          "label": "Short"
+        },
+        {
+          "code": "medium",
+          "label": "Medium"
+        },
+        {
+          "code": "long",
+          "label": "Long"
+        }
+      ]
+    },
+    {
+      "name": "TimeStyle",
+      "help": "How long a time is when it is shown.",
+      "values": [
+        {
+          "code": "short",
+          "label": "Short"
+        },
+        {
+          "code": "medium",
+          "label": "Medium"
+        },
+        {
+          "code": "long",
+          "label": "Long"
+        }
+      ]
+    },
+    {
+      "name": "NumberStyle",
+      "help": "How a number is shown.",
+      "values": [
+        {
+          "code": "decimal",
+          "label": "Decimal"
+        },
+        {
+          "code": "currency",
+          "label": "Currency"
+        },
+        {
+          "code": "percent",
+          "label": "Percent"
+        }
+      ]
+    },
+    {
+      "name": "Theme",
+      "help": "Light or dark colours.",
+      "values": [
+        {
+          "code": "light",
+          "label": "Light"
+        },
+        {
+          "code": "dark",
+          "label": "Dark"
+        }
+      ]
+    }
+  ]
+}

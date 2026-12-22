@@ -1,0 +1,180 @@
+{
+  "$description": "Skin refresh (2026-11-04): the Amber house Skin, Light Mode. Quiet neutral surfaces, borders and text; EIAIO Amber (#E1A100) kept as the one accent, for selection, active tabs, links and progress, not for every button and header. References Primitive names only.",
+  "color": {
+    "$type": "color",
+    "action": {
+      "primary": {
+        "$value": "{primitive.color.amber.600}"
+      }
+    },
+    "on-action": {
+      "primary": {
+        "$value": "{primitive.color.neutral.950}"
+      }
+    },
+    "border": {
+      "action": {
+        "$value": "{primitive.color.amber.700}"
+      },
+      "subtle": {
+        "$value": "{primitive.color.neutral.200}"
+      },
+      "divider": {
+        "$value": "{primitive.color.neutral.150}"
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "{primitive.color.neutral.950}"
+      },
+      "secondary": {
+        "$value": "{primitive.color.neutral.600}"
+      }
+    },
+    "surface": {
+      "default": {
+        "$value": "{primitive.color.neutral.0}"
+      },
+      "muted": {
+        "$value": "{primitive.color.neutral.100}"
+      }
+    },
+    "accent": {
+      "$description": "Manager accents, one per Manager by its permanent id. Skin refresh: only a whisper of each hue (the 50 step) with plain text, so panels read as one family.",
+      "1": {
+        "surface": {
+          "$value": "{primitive.color.blue.50}"
+        },
+        "text": {
+          "$value": "{primitive.color.neutral.900}"
+        }
+      },
+      "2": {
+        "surface": {
+          "$value": "{primitive.color.green.50}"
+        },
+        "text": {
+          "$value": "{primitive.color.neutral.900}"
+        }
+      },
+      "3": {
+        "surface": {
+          "$value": "{primitive.color.teal.50}"
+        },
+        "text": {
+          "$value": "{primitive.color.neutral.900}"
+        }
+      },
+      "4": {
+        "surface": {
+          "$value": "{primitive.color.violet.50}"
+        },
+        "text": {
+          "$value": "{primitive.color.neutral.900}"
+        }
+      },
+      "5": {
+        "surface": {
+          "$value": "{primitive.color.rose.50}"
+        },
+        "text": {
+          "$value": "{primitive.color.neutral.900}"
+        }
+      },
+      "6": {
+        "surface": {
+          "$value": "{primitive.color.amber.50}"
+        },
+        "text": {
+          "$value": "{primitive.color.neutral.900}"
+        }
+      }
+    },
+    "status": {
+      "error": {
+        "$value": "{primitive.color.rose.700}"
+      },
+      "warning": {
+        "$value": "{primitive.color.amber.700}"
+      },
+      "success": {
+        "$value": "{primitive.color.green.700}"
+      }
+    }
+  },
+  "weight": {
+    "$type": "fontWeight",
+    "emphasis": {
+      "$value": "{primitive.fontWeight.bold}"
+    },
+    "regular": {
+      "$value": "{primitive.fontWeight.regular}"
+    },
+    "heading": {
+      "$value": "{primitive.fontWeight.semibold}",
+      "$description": "Headings and panel titles: lighter than bold."
+    }
+  },
+  "border": {
+    "$type": "dimension",
+    "thick": {
+      "$value": "{primitive.dimension.2}"
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "gap": {
+      "$value": "{primitive.space.4}",
+      "$description": "Between siblings in a stack."
+    },
+    "inset": {
+      "$value": "{primitive.space.12}"
+    },
+    "section": {
+      "$value": "{primitive.space.16}"
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "control": {
+      "$value": "{primitive.radius.4}",
+      "$description": "Buttons, text boxes and drop-downs: one quiet 4px corner everywhere."
+    }
+  },
+  "size": {
+    "text": {
+      "$type": "dimension",
+      "caption": {
+        "$value": "{primitive.fontSize.12}"
+      },
+      "body": {
+        "$value": "{primitive.fontSize.14}"
+      },
+      "subheading": {
+        "$value": "{primitive.fontSize.16}"
+      },
+      "heading": {
+        "$value": "{primitive.fontSize.18}"
+      },
+      "title": {
+        "$value": "{primitive.fontSize.24}"
+      }
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "body": {
+      "$value": "{primitive.fontFamily.sans}"
+    }
+  },
+  "touch": {
+    "$type": "dimension",
+    "$description": "Sizes a finger can hit: about 40 points tall, as phones advise.",
+    "controlHeight": {
+      "$value": "40"
+    },
+    "buttonPadding": {
+      "$value": "14,4"
+    }
+  }
+}

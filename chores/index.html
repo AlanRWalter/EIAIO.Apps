@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chores</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <!-- A phone's home screen: iPhone reads apple-touch-icon (a PNG) and these meta lines, Android the manifest. -->
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Chores" />
+  <meta name="theme-color" content="#8a6d2f" />
+  <link rel="stylesheet" href="eiaio.css" />
+</head>
+<body>
+  <header id="status">
+    <span id="status-text" role="status">Loading…</span>
+    <details id="records" class="records">
+      <summary>Records</summary>
+      <div class="menu">
+        <button id="export">Export a copy…</button>
+        <button id="import">Import a copy…</button>
+        <button id="keep-in-file" title="Keep them in a file you choose, such as one in your OneDrive or Google Drive folder">Keep in a file…</button>
+        <button id="use-file" title="Use records kept in a file, for example from another computer">Use a kept file…</button>
+        <button id="reconnect">Reconnect the kept file</button>
+        <button id="unlink">Stop keeping in the file</button>
+      </div>
+      <input id="import-file" type="file" accept=".json,application/json" hidden />
+    </details>
+  </header>
+  <main id="app"></main>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

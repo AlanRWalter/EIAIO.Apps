@@ -1,0 +1,171 @@
+{"d": "AppConfig", "t": "Document", "at": 0}
+{"s": "AppConfig", "n": "$schema", "v": "https://eiaio.dev/schema/v5.1_ApplicationConfig.schema.json"}
+{"s": "AppConfig", "n": "application.name", "v": "NewApp"}
+{"s": "AppConfig", "n": "application.appId", "v": "dev.eiaio.newapp"}
+{"s": "AppConfig", "n": "application.version", "v": "0.1.0"}
+{"s": "AppConfig", "n": "application.description", "v": "A menu bar, a toolbar, a workspace and a status bar. File > Exit closes the app; New, Open and Save on the menu and the toolbar each post one message for you to wire."}
+{"d": 1, "t": "Assembly", "in": "AppConfig", "at": 0}
+{"s": 1, "n": "name", "v": "NewApp"}
+{"s": 1, "n": "path", "v": "NewApp.assembly.json"}
+{"s": "AppConfig", "n": "startup.behavior", "v": "Init"}
+{"s": "AppConfig", "n": "startup.function", "v": "RenderMainWindow"}
+{"s": "AppConfig", "n": "routing.initialScreen", "v": "MainWindow"}
+{"s": "AppConfig", "n": "capabilities.actions", "v": []}
+{"d": "NewApp", "t": "Document", "at": 1}
+{"s": "NewApp", "n": "$schema", "v": "https://eiaio.dev/schema/v5.1_Assembly.schema.json"}
+{"s": "NewApp", "n": "assembly.name", "v": "NewApp"}
+{"s": "NewApp", "n": "assembly.version", "v": "0.1.0"}
+{"s": "NewApp", "n": "assembly.description", "v": "A menu bar, a toolbar, a workspace and a status bar. File > Exit closes the app; New, Open and Save on the menu and the toolbar each post one message for you to wire."}
+{"d": 2, "t": "Behaviour", "in": "NewApp", "at": 0}
+{"s": 2, "n": "name", "v": "Init"}
+{"s": 2, "n": "trigger", "v": "AppStart"}
+{"s": 2, "n": "function", "v": "Init"}
+{"s": 2, "n": "parameters", "v": {}}
+{"d": 3, "t": "Function", "in": "NewApp", "at": 1}
+{"s": 3, "n": "name", "v": "RenderMainWindow"}
+{"s": 3, "n": "type", "v": "UIStateFunction"}
+{"d": 4, "t": "DeclarativeUI", "in": 3, "at": 0}
+{"s": 4, "n": "@as", "v": "implementation"}
+{"s": 4, "n": "uiRoot", "v": "MainWindow"}
+{"d": 5, "t": "Window", "in": "NewApp", "at": 2}
+{"s": 5, "n": "@in", "v": "uiModel.windows"}
+{"s": 5, "n": "name", "v": "MainWindow"}
+{"s": 5, "n": "title", "v": "NewApp"}
+{"d": 6, "t": "Grid", "in": 5, "at": 0}
+{"s": 6, "n": "@as", "v": "content"}
+{"s": 6, "n": "name", "v": "MainGrid"}
+{"s": 6, "n": "rows", "v": 4}
+{"s": 6, "n": "columns", "v": 1}
+{"s": 6, "n": "rowHeights", "v": ["Auto","Auto","*","Auto"]}
+{"s": 6, "n": "columnWidths", "v": ["*"]}
+{"d": 7, "t": "MenuBar", "in": 6, "at": 0}
+{"s": 7, "n": "name", "v": "MainMenuBar"}
+{"d": 8, "t": "MenuBar", "in": 7, "at": 0}
+{"s": 8, "n": "name", "v": "FileMenu"}
+{"s": 8, "n": "header", "v": "File"}
+{"d": 9, "t": "MenuBar", "in": 8, "at": 0}
+{"s": 9, "n": "name", "v": "NewMenuItem"}
+{"s": 9, "n": "header", "v": "New"}
+{"s": 9, "n": "command", "v": "NewMenuItemChosen"}
+{"d": 10, "t": "MenuBar", "in": 8, "at": 1}
+{"s": 10, "n": "name", "v": "OpenMenuItem"}
+{"s": 10, "n": "header", "v": "Open"}
+{"s": 10, "n": "command", "v": "OpenMenuItemChosen"}
+{"d": 11, "t": "MenuBar", "in": 8, "at": 2}
+{"s": 11, "n": "name", "v": "SaveMenuItem"}
+{"s": 11, "n": "header", "v": "Save"}
+{"s": 11, "n": "command", "v": "SaveMenuItemChosen"}
+{"d": 12, "t": "MenuBar", "in": 8, "at": 3}
+{"s": 12, "n": "name", "v": "SaveAsMenuItem"}
+{"s": 12, "n": "header", "v": "Save As"}
+{"s": 12, "n": "command", "v": "SaveAsMenuItemChosen"}
+{"d": 13, "t": "MenuBar", "in": 8, "at": 4}
+{"s": 13, "n": "name", "v": "FileMenuSeparator"}
+{"s": 13, "n": "isSeparator", "v": true}
+{"d": 14, "t": "MenuBar", "in": 8, "at": 5}
+{"s": 14, "n": "name", "v": "ExitMenuItem"}
+{"s": 14, "n": "header", "v": "Exit"}
+{"s": 14, "n": "command", "v": "ExitMenuItemChosen"}
+{"d": 15, "t": "MenuBar", "in": 7, "at": 1}
+{"s": 15, "n": "name", "v": "EditMenu"}
+{"s": 15, "n": "header", "v": "Edit"}
+{"d": 16, "t": "MenuBar", "in": 15, "at": 0}
+{"s": 16, "n": "name", "v": "UndoMenuItem"}
+{"s": 16, "n": "header", "v": "Undo"}
+{"s": 16, "n": "command", "v": "UndoMenuItemChosen"}
+{"d": 17, "t": "MenuBar", "in": 15, "at": 1}
+{"s": 17, "n": "name", "v": "RedoMenuItem"}
+{"s": 17, "n": "header", "v": "Redo"}
+{"s": 17, "n": "command", "v": "RedoMenuItemChosen"}
+{"d": 18, "t": "MenuBar", "in": 15, "at": 2}
+{"s": 18, "n": "name", "v": "EditMenuSeparator"}
+{"s": 18, "n": "isSeparator", "v": true}
+{"d": 19, "t": "MenuBar", "in": 15, "at": 3}
+{"s": 19, "n": "name", "v": "CutMenuItem"}
+{"s": 19, "n": "header", "v": "Cut"}
+{"s": 19, "n": "command", "v": "CutMenuItemChosen"}
+{"d": 20, "t": "MenuBar", "in": 15, "at": 4}
+{"s": 20, "n": "name", "v": "CopyMenuItem"}
+{"s": 20, "n": "header", "v": "Copy"}
+{"s": 20, "n": "command", "v": "CopyMenuItemChosen"}
+{"d": 21, "t": "MenuBar", "in": 15, "at": 5}
+{"s": 21, "n": "name", "v": "PasteMenuItem"}
+{"s": 21, "n": "header", "v": "Paste"}
+{"s": 21, "n": "command", "v": "PasteMenuItemChosen"}
+{"d": 22, "t": "MenuBar", "in": 7, "at": 2}
+{"s": 22, "n": "name", "v": "ViewMenu"}
+{"s": 22, "n": "header", "v": "View"}
+{"d": 23, "t": "MenuBar", "in": 22, "at": 0}
+{"s": 23, "n": "name", "v": "ShowToolbarMenuItem"}
+{"s": 23, "n": "header", "v": "Toolbar"}
+{"s": 23, "n": "command", "v": "ShowToolbarMenuItemChosen"}
+{"d": 24, "t": "MenuBar", "in": 22, "at": 1}
+{"s": 24, "n": "name", "v": "ShowStatusBarMenuItem"}
+{"s": 24, "n": "header", "v": "Status Bar"}
+{"s": 24, "n": "command", "v": "ShowStatusBarMenuItemChosen"}
+{"d": 25, "t": "MenuBar", "in": 7, "at": 3}
+{"s": 25, "n": "name", "v": "HelpMenu"}
+{"s": 25, "n": "header", "v": "Help"}
+{"d": 26, "t": "MenuBar", "in": 25, "at": 0}
+{"s": 26, "n": "name", "v": "AboutMenuItem"}
+{"s": 26, "n": "header", "v": "About NewApp"}
+{"s": 26, "n": "command", "v": "AboutMenuItemChosen"}
+{"d": 27, "t": "Toolbar", "in": 6, "at": 1}
+{"s": 27, "n": "name", "v": "MainToolbar"}
+{"s": 27, "n": "gridRow", "v": 1}
+{"d": 28, "t": "Button", "in": 27, "at": 0}
+{"s": 28, "n": "name", "v": "NewButton"}
+{"s": 28, "n": "text", "v": "New"}
+{"s": 28, "n": "command", "v": "NewButtonPressed"}
+{"d": 29, "t": "Button", "in": 27, "at": 1}
+{"s": 29, "n": "name", "v": "OpenButton"}
+{"s": 29, "n": "text", "v": "Open"}
+{"s": 29, "n": "command", "v": "OpenButtonPressed"}
+{"d": 30, "t": "Button", "in": 27, "at": 2}
+{"s": 30, "n": "name", "v": "SaveButton"}
+{"s": 30, "n": "text", "v": "Save"}
+{"s": 30, "n": "command", "v": "SaveButtonPressed"}
+{"d": 31, "t": "Grid", "in": 6, "at": 2}
+{"s": 31, "n": "name", "v": "WorkspaceGrid"}
+{"s": 31, "n": "rows", "v": 1}
+{"s": 31, "n": "columns", "v": 1}
+{"s": 31, "n": "rowHeights", "v": ["*"]}
+{"s": 31, "n": "columnWidths", "v": ["*"]}
+{"d": 32, "t": "Label", "in": 31, "at": 0}
+{"s": 32, "n": "name", "v": "WorkspaceLabel"}
+{"s": 32, "n": "text", "v": "Workspace"}
+{"s": 31, "n": "gridRow", "v": 2}
+{"d": 33, "t": "StatusBar", "in": 6, "at": 3}
+{"s": 33, "n": "name", "v": "MainStatusBar"}
+{"s": 33, "n": "gridRow", "v": 3}
+{"d": 34, "t": "TextBlock", "in": 33, "at": 0}
+{"s": 34, "n": "name", "v": "StatusText"}
+{"s": 34, "n": "text", "v": "Ready"}
+{"d": 35, "t": "Route", "in": "NewApp", "at": 3}
+{"s": 35, "n": "@in", "v": "messageProcessor.routes"}
+{"s": 35, "n": "on", "v": "ExitMenuItemChosen"}
+{"s": 35, "n": "post", "v": "MainWindowClose"}
+{"d": 36, "t": "Route", "in": "NewApp", "at": 4}
+{"s": 36, "n": "@in", "v": "messageProcessor.routes"}
+{"s": 36, "n": "on", "v": "NewMenuItemChosen"}
+{"s": 36, "n": "post", "v": "NewRequested"}
+{"d": 37, "t": "Route", "in": "NewApp", "at": 5}
+{"s": 37, "n": "@in", "v": "messageProcessor.routes"}
+{"s": 37, "n": "on", "v": "NewButtonPressed"}
+{"s": 37, "n": "post", "v": "NewRequested"}
+{"d": 38, "t": "Route", "in": "NewApp", "at": 6}
+{"s": 38, "n": "@in", "v": "messageProcessor.routes"}
+{"s": 38, "n": "on", "v": "OpenMenuItemChosen"}
+{"s": 38, "n": "post", "v": "OpenRequested"}
+{"d": 39, "t": "Route", "in": "NewApp", "at": 7}
+{"s": 39, "n": "@in", "v": "messageProcessor.routes"}
+{"s": 39, "n": "on", "v": "OpenButtonPressed"}
+{"s": 39, "n": "post", "v": "OpenRequested"}
+{"d": 40, "t": "Route", "in": "NewApp", "at": 8}
+{"s": 40, "n": "@in", "v": "messageProcessor.routes"}
+{"s": 40, "n": "on", "v": "SaveMenuItemChosen"}
+{"s": 40, "n": "post", "v": "SaveRequested"}
+{"d": 41, "t": "Route", "in": "NewApp", "at": 9}
+{"s": 41, "n": "@in", "v": "messageProcessor.routes"}
+{"s": 41, "n": "on", "v": "SaveButtonPressed"}
+{"s": 41, "n": "post", "v": "SaveRequested"}

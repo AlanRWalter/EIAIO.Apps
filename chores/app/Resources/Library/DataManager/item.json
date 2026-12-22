@@ -1,0 +1,6 @@
+{
+  "title": "Data Manager",
+  "description": "A tab for each kind of record, each with a Manager to find, add, change and delete them. Starts with Items and Categories and sample records you can rename or replace on the Model tab.",
+  "kind": "App",
+  "order": 5
+}

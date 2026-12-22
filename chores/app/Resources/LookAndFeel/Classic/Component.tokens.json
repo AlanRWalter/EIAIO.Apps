@@ -1,0 +1,24 @@
+{
+  "$description": "Skin tract Phase D (TP-Skin-PhaseD-RealHousePaletteAndContent): real Component content for the Classic Skin. Covers every real (Kind, Property) pair the earlier flat Skin file authored, same coverage, modernized values, referencing Semantic names only (Skin_Foundations_Spec.md §3 Decision 3). Border.Color intentionally references the same Semantic token as Default/Component.tokens.json's own Button.Background, preserving the real, confirmed relationship both flat files' identical hardcoded #2D6CDF encoded, now through a shared Semantic token instead of a coincidence. Kind-named groups are mixed-type, so every leaf below states its own $type directly.",
+  "NumberBox": {
+    "BorderThickness": { "$type": "dimension", "$value": "{semantic.border.thick}" }
+  },
+  "HyperlinkButton": {
+    "Color": { "$type": "color", "$value": "{semantic.color.action.primary}" }
+  },
+  "Slider": {
+    "FontWeight": { "$type": "fontWeight", "$value": "{semantic.weight.emphasis}" }
+  },
+  "GroupBox": {
+    "FontWeight": { "$type": "fontWeight", "$value": "{semantic.weight.regular}" }
+  },
+  "TabControl": {
+    "Background": { "$type": "color", "$value": "{semantic.color.surface.muted}" }
+  },
+  "Canvas": {
+    "Background": { "$type": "color", "$value": "{semantic.color.surface.muted}" }
+  },
+  "Border": {
+    "Color": { "$type": "color", "$value": "{semantic.color.action.primary}" }
+  }
+}
