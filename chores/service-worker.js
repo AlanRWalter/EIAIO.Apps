@@ -18,3 +18,4 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || new URL(event.request.url).origin !== location.origin) return;
   event.respondWith(caches.match(event.request, { ignoreSearch: true }).then(found => found || fetch(event.request)));
 });
+// eiaio-b8027d9be5e7c7ff

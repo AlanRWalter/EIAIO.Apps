@@ -10,7 +10,8 @@
           --accent: #d7b46a; --accent-soft: #3a3226; --chosen: #5a4824; --bad: #ef8a80; }
 }
 body { margin: 0; background: var(--page); }
-#status { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 16px;
+/* Sticky at the top, so Safari on an iPhone treats it as the page's own top bar instead of blurring it under the clock. */
+#status { position: sticky; top: 0; z-index: 5; background: var(--page); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 16px;
           font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); }
 #status-text { transition: opacity .6s; }
 #status-text.quiet { opacity: .5; }
