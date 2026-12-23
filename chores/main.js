@@ -18,6 +18,13 @@ const started = performance.now();
 // A browser that keeps no offline copy (some built-in or private browsers refuse) still runs the app; it just needs
 // the network each time.
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('service-worker.js').catch(e => console.info('No offline copy:', e.message));
+// The page opens from its offline copy, so a newer version published since is fetched in the background and used
+// from the next open. Say so, or the person sees the old version and can't tell why.
+if (navigator.serviceWorker?.controller) navigator.serviceWorker.addEventListener('controllerchange', () => {
+  status('A newer version has been downloaded. Close the app and open it again to use it.');
+  document.getElementById('status-text').classList.remove('quiet');
+  clearTimeout(window.quieten);
+});
 // Asks the browser not to clear this page's records when the device runs short of space or the page goes unused
 // for a while (Safari otherwise may after seven days). A browser may say no; the records then stay as before.
 navigator.storage?.persist?.().catch(() => {});
@@ -77,5 +84,5 @@ if (problem) status(`${bundle.title} could not start: ${problem}`);
 else {
   status(`${bundle.title} · ready in ${Math.round(performance.now() - started)} ms · records ${where()}`);
   shared.follow();
-  setTimeout(() => document.getElementById('status-text').classList.add('quiet'), 3000);
+  window.quieten = setTimeout(() => document.getElementById('status-text').classList.add('quiet'), 3000);
 }
