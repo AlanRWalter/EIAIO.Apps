@@ -1,0 +1,43 @@
+{"d": "AppConfig", "t": "Document", "at": 0}
+{"s": "AppConfig", "n": "$schema", "v": "https://eiaio.dev/schema/v5.1_ApplicationConfig.schema.json"}
+{"s": "AppConfig", "n": "application.name", "v": "NewApp"}
+{"s": "AppConfig", "n": "application.appId", "v": "dev.eiaio.newapp"}
+{"s": "AppConfig", "n": "application.version", "v": "0.1.0"}
+{"s": "AppConfig", "n": "application.description", "v": "NewApp, created from the Workbench with File > New App."}
+{"d": 1, "t": "Assembly", "in": "AppConfig", "at": 0}
+{"s": 1, "n": "name", "v": "NewApp"}
+{"s": 1, "n": "path", "v": "NewApp.assembly.json"}
+{"s": "AppConfig", "n": "startup.behavior", "v": "Init"}
+{"s": "AppConfig", "n": "startup.function", "v": "RenderMainWindow"}
+{"s": "AppConfig", "n": "routing.initialScreen", "v": "MainWindow"}
+{"s": "AppConfig", "n": "capabilities.actions", "v": []}
+{"d": "NewApp", "t": "Document", "at": 1}
+{"s": "NewApp", "n": "$schema", "v": "https://eiaio.dev/schema/v5.1_Assembly.schema.json"}
+{"s": "NewApp", "n": "assembly.name", "v": "NewApp"}
+{"s": "NewApp", "n": "assembly.version", "v": "0.1.0"}
+{"s": "NewApp", "n": "assembly.description", "v": "NewApp, created from the Workbench with File > New App."}
+{"d": 2, "t": "Behaviour", "in": "NewApp", "at": 0}
+{"s": 2, "n": "name", "v": "Init"}
+{"s": 2, "n": "trigger", "v": "AppStart"}
+{"s": 2, "n": "function", "v": "Init"}
+{"s": 2, "n": "parameters", "v": {}}
+{"d": 3, "t": "Function", "in": "NewApp", "at": 1}
+{"s": 3, "n": "name", "v": "RenderMainWindow"}
+{"s": 3, "n": "type", "v": "UIStateFunction"}
+{"d": 4, "t": "DeclarativeUI", "in": 3, "at": 0}
+{"s": 4, "n": "@as", "v": "implementation"}
+{"s": 4, "n": "uiRoot", "v": "MainWindow"}
+{"d": 5, "t": "Window", "in": "NewApp", "at": 2}
+{"s": 5, "n": "@in", "v": "uiModel.windows"}
+{"s": 5, "n": "name", "v": "MainWindow"}
+{"s": 5, "n": "title", "v": "NewApp"}
+{"d": 6, "t": "Grid", "in": 5, "at": 0}
+{"s": 6, "n": "@as", "v": "content"}
+{"s": 6, "n": "name", "v": "MainGrid"}
+{"s": 6, "n": "rows", "v": 1}
+{"s": 6, "n": "columns", "v": 1}
+{"s": 6, "n": "rowHeights", "v": ["*"]}
+{"s": 6, "n": "columnWidths", "v": ["*"]}
+{"d": 7, "t": "Label", "in": 6, "at": 0}
+{"s": 7, "n": "name", "v": "WelcomeLabel"}
+{"s": 7, "n": "text", "v": "NewApp"}

@@ -1,0 +1,257 @@
+{
+  "$description": "Roomy Skin Component layer: the Amber look with bigger text and taller, wider controls, so every button and box is easy to hit with a finger on a phone or tablet. References Semantic names only.",
+  "Button": {
+    "Background": {
+      "$type": "color",
+      "$value": "{semantic.color.surface.default}"
+    },
+    "Color": {
+      "$type": "color",
+      "$value": "{semantic.color.text.primary}"
+    },
+    "BorderBrush": {
+      "$type": "color",
+      "$value": "{semantic.color.border.subtle}"
+    },
+    "FontWeight": {
+      "$type": "fontWeight",
+      "$value": "{semantic.weight.regular}"
+    },
+    "CornerRadius": {
+      "$type": "dimension",
+      "$value": "{semantic.radius.control}"
+    },
+    "FontSize": {
+      "$type": "dimension",
+      "$value": "{semantic.size.text.subheading}"
+    },
+    "Padding": {
+      "$type": "dimension",
+      "$value": "{semantic.touch.buttonPadding}"
+    },
+    "Height": {
+      "$type": "dimension",
+      "$value": "{semantic.touch.controlHeight}"
+    }
+  },
+  "Label": {
+    "Color": {
+      "$type": "color",
+      "$value": "{semantic.color.text.primary}"
+    },
+    "FontWeight": {
+      "$type": "fontWeight",
+      "$value": "{semantic.weight.regular}"
+    },
+    "HeadingFontSize": {
+      "$type": "dimension",
+      "$value": "{semantic.size.text.subheading}"
+    },
+    "HeadingFontWeight": {
+      "$type": "fontWeight",
+      "$value": "{semantic.weight.heading}"
+    },
+    "FontSize": {
+      "$type": "dimension",
+      "$value": "{semantic.size.text.subheading}"
+    }
+  },
+  "CheckBox": {
+    "Color": {
+      "$type": "color",
+      "$value": "{semantic.color.text.primary}"
+    }
+  },
+  "RadioButton": {
+    "Color": {
+      "$type": "color",
+      "$value": "{semantic.color.text.primary}"
+    }
+  },
+  "ComboBox": {
+    "BorderBrush": {
+      "$type": "color",
+      "$value": "{semantic.color.border.subtle}"
+    },
+    "CornerRadius": {
+      "$type": "dimension",
+      "$value": "{semantic.radius.control}"
+    },
+    "FontSize": {
+      "$type": "dimension",
+      "$value": "{semantic.size.text.subheading}"
+    },
+    "Height": {
+      "$type": "dimension",
+      "$value": "{semantic.touch.controlHeight}"
+    }
+  },
+  "TextBox": {
+    "CornerRadius": {
+      "$type": "dimension",
+      "$value": "{semantic.radius.control}"
+    },
+    "FontSize": {
+      "$type": "dimension",
+      "$value": "{semantic.size.text.subheading}"
+    },
+    "Height": {
+      "$type": "dimension",
+      "$value": "{semantic.touch.controlHeight}"
+    }
+  },
+  "TextArea": {
+    "CornerRadius": {
+      "$type": "dimension",
+      "$value": "{semantic.radius.control}"
+    },
+    "FontSize": {
+      "$type": "dimension",
+      "$value": "{semantic.size.text.subheading}"
+    }
+  },
+  "NumberBox": {
+    "CornerRadius": {
+      "$type": "dimension",
+      "$value": "{semantic.radius.control}"
+    },
+    "FontSize": {
+      "$type": "dimension",
+      "$value": "{semantic.size.text.subheading}"
+    },
+    "Height": {
+      "$type": "dimension",
+      "$value": "{semantic.touch.controlHeight}"
+    }
+  },
+  "PasswordBox": {
+    "CornerRadius": {
+      "$type": "dimension",
+      "$value": "{semantic.radius.control}"
+    },
+    "FontSize": {
+      "$type": "dimension",
+      "$value": "{semantic.size.text.subheading}"
+    },
+    "Height": {
+      "$type": "dimension",
+      "$value": "{semantic.touch.controlHeight}"
+    }
+  },
+  "StackPanel": {
+    "Spacing": {
+      "$type": "dimension",
+      "$value": "{semantic.space.gap}"
+    }
+  },
+  "Stack": {
+    "Spacing": {
+      "$type": "dimension",
+      "$value": "{semantic.space.gap}"
+    }
+  },
+  "Manager": {
+    "Accent1Background": {
+      "$type": "color",
+      "$value": "{semantic.color.accent.1.surface}"
+    },
+    "Accent1Color": {
+      "$type": "color",
+      "$value": "{semantic.color.accent.1.text}"
+    },
+    "Accent2Background": {
+      "$type": "color",
+      "$value": "{semantic.color.accent.2.surface}"
+    },
+    "Accent2Color": {
+      "$type": "color",
+      "$value": "{semantic.color.accent.2.text}"
+    },
+    "Accent3Background": {
+      "$type": "color",
+      "$value": "{semantic.color.accent.3.surface}"
+    },
+    "Accent3Color": {
+      "$type": "color",
+      "$value": "{semantic.color.accent.3.text}"
+    },
+    "Accent4Background": {
+      "$type": "color",
+      "$value": "{semantic.color.accent.4.surface}"
+    },
+    "Accent4Color": {
+      "$type": "color",
+      "$value": "{semantic.color.accent.4.text}"
+    },
+    "Accent5Background": {
+      "$type": "color",
+      "$value": "{semantic.color.accent.5.surface}"
+    },
+    "Accent5Color": {
+      "$type": "color",
+      "$value": "{semantic.color.accent.5.text}"
+    },
+    "Accent6Background": {
+      "$type": "color",
+      "$value": "{semantic.color.accent.6.surface}"
+    },
+    "Accent6Color": {
+      "$type": "color",
+      "$value": "{semantic.color.accent.6.text}"
+    }
+  },
+  "Toolbar": {
+    "Spacing": {
+      "$type": "dimension",
+      "$value": "{semantic.space.gap}"
+    },
+    "Background": {
+      "$type": "color",
+      "$value": "{semantic.color.surface.muted}"
+    }
+  },
+  "StatusBar": {
+    "Background": {
+      "$type": "color",
+      "$value": "{semantic.color.surface.muted}"
+    }
+  },
+  "MenuBar": {
+    "Background": {
+      "$type": "color",
+      "$value": "{semantic.color.surface.default}"
+    },
+    "Color": {
+      "$type": "color",
+      "$value": "{semantic.color.text.primary}"
+    }
+  },
+  "ToolWindow": {
+    "Background": {
+      "$type": "color",
+      "$value": "{semantic.color.surface.default}"
+    },
+    "BorderBrush": {
+      "$type": "color",
+      "$value": "{semantic.color.border.subtle}"
+    },
+    "HeaderBackground": {
+      "$type": "color",
+      "$value": "{semantic.color.surface.muted}"
+    },
+    "HeaderColor": {
+      "$type": "color",
+      "$value": "{semantic.color.text.primary}"
+    },
+    "HeaderFontWeight": {
+      "$type": "fontWeight",
+      "$value": "{semantic.weight.heading}"
+    }
+  },
+  "Window": {
+    "AccentColor": {
+      "$type": "color",
+      "$value": "{semantic.color.action.primary}"
+    }
+  }
+}

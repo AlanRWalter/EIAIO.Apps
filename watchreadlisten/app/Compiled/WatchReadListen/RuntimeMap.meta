@@ -1,0 +1,20 @@
+{
+  "sourceFiles": [
+    "/home/user/eiaio_v41/apps/WatchReadListen/WatchReadListen.atoms.json",
+    "/home/user/eiaio_v41/BuildOutput/Compiled/FrozenSchema.bin",
+    "/home/user/eiaio_v41/resources/LookAndFeel/Primitives.tokens.json",
+    "/home/user/eiaio_v41/resources/LookAndFeel/Roomy/Semantic.Light.tokens.json",
+    "/home/user/eiaio_v41/resources/LookAndFeel/Roomy/Component.tokens.json",
+    "/home/user/eiaio_v41/src/Schema/EIAIOBaseDefaults.json"
+  ],
+  "sourceHashes": {
+    "/home/user/eiaio_v41/apps/WatchReadListen/WatchReadListen.atoms.json": "8655e7d03c7868d3372f8c76f7223ae6927c891957d1a0a455ad9637770418f5",
+    "/home/user/eiaio_v41/BuildOutput/Compiled/FrozenSchema.bin": "4a58644066c602bff94cb4724416d6790eca86d12f711bf4d1e03cfbf3a6078a",
+    "/home/user/eiaio_v41/resources/LookAndFeel/Primitives.tokens.json": "06c0eb84ede79aa07d509cb8c04fd3874e3489afd1a1fbec0ce0370bbdf6c329",
+    "/home/user/eiaio_v41/resources/LookAndFeel/Roomy/Semantic.Light.tokens.json": "99f6d636a5095be8c131ad3920d94cfdbd63f7f2c57f7469757983b38c517b7c",
+    "/home/user/eiaio_v41/resources/LookAndFeel/Roomy/Component.tokens.json": "490ef3a901fdd96e9a82741bd1e4a4762bab0bd529e110be13382cf10a92324b",
+    "/home/user/eiaio_v41/src/Schema/EIAIOBaseDefaults.json": "2621193ce3718c7b7d07526c76006dc81ebb57c4378ca3b346d6e0bc76d2d517"
+  },
+  "buildTimestampUtc": "2026-12-23T06:39:28.4194814Z",
+  "compilerVersion": "1.0.0.0"
+}

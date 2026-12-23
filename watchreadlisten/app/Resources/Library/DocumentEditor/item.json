@@ -1,0 +1,6 @@
+{
+  "title": "Document + Inspector",
+  "description": "Classic Desktop with a document to type in and an Inspector panel on the right. File > Exit closes the app; New, Open and Save each post one message for you to wire.",
+  "kind": "App",
+  "order": 3
+}

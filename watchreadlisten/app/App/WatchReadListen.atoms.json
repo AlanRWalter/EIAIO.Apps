@@ -1,0 +1,2673 @@
+{"d": "AppConfig", "t": "Document", "at": 0}
+{"s": "AppConfig", "n": "$schema", "v": "https://eiaio.dev/schema/v5.1_ApplicationConfig.schema.json"}
+{"s": "AppConfig", "n": "application.name", "v": "WatchReadListen"}
+{"s": "AppConfig", "n": "application.appId", "v": "dev.eiaio.watchreadlisten"}
+{"s": "AppConfig", "n": "application.version", "v": "0.1.0"}
+{"s": "AppConfig", "n": "application.description", "v": "What one person means to watch, read and listen to: three lists, what is coming, and a history of everything finished or given up, with dates, stars and comments."}
+{"d": 1, "t": "Assembly", "in": "AppConfig", "at": 0}
+{"s": 1, "n": "name", "v": "WatchReadListen"}
+{"s": 1, "n": "path", "v": "WatchReadListen.assembly.json"}
+{"s": "AppConfig", "n": "startup.behavior", "v": "Init"}
+{"s": "AppConfig", "n": "startup.function", "v": "RenderMainWindow"}
+{"s": "AppConfig", "n": "routing.initialScreen", "v": "MainWindow"}
+{"s": "AppConfig", "n": "capabilities.actions", "v": ["updateState"]}
+{"s": "AppConfig", "n": "lookAndFeel.detailerPath", "v": "/resources/LookAndFeel/Roomy.json"}
+{"d": "WatchReadListen", "t": "Document", "at": 1}
+{"s": "WatchReadListen", "n": "$schema", "v": "https://eiaio.dev/schema/v5.1_Assembly.schema.json"}
+{"s": "WatchReadListen", "n": "assembly.name", "v": "WatchReadListen"}
+{"s": "WatchReadListen", "n": "assembly.version", "v": "0.1.0"}
+{"s": "WatchReadListen", "n": "assembly.description", "v": "What one person means to watch, read and listen to: three lists, what is coming, and a history of everything finished or given up, with dates, stars and comments."}
+{"d": "edef8e4f6", "t": "Entity", "in": "WatchReadListen", "at": 0}
+{"s": "edef8e4f6", "n": "@in", "v": "worldModel.entities"}
+{"s": "edef8e4f6", "n": "name", "v": "Item"}
+{"d": "fc28dc51d", "t": "Field", "in": "edef8e4f6", "at": 0}
+{"s": "fc28dc51d", "n": "name", "v": "Key"}
+{"s": "fc28dc51d", "n": "type", "v": "string"}
+{"s": "fc28dc51d", "n": "isKey", "v": true}
+{"s": "fc28dc51d", "n": "displayName", "v": "No."}
+{"d": "f10049437", "t": "Field", "in": "edef8e4f6", "at": 1}
+{"s": "f10049437", "n": "name", "v": "Title"}
+{"s": "f10049437", "n": "type", "v": "string"}
+{"s": "f10049437", "n": "required", "v": true}
+{"s": "f10049437", "n": "searchable", "v": true}
+{"d": "fc0196a23", "t": "Field", "in": "edef8e4f6", "at": 2}
+{"s": "fc0196a23", "n": "name", "v": "List"}
+{"s": "fc0196a23", "n": "type", "v": "string"}
+{"s": "fc0196a23", "n": "values", "v": ["Watch","Read","Listen"]}
+{"s": "fc0196a23", "n": "description", "v": "Which list it is on."}
+{"d": "f90d430a1", "t": "Field", "in": "edef8e4f6", "at": 3}
+{"s": "f90d430a1", "n": "name", "v": "Kind"}
+{"s": "f90d430a1", "n": "type", "v": "string"}
+{"s": "f90d430a1", "n": "description", "v": "The Key of a CustomCode of this list's kinds, such as Film."}
+{"d": "f7ac28766", "t": "Field", "in": "edef8e4f6", "at": 4}
+{"s": "f7ac28766", "n": "name", "v": "Where"}
+{"s": "f7ac28766", "n": "type", "v": "string"}
+{"s": "f7ac28766", "n": "description", "v": "The Key of the CustomCode (Provider) it can be found at, such as Netflix."}
+{"d": "f7321ccef", "t": "Field", "in": "edef8e4f6", "at": 5}
+{"s": "f7321ccef", "n": "name", "v": "SuggestedBy"}
+{"s": "f7321ccef", "n": "type", "v": "string"}
+{"s": "f7321ccef", "n": "displayName", "v": "Suggested by"}
+{"s": "f7321ccef", "n": "description", "v": "The Key of the CustomCode (Person) who suggested it."}
+{"d": "fb3941996", "t": "Field", "in": "edef8e4f6", "at": 6}
+{"s": "fb3941996", "n": "name", "v": "Link"}
+{"s": "fb3941996", "n": "type", "v": "string"}
+{"d": "f8a784fa3", "t": "Field", "in": "edef8e4f6", "at": 7}
+{"s": "f8a784fa3", "n": "name", "v": "Note"}
+{"s": "f8a784fa3", "n": "type", "v": "string"}
+{"d": "fda6efff1", "t": "Field", "in": "edef8e4f6", "at": 8}
+{"s": "fda6efff1", "n": "name", "v": "Status"}
+{"s": "fda6efff1", "n": "type", "v": "string"}
+{"s": "fda6efff1", "n": "values", "v": ["Planned","Waiting","Started","Finished","Gave up"]}
+{"d": "f349e7c37", "t": "Field", "in": "edef8e4f6", "at": 9}
+{"s": "f349e7c37", "n": "name", "v": "Expected"}
+{"s": "f349e7c37", "n": "type", "v": "string"}
+{"s": "f349e7c37", "n": "description", "v": "When a planned one is due, as exactly as it is known: 14 March 2027, March 2027 or 2027."}
+{"d": "fbbc2f647", "t": "Field", "in": "edef8e4f6", "at": 10}
+{"s": "fbbc2f647", "n": "name", "v": "UpTo"}
+{"s": "fbbc2f647", "n": "type", "v": "string"}
+{"s": "fbbc2f647", "n": "displayName", "v": "Up to"}
+{"d": "fda530bfd", "t": "Field", "in": "edef8e4f6", "at": 11}
+{"s": "fda530bfd", "n": "name", "v": "Added"}
+{"s": "fda530bfd", "n": "type", "v": "string"}
+{"d": "ee021121f", "t": "Entity", "in": "WatchReadListen", "at": 1}
+{"s": "ee021121f", "n": "@in", "v": "worldModel.entities"}
+{"s": "ee021121f", "n": "name", "v": "Past"}
+{"d": "f28374125", "t": "Field", "in": "ee021121f", "at": 0}
+{"s": "f28374125", "n": "name", "v": "Key"}
+{"s": "f28374125", "n": "type", "v": "string"}
+{"s": "f28374125", "n": "isKey", "v": true}
+{"s": "f28374125", "n": "displayName", "v": "No."}
+{"d": "f6328446f", "t": "Field", "in": "ee021121f", "at": 1}
+{"s": "f6328446f", "n": "name", "v": "Item"}
+{"s": "f6328446f", "n": "type", "v": "string"}
+{"s": "f6328446f", "n": "description", "v": "The Key of the item."}
+{"d": "fa140e091", "t": "Field", "in": "ee021121f", "at": 2}
+{"s": "fa140e091", "n": "name", "v": "Part"}
+{"s": "fa140e091", "n": "type", "v": "string"}
+{"s": "fa140e091", "n": "description", "v": "Which part, such as Series 2."}
+{"d": "f85176f20", "t": "Field", "in": "ee021121f", "at": 3}
+{"s": "f85176f20", "n": "name", "v": "Outcome"}
+{"s": "f85176f20", "n": "type", "v": "string"}
+{"s": "f85176f20", "n": "values", "v": ["Finished","Gave up"]}
+{"d": "f752378fe", "t": "Field", "in": "ee021121f", "at": 4}
+{"s": "f752378fe", "n": "name", "v": "When"}
+{"s": "f752378fe", "n": "type", "v": "string"}
+{"s": "f752378fe", "n": "description", "v": "The first day it can have been, to sort by."}
+{"d": "fd0b5fb01", "t": "Field", "in": "ee021121f", "at": 5}
+{"s": "fd0b5fb01", "n": "name", "v": "WhenWords"}
+{"s": "fd0b5fb01", "n": "type", "v": "string"}
+{"s": "fd0b5fb01", "n": "displayName", "v": "Date"}
+{"s": "fd0b5fb01", "n": "description", "v": "The date as exactly as it is known, such as 2019."}
+{"d": "f0d0d5cc5", "t": "Field", "in": "ee021121f", "at": 6}
+{"s": "f0d0d5cc5", "n": "name", "v": "Stars"}
+{"s": "f0d0d5cc5", "n": "type", "v": "string"}
+{"d": "ffc35e2ad", "t": "Field", "in": "ee021121f", "at": 7}
+{"s": "ffc35e2ad", "n": "name", "v": "Comment"}
+{"s": "ffc35e2ad", "n": "type", "v": "string"}
+{"d": "e1df0386a", "t": "Entity", "in": "WatchReadListen", "at": 2}
+{"s": "e1df0386a", "n": "@in", "v": "worldModel.entities"}
+{"s": "e1df0386a", "n": "name", "v": "CustomCode"}
+{"d": "f98f8208f", "t": "Field", "in": "e1df0386a", "at": 0}
+{"s": "f98f8208f", "n": "name", "v": "Key"}
+{"s": "f98f8208f", "n": "type", "v": "string"}
+{"s": "f98f8208f", "n": "isKey", "v": true}
+{"s": "f98f8208f", "n": "displayName", "v": "No."}
+{"d": "f4e69d62c", "t": "Field", "in": "e1df0386a", "at": 1}
+{"s": "f4e69d62c", "n": "name", "v": "CodeType"}
+{"s": "f4e69d62c", "n": "type", "v": "string"}
+{"s": "f4e69d62c", "n": "values", "v": ["Provider","Person","Watch kind","Read kind","Listen kind"]}
+{"s": "f4e69d62c", "n": "displayName", "v": "Type"}
+{"s": "f4e69d62c", "n": "description", "v": "Which drop-down it belongs to."}
+{"d": "fd40f1c29", "t": "Field", "in": "e1df0386a", "at": 2}
+{"s": "fd40f1c29", "n": "name", "v": "Name"}
+{"s": "fd40f1c29", "n": "type", "v": "string"}
+{"s": "fd40f1c29", "n": "required", "v": true}
+{"s": "fd40f1c29", "n": "searchable", "v": true}
+{"d": "e7eccc5f3", "t": "Entity", "in": "WatchReadListen", "at": 3}
+{"s": "e7eccc5f3", "n": "@in", "v": "worldModel.entities"}
+{"s": "e7eccc5f3", "n": "name", "v": "ItemRow"}
+{"d": "f552c4a9b", "t": "Field", "in": "e7eccc5f3", "at": 0}
+{"s": "f552c4a9b", "n": "name", "v": "Key"}
+{"s": "f552c4a9b", "n": "type", "v": "string"}
+{"d": "fa4159b2d", "t": "Field", "in": "e7eccc5f3", "at": 1}
+{"s": "fa4159b2d", "n": "name", "v": "Line"}
+{"s": "fa4159b2d", "n": "type", "v": "string"}
+{"s": "fa4159b2d", "n": "displayName", "v": "Title"}
+{"d": "ff309ecbc", "t": "Field", "in": "e7eccc5f3", "at": 2}
+{"s": "ff309ecbc", "n": "name", "v": "Place"}
+{"s": "ff309ecbc", "n": "type", "v": "string"}
+{"s": "ff309ecbc", "n": "displayName", "v": "Where"}
+{"d": "f5bf4e98d", "t": "Field", "in": "e7eccc5f3", "at": 3}
+{"s": "f5bf4e98d", "n": "name", "v": "Expected"}
+{"s": "f5bf4e98d", "n": "type", "v": "string"}
+{"d": "ffe05544d", "t": "Field", "in": "e7eccc5f3", "at": 4}
+{"s": "ffe05544d", "n": "name", "v": "Rank"}
+{"s": "ffe05544d", "n": "type", "v": "string"}
+{"d": "e71c4e1e1", "t": "Entity", "in": "WatchReadListen", "at": 4}
+{"s": "e71c4e1e1", "n": "@in", "v": "worldModel.entities"}
+{"s": "e71c4e1e1", "n": "name", "v": "PastRow"}
+{"d": "ff0ee8458", "t": "Field", "in": "e71c4e1e1", "at": 0}
+{"s": "ff0ee8458", "n": "name", "v": "Key"}
+{"s": "ff0ee8458", "n": "type", "v": "string"}
+{"d": "f80212926", "t": "Field", "in": "e71c4e1e1", "at": 1}
+{"s": "f80212926", "n": "name", "v": "Line"}
+{"s": "f80212926", "n": "type", "v": "string"}
+{"s": "f80212926", "n": "displayName", "v": "Title"}
+{"d": "f46e57376", "t": "Field", "in": "e71c4e1e1", "at": 2}
+{"s": "f46e57376", "n": "name", "v": "Shown"}
+{"s": "f46e57376", "n": "type", "v": "string"}
+{"s": "f46e57376", "n": "displayName", "v": "Stars"}
+{"d": "fc41de42a", "t": "Field", "in": "e71c4e1e1", "at": 3}
+{"s": "fc41de42a", "n": "name", "v": "Date"}
+{"s": "fc41de42a", "n": "type", "v": "string"}
+{"d": "fc0f8ea6b", "t": "Field", "in": "e71c4e1e1", "at": 4}
+{"s": "fc0f8ea6b", "n": "name", "v": "Rank"}
+{"s": "fc0f8ea6b", "n": "type", "v": "string"}
+{"d": "be0104a85", "t": "Behaviour", "in": "WatchReadListen", "at": 5}
+{"s": "be0104a85", "n": "name", "v": "Init"}
+{"s": "be0104a85", "n": "description", "v": "Fills in the usual kinds the first time, and opens the Watch list."}
+{"s": "be0104a85", "n": "type", "v": "Behavior"}
+{"d": 2, "t": "SetVariable", "in": "be0104a85", "at": 0}
+{"s": 2, "n": "target", "v": "TodayText"}
+{"s": 2, "n": "valueExpression", "v": "FormatDate(Today(), 'yyyy-MM-dd')"}
+{"d": 3, "t": "If", "in": "be0104a85", "at": 1}
+{"s": 3, "n": "condition", "v": "Count(CustomCodes) == 0"}
+{"d": 4, "t": "Then", "in": 3, "at": 0}
+{"d": 5, "t": "AddRecord", "in": 4, "at": 0}
+{"s": 5, "n": "target", "v": "CustomCodes"}
+{"d": 6, "t": "Argument", "in": 5, "at": 0}
+{"s": 6, "n": "input", "v": "CodeType"}
+{"s": 6, "n": "valueExpression", "v": "'Watch kind'"}
+{"d": 7, "t": "Argument", "in": 5, "at": 1}
+{"s": 7, "n": "input", "v": "Name"}
+{"s": 7, "n": "valueExpression", "v": "'Film'"}
+{"d": 8, "t": "AddRecord", "in": 4, "at": 1}
+{"s": 8, "n": "target", "v": "CustomCodes"}
+{"d": 9, "t": "Argument", "in": 8, "at": 0}
+{"s": 9, "n": "input", "v": "CodeType"}
+{"s": 9, "n": "valueExpression", "v": "'Watch kind'"}
+{"d": 10, "t": "Argument", "in": 8, "at": 1}
+{"s": 10, "n": "input", "v": "Name"}
+{"s": 10, "n": "valueExpression", "v": "'Series'"}
+{"d": 11, "t": "AddRecord", "in": 4, "at": 2}
+{"s": 11, "n": "target", "v": "CustomCodes"}
+{"d": 12, "t": "Argument", "in": 11, "at": 0}
+{"s": 12, "n": "input", "v": "CodeType"}
+{"s": 12, "n": "valueExpression", "v": "'Watch kind'"}
+{"d": 13, "t": "Argument", "in": 11, "at": 1}
+{"s": 13, "n": "input", "v": "Name"}
+{"s": 13, "n": "valueExpression", "v": "'Documentary'"}
+{"d": 14, "t": "AddRecord", "in": 4, "at": 3}
+{"s": 14, "n": "target", "v": "CustomCodes"}
+{"d": 15, "t": "Argument", "in": 14, "at": 0}
+{"s": 15, "n": "input", "v": "CodeType"}
+{"s": 15, "n": "valueExpression", "v": "'Read kind'"}
+{"d": 16, "t": "Argument", "in": 14, "at": 1}
+{"s": 16, "n": "input", "v": "Name"}
+{"s": 16, "n": "valueExpression", "v": "'Book'"}
+{"d": 17, "t": "AddRecord", "in": 4, "at": 4}
+{"s": 17, "n": "target", "v": "CustomCodes"}
+{"d": 18, "t": "Argument", "in": 17, "at": 0}
+{"s": 18, "n": "input", "v": "CodeType"}
+{"s": 18, "n": "valueExpression", "v": "'Read kind'"}
+{"d": 19, "t": "Argument", "in": 17, "at": 1}
+{"s": 19, "n": "input", "v": "Name"}
+{"s": 19, "n": "valueExpression", "v": "'Article'"}
+{"d": 20, "t": "AddRecord", "in": 4, "at": 5}
+{"s": 20, "n": "target", "v": "CustomCodes"}
+{"d": 21, "t": "Argument", "in": 20, "at": 0}
+{"s": 21, "n": "input", "v": "CodeType"}
+{"s": 21, "n": "valueExpression", "v": "'Listen kind'"}
+{"d": 22, "t": "Argument", "in": 20, "at": 1}
+{"s": 22, "n": "input", "v": "Name"}
+{"s": 22, "n": "valueExpression", "v": "'Podcast'"}
+{"d": 23, "t": "AddRecord", "in": 4, "at": 6}
+{"s": 23, "n": "target", "v": "CustomCodes"}
+{"d": 24, "t": "Argument", "in": 23, "at": 0}
+{"s": 24, "n": "input", "v": "CodeType"}
+{"s": 24, "n": "valueExpression", "v": "'Listen kind'"}
+{"d": 25, "t": "Argument", "in": 23, "at": 1}
+{"s": 25, "n": "input", "v": "Name"}
+{"s": 25, "n": "valueExpression", "v": "'Album'"}
+{"d": 26, "t": "AddRecord", "in": 4, "at": 7}
+{"s": 26, "n": "target", "v": "CustomCodes"}
+{"d": 27, "t": "Argument", "in": 26, "at": 0}
+{"s": 27, "n": "input", "v": "CodeType"}
+{"s": 27, "n": "valueExpression", "v": "'Listen kind'"}
+{"d": 28, "t": "Argument", "in": 26, "at": 1}
+{"s": 28, "n": "input", "v": "Name"}
+{"s": 28, "n": "valueExpression", "v": "'Audiobook'"}
+{"d": 29, "t": "InvokeBehavior", "in": "be0104a85", "at": 2}
+{"s": 29, "n": "target", "v": "ShowMode"}
+{"d": "b66c7808d", "t": "Behaviour", "in": "WatchReadListen", "at": 6}
+{"s": "b66c7808d", "n": "name", "v": "ChooseMode"}
+{"s": "b66c7808d", "n": "description", "v": "Shows the tab chosen."}
+{"d": 30, "t": "Input", "in": "b66c7808d", "at": 0}
+{"s": 30, "n": "name", "v": "value"}
+{"s": 30, "n": "type", "v": "Number"}
+{"s": "b66c7808d", "n": "owner", "v": "Modes"}
+{"s": "b66c7808d", "n": "triggerKind", "v": "OnUIEvent"}
+{"s": "b66c7808d", "n": "triggerSource", "v": "ModeChosen"}
+{"d": 31, "t": "SetVariable", "in": "b66c7808d", "at": 1}
+{"s": 31, "n": "@in", "v": "actions"}
+{"s": 31, "n": "target", "v": "Mode"}
+{"s": 31, "n": "valueExpression", "v": "value"}
+{"d": 32, "t": "InvokeBehavior", "in": "b66c7808d", "at": 2}
+{"s": 32, "n": "target", "v": "ShowMode"}
+{"d": "bec20e3ad", "t": "Behaviour", "in": "WatchReadListen", "at": 7}
+{"s": "bec20e3ad", "n": "name", "v": "ShowMode"}
+{"s": "bec20e3ad", "n": "description", "v": "Shows the tab that is open from its start: a list, the history or the codes."}
+{"d": 33, "t": "InvokeBehavior", "in": "bec20e3ad", "at": 0}
+{"s": 33, "n": "target", "v": "HidePages"}
+{"d": 34, "t": "If", "in": "bec20e3ad", "at": 1}
+{"s": 34, "n": "condition", "v": "Mode == 3"}
+{"d": 35, "t": "Then", "in": 34, "at": 0}
+{"d": 36, "t": "SetVariable", "in": 35, "at": 0}
+{"s": 36, "n": "target", "v": "ShowsHistory"}
+{"s": 36, "n": "valueExpression", "v": "true"}
+{"d": 37, "t": "InvokeBehavior", "in": 35, "at": 1}
+{"s": 37, "n": "target", "v": "ShowHistory"}
+{"d": 38, "t": "Stop", "in": 35, "at": 2}
+{"d": 39, "t": "If", "in": "bec20e3ad", "at": 2}
+{"s": 39, "n": "condition", "v": "Mode == 4"}
+{"d": 40, "t": "Then", "in": 39, "at": 0}
+{"d": 41, "t": "SetVariable", "in": 40, "at": 0}
+{"s": 41, "n": "target", "v": "ShowsCodes"}
+{"s": 41, "n": "valueExpression", "v": "true"}
+{"d": 42, "t": "InvokeBehavior", "in": 40, "at": 1}
+{"s": 42, "n": "target", "v": "ShowCodes"}
+{"d": 43, "t": "Stop", "in": 40, "at": 2}
+{"d": 44, "t": "SetVariable", "in": "bec20e3ad", "at": 3}
+{"s": 44, "n": "target", "v": "NewList"}
+{"s": 44, "n": "valueExpression", "v": "If(Mode == 1, 'Read', If(Mode == 2, 'Listen', 'Watch'))"}
+{"d": 45, "t": "If", "in": "bec20e3ad", "at": 4}
+{"s": 45, "n": "condition", "v": "NewList != ListName"}
+{"d": 46, "t": "Then", "in": 45, "at": 0}
+{"d": 47, "t": "SetVariable", "in": 46, "at": 0}
+{"s": 47, "n": "target", "v": "FilterKind"}
+{"s": 47, "n": "valueExpression", "v": "''"}
+{"d": 48, "t": "SetVariable", "in": "bec20e3ad", "at": 5}
+{"s": 48, "n": "target", "v": "ListName"}
+{"s": 48, "n": "valueExpression", "v": "NewList"}
+{"d": 49, "t": "SetVariable", "in": "bec20e3ad", "at": 6}
+{"s": 49, "n": "target", "v": "ShowsList"}
+{"s": 49, "n": "valueExpression", "v": "true"}
+{"d": 50, "t": "InvokeBehavior", "in": "bec20e3ad", "at": 7}
+{"s": 50, "n": "target", "v": "ShowCodeChoices"}
+{"d": 51, "t": "InvokeBehavior", "in": "bec20e3ad", "at": 8}
+{"s": 51, "n": "target", "v": "ShowList"}
+{"d": "b55de8daa", "t": "Behaviour", "in": "WatchReadListen", "at": 8}
+{"s": "b55de8daa", "n": "name", "v": "HidePages"}
+{"s": "b55de8daa", "n": "description", "v": "Hides every page, ready to show one."}
+{"d": 52, "t": "SetVariable", "in": "b55de8daa", "at": 0}
+{"s": 52, "n": "target", "v": "ShowsList"}
+{"s": 52, "n": "valueExpression", "v": "false"}
+{"d": 53, "t": "SetVariable", "in": "b55de8daa", "at": 1}
+{"s": 53, "n": "target", "v": "ShowsItem"}
+{"s": 53, "n": "valueExpression", "v": "false"}
+{"d": 54, "t": "SetVariable", "in": "b55de8daa", "at": 2}
+{"s": 54, "n": "target", "v": "ShowsHistory"}
+{"s": 54, "n": "valueExpression", "v": "false"}
+{"d": 55, "t": "SetVariable", "in": "b55de8daa", "at": 3}
+{"s": 55, "n": "target", "v": "ShowsPast"}
+{"s": 55, "n": "valueExpression", "v": "false"}
+{"d": 56, "t": "SetVariable", "in": "b55de8daa", "at": 4}
+{"s": 56, "n": "target", "v": "ShowsCodes"}
+{"s": 56, "n": "valueExpression", "v": "false"}
+{"d": "bf4375ec1", "t": "Behaviour", "in": "WatchReadListen", "at": 9}
+{"s": "bf4375ec1", "n": "name", "v": "ShowCodeChoices"}
+{"s": "bf4375ec1", "n": "description", "v": "Fills the drop-downs from the custom codes: each takes its own type, in alphabetical order."}
+{"d": 57, "t": "SetVariable", "in": "bf4375ec1", "at": 0}
+{"s": 57, "n": "target", "v": "ProviderRows"}
+{"s": 57, "n": "valueExpression", "v": "Sort(Filter(CustomCodes, 'CodeType', 'Provider'), 'Name')"}
+{"d": 58, "t": "SetVariable", "in": "bf4375ec1", "at": 1}
+{"s": 58, "n": "target", "v": "PersonRows"}
+{"s": 58, "n": "valueExpression", "v": "Sort(Filter(CustomCodes, 'CodeType', 'Person'), 'Name')"}
+{"d": 59, "t": "SetVariable", "in": "bf4375ec1", "at": 2}
+{"s": 59, "n": "target", "v": "KindRows"}
+{"s": 59, "n": "valueExpression", "v": "Sort(Filter(CustomCodes, 'CodeType', Join(ListName, ' kind')), 'Name')"}
+{"d": "bbf9371d7", "t": "Behaviour", "in": "WatchReadListen", "at": 10}
+{"s": "bbf9371d7", "n": "name", "v": "FindOrAddCode"}
+{"s": "bbf9371d7", "n": "description", "v": "Finds the custom code of this type and name, adding it when there is none yet."}
+{"d": 60, "t": "SetVariable", "in": "bbf9371d7", "at": 0}
+{"s": 60, "n": "target", "v": "CodeKey"}
+{"s": 60, "n": "valueExpression", "v": "''"}
+{"d": 61, "t": "SetVariable", "in": "bbf9371d7", "at": 1}
+{"s": 61, "n": "target", "v": "CodeName"}
+{"s": 61, "n": "valueExpression", "v": "Trim(CodeName)"}
+{"d": 62, "t": "If", "in": "bbf9371d7", "at": 2}
+{"s": 62, "n": "condition", "v": "IsEmpty(CodeName)"}
+{"d": 63, "t": "Then", "in": 62, "at": 0}
+{"d": 64, "t": "Stop", "in": 63, "at": 0}
+{"d": 65, "t": "InvokeBehavior", "in": "bbf9371d7", "at": 3}
+{"s": 65, "n": "target", "v": "FindCode"}
+{"d": 66, "t": "If", "in": "bbf9371d7", "at": 4}
+{"s": 66, "n": "condition", "v": "IsEmpty(CodeKey)"}
+{"d": 67, "t": "Then", "in": 66, "at": 0}
+{"d": 68, "t": "AddRecord", "in": 67, "at": 0}
+{"s": 68, "n": "target", "v": "CustomCodes"}
+{"d": 69, "t": "Argument", "in": 68, "at": 0}
+{"s": 69, "n": "input", "v": "CodeType"}
+{"s": 69, "n": "valueExpression", "v": "CodeType"}
+{"d": 70, "t": "Argument", "in": 68, "at": 1}
+{"s": 70, "n": "input", "v": "Name"}
+{"s": 70, "n": "valueExpression", "v": "CodeName"}
+{"d": 71, "t": "InvokeBehavior", "in": 67, "at": 1}
+{"s": 71, "n": "target", "v": "FindCode"}
+{"d": "b6a63e8e4", "t": "Behaviour", "in": "WatchReadListen", "at": 11}
+{"s": "b6a63e8e4", "n": "name", "v": "FindCode"}
+{"s": "b6a63e8e4", "n": "description", "v": "Finds the custom code of this type and name, whatever its capitals."}
+{"d": 72, "t": "SetVariable", "in": "b6a63e8e4", "at": 0}
+{"s": 72, "n": "target", "v": "CodeKey"}
+{"s": 72, "n": "valueExpression", "v": "''"}
+{"d": 73, "t": "ForEach", "in": "b6a63e8e4", "at": 1}
+{"s": 73, "n": "target", "v": "Code"}
+{"s": 73, "n": "valueExpression", "v": "Filter(CustomCodes, 'CodeType', CodeType)"}
+{"d": 74, "t": "If", "in": 73, "at": 0}
+{"s": 74, "n": "@in", "v": "actions"}
+{"s": 74, "n": "condition", "v": "Lower(Code.Name) == Lower(CodeName)"}
+{"d": 75, "t": "Then", "in": 74, "at": 0}
+{"d": 76, "t": "SetVariable", "in": 75, "at": 0}
+{"s": 76, "n": "target", "v": "CodeKey"}
+{"s": 76, "n": "valueExpression", "v": "Code.Key"}
+{"d": "b7e8239ce", "t": "Behaviour", "in": "WatchReadListen", "at": 12}
+{"s": "b7e8239ce", "n": "name", "v": "ShowList"}
+{"s": "b7e8239ce", "n": "description", "v": "Lists what is waiting, started ones first then the longest waiting, and what is coming, soonest first. A planned one whose full date has come moves up by itself."}
+{"d": 77, "t": "SetVariable", "in": "b7e8239ce", "at": 0}
+{"s": 77, "n": "target", "v": "TodayText"}
+{"s": 77, "n": "valueExpression", "v": "FormatDate(Today(), 'yyyy-MM-dd')"}
+{"d": 78, "t": "SetVariable", "in": "b7e8239ce", "at": 1}
+{"s": 78, "n": "target", "v": "Rows"}
+{"s": 78, "n": "valueExpression", "v": "List()"}
+{"d": 79, "t": "SetVariable", "in": "b7e8239ce", "at": 2}
+{"s": 79, "n": "target", "v": "Later"}
+{"s": 79, "n": "valueExpression", "v": "List()"}
+{"d": 80, "t": "SetVariable", "in": "b7e8239ce", "at": 3}
+{"s": 80, "n": "target", "v": "OnList"}
+{"s": 80, "n": "valueExpression", "v": "0"}
+{"d": 81, "t": "ForEach", "in": "b7e8239ce", "at": 4}
+{"s": 81, "n": "target", "v": "It"}
+{"s": 81, "n": "valueExpression", "v": "Filter(Items, 'List', ListName)"}
+{"d": 82, "t": "SetVariable", "in": 81, "at": 0}
+{"s": 82, "n": "@in", "v": "actions"}
+{"s": 82, "n": "target", "v": "Status"}
+{"s": 82, "n": "valueExpression", "v": "It.Status"}
+{"d": 83, "t": "If", "in": 81, "at": 1}
+{"s": 83, "n": "condition", "v": "Status == 'Planned' && DateKind(It.Expected) == 'Exact'"}
+{"d": 84, "t": "Then", "in": 83, "at": 0}
+{"d": 85, "t": "If", "in": 84, "at": 0}
+{"s": 85, "n": "condition", "v": "FormatDate(EarliestDate(It.Expected), 'yyyy-MM-dd') <= TodayText"}
+{"d": 86, "t": "Then", "in": 85, "at": 0}
+{"d": 87, "t": "ChangeRecord", "in": 86, "at": 0}
+{"s": 87, "n": "target", "v": "Items"}
+{"d": 88, "t": "Argument", "in": 87, "at": 0}
+{"s": 88, "n": "input", "v": "Key"}
+{"s": 88, "n": "valueExpression", "v": "It.Key"}
+{"d": 89, "t": "Argument", "in": 87, "at": 1}
+{"s": 89, "n": "input", "v": "Status"}
+{"s": 89, "n": "valueExpression", "v": "'Waiting'"}
+{"d": 90, "t": "SetVariable", "in": 86, "at": 1}
+{"s": 90, "n": "target", "v": "Status"}
+{"s": 90, "n": "valueExpression", "v": "'Waiting'"}
+{"d": 91, "t": "If", "in": 81, "at": 2}
+{"s": 91, "n": "condition", "v": "IsEmpty(It.Where)"}
+{"d": 92, "t": "Then", "in": 91, "at": 0}
+{"d": 93, "t": "SetVariable", "in": 92, "at": 0}
+{"s": 93, "n": "target", "v": "Place"}
+{"s": 93, "n": "valueExpression", "v": "''"}
+{"d": 94, "t": "Otherwise", "in": 91, "at": 1}
+{"d": 95, "t": "SetVariable", "in": 94, "at": 0}
+{"s": 95, "n": "target", "v": "Place"}
+{"s": 95, "n": "valueExpression", "v": "Coalesce(Field(First(Filter(CustomCodes, 'Key', It.Where)), 'Name'), '')"}
+{"d": 96, "t": "If", "in": 81, "at": 3}
+{"s": 96, "n": "condition", "v": "IsEmpty(It.Kind)"}
+{"d": 97, "t": "Then", "in": 96, "at": 0}
+{"d": 98, "t": "SetVariable", "in": 97, "at": 0}
+{"s": 98, "n": "target", "v": "KindName"}
+{"s": 98, "n": "valueExpression", "v": "''"}
+{"d": 99, "t": "Otherwise", "in": 96, "at": 1}
+{"d": 100, "t": "SetVariable", "in": 99, "at": 0}
+{"s": 100, "n": "target", "v": "KindName"}
+{"s": 100, "n": "valueExpression", "v": "Coalesce(Field(First(Filter(CustomCodes, 'Key', It.Kind)), 'Name'), '')"}
+{"d": 101, "t": "SetVariable", "in": 81, "at": 4}
+{"s": 101, "n": "target", "v": "Show"}
+{"s": 101, "n": "valueExpression", "v": "(IsEmpty(FilterWhere) || Place == FilterWhere) && (IsEmpty(FilterKind) || KindName == FilterKind)"}
+{"d": 102, "t": "If", "in": 81, "at": 5}
+{"s": 102, "n": "condition", "v": "Status == 'Waiting' || Status == 'Started'"}
+{"d": 103, "t": "Then", "in": 102, "at": 0}
+{"d": 104, "t": "SetVariable", "in": 103, "at": 0}
+{"s": 104, "n": "target", "v": "OnList"}
+{"s": 104, "n": "valueExpression", "v": "OnList + 1"}
+{"d": 105, "t": "SetVariable", "in": 103, "at": 1}
+{"s": 105, "n": "target", "v": "RowWords"}
+{"s": 105, "n": "valueExpression", "v": "If(Status == 'Started', Join('▸ ', It.Title, If(IsEmpty(It.UpTo), '', Join(' (', Replace(Replace(It.UpTo, 'Series ', 'S'), ', episode ', ' E'), ')'))), It.Title)"}
+{"d": 106, "t": "SetVariable", "in": 103, "at": 2}
+{"s": 106, "n": "target", "v": "RowWords"}
+{"s": 106, "n": "valueExpression", "v": "If(Length(RowWords) > 28, Join(Left(RowWords, 27), '…'), RowWords)"}
+{"d": 107, "t": "If", "in": 103, "at": 3}
+{"s": 107, "n": "condition", "v": "Show"}
+{"d": 108, "t": "Then", "in": 107, "at": 0}
+{"d": 109, "t": "SetVariable", "in": 108, "at": 0}
+{"s": 109, "n": "target", "v": "Rows"}
+{"s": 109, "n": "valueExpression", "v": "Append(Rows, Record('Key', It.Key, 'Line', RowWords, 'Place', Place, 'Rank', Join(If(Status == 'Started', 0, 1), It.Added, Format(ToNumber(ToText(It.Key)), '000000'))))"}
+{"d": 110, "t": "If", "in": 81, "at": 6}
+{"s": 110, "n": "condition", "v": "Status == 'Planned' && Show"}
+{"d": 111, "t": "Then", "in": 110, "at": 0}
+{"d": 112, "t": "SetVariable", "in": 111, "at": 0}
+{"s": 112, "n": "target", "v": "ComingRank"}
+{"s": 112, "n": "valueExpression", "v": "'9999'"}
+{"d": 113, "t": "If", "in": 111, "at": 1}
+{"s": 113, "n": "condition", "v": "!IsEmpty(It.Expected)"}
+{"d": 114, "t": "Then", "in": 113, "at": 0}
+{"d": 115, "t": "If", "in": 114, "at": 0}
+{"s": 115, "n": "condition", "v": "DateKind(It.Expected) != 'Unknown'"}
+{"d": 116, "t": "Then", "in": 115, "at": 0}
+{"d": 117, "t": "SetVariable", "in": 116, "at": 0}
+{"s": 117, "n": "target", "v": "ComingRank"}
+{"s": 117, "n": "valueExpression", "v": "FormatDate(EarliestDate(It.Expected), 'yyyy-MM-dd')"}
+{"d": 118, "t": "SetVariable", "in": 111, "at": 2}
+{"s": 118, "n": "target", "v": "Later"}
+{"s": 118, "n": "valueExpression", "v": "Append(Later, Record('Key', It.Key, 'Line', If(Length(It.Title) > 30, Join(Left(It.Title, 29), '…'), It.Title), 'Expected', If(IsEmpty(It.Expected), 'Not known', It.Expected), 'Rank', Join(ComingRank, It.Title)))"}
+{"d": 119, "t": "SetVariable", "in": "b7e8239ce", "at": 5}
+{"s": 119, "n": "target", "v": "ItemRows"}
+{"s": 119, "n": "valueExpression", "v": "Sort(Rows, 'Rank')"}
+{"d": 120, "t": "SetVariable", "in": "b7e8239ce", "at": 6}
+{"s": 120, "n": "target", "v": "ComingRows"}
+{"s": 120, "n": "valueExpression", "v": "Sort(Later, 'Rank')"}
+{"d": 121, "t": "SetVariable", "in": "b7e8239ce", "at": 7}
+{"s": 121, "n": "target", "v": "HasItems"}
+{"s": 121, "n": "valueExpression", "v": "Count(ItemRows) > 0"}
+{"d": 122, "t": "SetVariable", "in": "b7e8239ce", "at": 8}
+{"s": 122, "n": "target", "v": "HasComing"}
+{"s": 122, "n": "valueExpression", "v": "Count(ComingRows) > 0"}
+{"d": 123, "t": "SetVariable", "in": "b7e8239ce", "at": 9}
+{"s": 123, "n": "target", "v": "ListNote"}
+{"s": 123, "n": "valueExpression", "v": "If(OnList == 0, Join('Nothing to ', Lower(ListName), If(ListName == 'Listen', ' to', ''), ' yet. Type a title above and tap Add.'), If(Count(ItemRows) == OnList, Join(OnList, If(OnList == 1, ' title', ' titles'), '. Tap one to open it.'), Join(Count(ItemRows), ' of ', OnList, ' titles. Empty the boxes above to see them all.')))"}
+{"d": "ba33fb6ec", "t": "Behaviour", "in": "WatchReadListen", "at": 13}
+{"s": "ba33fb6ec", "n": "name", "v": "AddItem"}
+{"s": "ba33fb6ec", "n": "description", "v": "Puts the title typed on the list that is open."}
+{"d": 124, "t": "If", "in": "ba33fb6ec", "at": 0}
+{"s": 124, "n": "condition", "v": "IsEmpty(Trim(NewTitle))"}
+{"d": 125, "t": "Then", "in": 124, "at": 0}
+{"d": 126, "t": "Stop", "in": 125, "at": 0}
+{"d": 127, "t": "SetVariable", "in": "ba33fb6ec", "at": 1}
+{"s": 127, "n": "target", "v": "KindKey"}
+{"s": 127, "n": "valueExpression", "v": "''"}
+{"d": 128, "t": "SetVariable", "in": "ba33fb6ec", "at": 2}
+{"s": 128, "n": "target", "v": "WhereKey"}
+{"s": 128, "n": "valueExpression", "v": "''"}
+{"d": 129, "t": "If", "in": "ba33fb6ec", "at": 3}
+{"s": 129, "n": "condition", "v": "!IsEmpty(FilterKind)"}
+{"d": 130, "t": "Then", "in": 129, "at": 0}
+{"d": 131, "t": "SetVariable", "in": 130, "at": 0}
+{"s": 131, "n": "target", "v": "CodeType"}
+{"s": 131, "n": "valueExpression", "v": "Join(ListName, ' kind')"}
+{"d": 132, "t": "SetVariable", "in": 130, "at": 1}
+{"s": 132, "n": "target", "v": "CodeName"}
+{"s": 132, "n": "valueExpression", "v": "FilterKind"}
+{"d": 133, "t": "InvokeBehavior", "in": 130, "at": 2}
+{"s": 133, "n": "target", "v": "FindCode"}
+{"d": 134, "t": "SetVariable", "in": 130, "at": 3}
+{"s": 134, "n": "target", "v": "KindKey"}
+{"s": 134, "n": "valueExpression", "v": "CodeKey"}
+{"d": 135, "t": "If", "in": "ba33fb6ec", "at": 4}
+{"s": 135, "n": "condition", "v": "!IsEmpty(FilterWhere)"}
+{"d": 136, "t": "Then", "in": 135, "at": 0}
+{"d": 137, "t": "SetVariable", "in": 136, "at": 0}
+{"s": 137, "n": "target", "v": "CodeType"}
+{"s": 137, "n": "valueExpression", "v": "'Provider'"}
+{"d": 138, "t": "SetVariable", "in": 136, "at": 1}
+{"s": 138, "n": "target", "v": "CodeName"}
+{"s": 138, "n": "valueExpression", "v": "FilterWhere"}
+{"d": 139, "t": "InvokeBehavior", "in": 136, "at": 2}
+{"s": 139, "n": "target", "v": "FindCode"}
+{"d": 140, "t": "SetVariable", "in": 136, "at": 3}
+{"s": 140, "n": "target", "v": "WhereKey"}
+{"s": 140, "n": "valueExpression", "v": "CodeKey"}
+{"d": 141, "t": "AddRecord", "in": "ba33fb6ec", "at": 5}
+{"s": 141, "n": "target", "v": "Items"}
+{"d": 142, "t": "Argument", "in": 141, "at": 0}
+{"s": 142, "n": "input", "v": "Title"}
+{"s": 142, "n": "valueExpression", "v": "Trim(NewTitle)"}
+{"d": 143, "t": "Argument", "in": 141, "at": 1}
+{"s": 143, "n": "input", "v": "List"}
+{"s": 143, "n": "valueExpression", "v": "ListName"}
+{"d": 144, "t": "Argument", "in": 141, "at": 2}
+{"s": 144, "n": "input", "v": "Status"}
+{"s": 144, "n": "valueExpression", "v": "'Waiting'"}
+{"d": 145, "t": "Argument", "in": 141, "at": 3}
+{"s": 145, "n": "input", "v": "Added"}
+{"s": 145, "n": "valueExpression", "v": "TodayText"}
+{"d": 146, "t": "Argument", "in": 141, "at": 4}
+{"s": 146, "n": "input", "v": "Kind"}
+{"s": 146, "n": "valueExpression", "v": "KindKey"}
+{"d": 147, "t": "Argument", "in": 141, "at": 5}
+{"s": 147, "n": "input", "v": "Where"}
+{"s": 147, "n": "valueExpression", "v": "WhereKey"}
+{"d": 148, "t": "SetVariable", "in": "ba33fb6ec", "at": 6}
+{"s": 148, "n": "target", "v": "NewTitle"}
+{"s": 148, "n": "valueExpression", "v": "''"}
+{"d": 149, "t": "InvokeBehavior", "in": "ba33fb6ec", "at": 7}
+{"s": 149, "n": "target", "v": "ShowList"}
+{"d": "b50f8fb90", "t": "Behaviour", "in": "WatchReadListen", "at": 14}
+{"s": "b50f8fb90", "n": "name", "v": "NarrowByWhere"}
+{"s": "b50f8fb90", "n": "description", "v": "Shows only what can be found at this provider."}
+{"d": 150, "t": "Input", "in": "b50f8fb90", "at": 0}
+{"s": 150, "n": "name", "v": "value"}
+{"s": 150, "n": "type", "v": "Text"}
+{"s": "b50f8fb90", "n": "owner", "v": "FilterWhereBox"}
+{"s": "b50f8fb90", "n": "triggerKind", "v": "OnUIEvent"}
+{"s": "b50f8fb90", "n": "triggerSource", "v": "FilterWherePicked"}
+{"d": 151, "t": "SetVariable", "in": "b50f8fb90", "at": 1}
+{"s": 151, "n": "@in", "v": "actions"}
+{"s": 151, "n": "target", "v": "FilterWhere"}
+{"s": 151, "n": "valueExpression", "v": "value"}
+{"d": 152, "t": "InvokeBehavior", "in": "b50f8fb90", "at": 2}
+{"s": 152, "n": "target", "v": "ShowList"}
+{"d": "b82f0abe5", "t": "Behaviour", "in": "WatchReadListen", "at": 15}
+{"s": "b82f0abe5", "n": "name", "v": "NarrowByKind"}
+{"s": "b82f0abe5", "n": "description", "v": "Shows only this kind."}
+{"d": 153, "t": "Input", "in": "b82f0abe5", "at": 0}
+{"s": 153, "n": "name", "v": "value"}
+{"s": 153, "n": "type", "v": "Text"}
+{"s": "b82f0abe5", "n": "owner", "v": "FilterKindBox"}
+{"s": "b82f0abe5", "n": "triggerKind", "v": "OnUIEvent"}
+{"s": "b82f0abe5", "n": "triggerSource", "v": "FilterKindPicked"}
+{"d": 154, "t": "SetVariable", "in": "b82f0abe5", "at": 1}
+{"s": 154, "n": "@in", "v": "actions"}
+{"s": 154, "n": "target", "v": "FilterKind"}
+{"s": 154, "n": "valueExpression", "v": "value"}
+{"d": 155, "t": "InvokeBehavior", "in": "b82f0abe5", "at": 2}
+{"s": 155, "n": "target", "v": "ShowList"}
+{"d": "be8d7020b", "t": "Behaviour", "in": "WatchReadListen", "at": 16}
+{"s": "be8d7020b", "n": "name", "v": "OpenItem"}
+{"s": "be8d7020b", "n": "description", "v": "Opens the title tapped."}
+{"d": 156, "t": "Input", "in": "be8d7020b", "at": 0}
+{"s": 156, "n": "name", "v": "key"}
+{"s": 156, "n": "type", "v": "Text"}
+{"d": 157, "t": "If", "in": "be8d7020b", "at": 1}
+{"s": 157, "n": "@in", "v": "actions"}
+{"s": 157, "n": "condition", "v": "IsEmpty(key)"}
+{"d": 158, "t": "Then", "in": 157, "at": 0}
+{"d": 159, "t": "Stop", "in": 158, "at": 0}
+{"d": 160, "t": "SetVariable", "in": "be8d7020b", "at": 2}
+{"s": 160, "n": "target", "v": "ItemKey"}
+{"s": 160, "n": "valueExpression", "v": "key"}
+{"d": 161, "t": "ChooseRecord", "in": "be8d7020b", "at": 3}
+{"s": 161, "n": "target", "v": "ItemList"}
+{"d": 162, "t": "ChooseRecord", "in": "be8d7020b", "at": 4}
+{"s": 162, "n": "target", "v": "ComingList"}
+{"d": 163, "t": "InvokeBehavior", "in": "be8d7020b", "at": 5}
+{"s": 163, "n": "target", "v": "ShowItem"}
+{"d": "ba815f43c", "t": "Behaviour", "in": "WatchReadListen", "at": 17}
+{"s": "ba815f43c", "n": "name", "v": "ShowItem"}
+{"s": "ba815f43c", "n": "description", "v": "Shows one title's details and what can be done with it."}
+{"d": 164, "t": "InvokeBehavior", "in": "ba815f43c", "at": 0}
+{"s": 164, "n": "target", "v": "HidePages"}
+{"d": 165, "t": "SetVariable", "in": "ba815f43c", "at": 1}
+{"s": 165, "n": "target", "v": "ShowsItem"}
+{"s": 165, "n": "valueExpression", "v": "true"}
+{"d": 166, "t": "SetVariable", "in": "ba815f43c", "at": 2}
+{"s": 166, "n": "target", "v": "IsFinishing"}
+{"s": 166, "n": "valueExpression", "v": "false"}
+{"d": 167, "t": "InvokeBehavior", "in": "ba815f43c", "at": 3}
+{"s": 167, "n": "target", "v": "ShowCodeChoices"}
+{"d": 168, "t": "InvokeBehavior", "in": "ba815f43c", "at": 4}
+{"s": 168, "n": "target", "v": "ReadItem"}
+{"d": 169, "t": "InvokeBehavior", "in": "ba815f43c", "at": 5}
+{"s": 169, "n": "target", "v": "ShowItemPast"}
+{"d": "b823974e6", "t": "Behaviour", "in": "WatchReadListen", "at": 18}
+{"s": "b823974e6", "n": "name", "v": "ReadItem"}
+{"s": "b823974e6", "n": "description", "v": "Reads the open title's details into its page."}
+{"d": 170, "t": "SetVariable", "in": "b823974e6", "at": 0}
+{"s": 170, "n": "target", "v": "ItemNow"}
+{"s": 170, "n": "valueExpression", "v": "First(Filter(Items, 'Key', ItemKey))"}
+{"d": 171, "t": "SetVariable", "in": "b823974e6", "at": 1}
+{"s": 171, "n": "target", "v": "ItemTitle"}
+{"s": 171, "n": "valueExpression", "v": "Coalesce(ItemNow.Title, '')"}
+{"d": 172, "t": "SetVariable", "in": "b823974e6", "at": 2}
+{"s": 172, "n": "target", "v": "ItemLink"}
+{"s": 172, "n": "valueExpression", "v": "Coalesce(ItemNow.Link, '')"}
+{"d": 173, "t": "SetVariable", "in": "b823974e6", "at": 3}
+{"s": 173, "n": "target", "v": "ItemNote"}
+{"s": 173, "n": "valueExpression", "v": "Coalesce(ItemNow.Note, '')"}
+{"d": 174, "t": "SetVariable", "in": "b823974e6", "at": 4}
+{"s": 174, "n": "target", "v": "ItemUpTo"}
+{"s": 174, "n": "valueExpression", "v": "Coalesce(ItemNow.UpTo, '')"}
+{"d": 175, "t": "SetVariable", "in": "b823974e6", "at": 5}
+{"s": 175, "n": "target", "v": "ItemExpected"}
+{"s": 175, "n": "valueExpression", "v": "Coalesce(ItemNow.Expected, '')"}
+{"d": 176, "t": "If", "in": "b823974e6", "at": 6}
+{"s": 176, "n": "condition", "v": "IsEmpty(ItemNow.Where)"}
+{"d": 177, "t": "Then", "in": 176, "at": 0}
+{"d": 178, "t": "SetVariable", "in": 177, "at": 0}
+{"s": 178, "n": "target", "v": "ItemWhere"}
+{"s": 178, "n": "valueExpression", "v": "''"}
+{"d": 179, "t": "Otherwise", "in": 176, "at": 1}
+{"d": 180, "t": "SetVariable", "in": 179, "at": 0}
+{"s": 180, "n": "target", "v": "ItemWhere"}
+{"s": 180, "n": "valueExpression", "v": "Coalesce(Field(First(Filter(CustomCodes, 'Key', ItemNow.Where)), 'Name'), '')"}
+{"d": 181, "t": "If", "in": "b823974e6", "at": 7}
+{"s": 181, "n": "condition", "v": "IsEmpty(ItemNow.Kind)"}
+{"d": 182, "t": "Then", "in": 181, "at": 0}
+{"d": 183, "t": "SetVariable", "in": 182, "at": 0}
+{"s": 183, "n": "target", "v": "ItemKind"}
+{"s": 183, "n": "valueExpression", "v": "''"}
+{"d": 184, "t": "Otherwise", "in": 181, "at": 1}
+{"d": 185, "t": "SetVariable", "in": 184, "at": 0}
+{"s": 185, "n": "target", "v": "ItemKind"}
+{"s": 185, "n": "valueExpression", "v": "Coalesce(Field(First(Filter(CustomCodes, 'Key', ItemNow.Kind)), 'Name'), '')"}
+{"d": 186, "t": "If", "in": "b823974e6", "at": 8}
+{"s": 186, "n": "condition", "v": "IsEmpty(ItemNow.SuggestedBy)"}
+{"d": 187, "t": "Then", "in": 186, "at": 0}
+{"d": 188, "t": "SetVariable", "in": 187, "at": 0}
+{"s": 188, "n": "target", "v": "ItemSuggestedBy"}
+{"s": 188, "n": "valueExpression", "v": "''"}
+{"d": 189, "t": "Otherwise", "in": 186, "at": 1}
+{"d": 190, "t": "SetVariable", "in": 189, "at": 0}
+{"s": 190, "n": "target", "v": "ItemSuggestedBy"}
+{"s": 190, "n": "valueExpression", "v": "Coalesce(Field(First(Filter(CustomCodes, 'Key', ItemNow.SuggestedBy)), 'Name'), '')"}
+{"d": 191, "t": "InvokeBehavior", "in": "b823974e6", "at": 9}
+{"s": 191, "n": "target", "v": "ShowItemState"}
+{"d": "bdafab2a6", "t": "Behaviour", "in": "WatchReadListen", "at": 19}
+{"s": "bdafab2a6", "n": "name", "v": "ShowItemState"}
+{"s": "bdafab2a6", "n": "description", "v": "Works out which buttons the open title needs."}
+{"d": 192, "t": "SetVariable", "in": "bdafab2a6", "at": 0}
+{"s": 192, "n": "target", "v": "Status"}
+{"s": 192, "n": "valueExpression", "v": "ItemNow.Status"}
+{"d": 193, "t": "SetVariable", "in": "bdafab2a6", "at": 1}
+{"s": 193, "n": "target", "v": "IsPlanned"}
+{"s": 193, "n": "valueExpression", "v": "Status == 'Planned'"}
+{"d": 194, "t": "SetVariable", "in": "bdafab2a6", "at": 2}
+{"s": 194, "n": "target", "v": "IsStarted"}
+{"s": 194, "n": "valueExpression", "v": "Status == 'Started'"}
+{"d": 195, "t": "SetVariable", "in": "bdafab2a6", "at": 3}
+{"s": 195, "n": "target", "v": "IsOffList"}
+{"s": 195, "n": "valueExpression", "v": "Status == 'Finished' || Status == 'Gave up'"}
+{"d": 196, "t": "SetVariable", "in": "bdafab2a6", "at": 4}
+{"s": 196, "n": "target", "v": "ShowsDetails"}
+{"s": 196, "n": "valueExpression", "v": "!IsFinishing"}
+{"d": 197, "t": "SetVariable", "in": "bdafab2a6", "at": 5}
+{"s": 197, "n": "target", "v": "IsOnList"}
+{"s": 197, "n": "valueExpression", "v": "!IsOffList && !IsFinishing"}
+{"d": 198, "t": "SetVariable", "in": "bdafab2a6", "at": 6}
+{"s": 198, "n": "target", "v": "CanStart"}
+{"s": 198, "n": "valueExpression", "v": "Status == 'Waiting' && !IsFinishing"}
+{"d": 199, "t": "SetVariable", "in": "bdafab2a6", "at": 7}
+{"s": 199, "n": "target", "v": "CanFinish"}
+{"s": 199, "n": "valueExpression", "v": "(Status == 'Waiting' || Status == 'Started') && !IsFinishing"}
+{"d": 200, "t": "SetVariable", "in": "bdafab2a6", "at": 8}
+{"s": 200, "n": "target", "v": "HasLink"}
+{"s": 200, "n": "valueExpression", "v": "!IsEmpty(Trim(ItemLink))"}
+{"d": 201, "t": "SetVariable", "in": "bdafab2a6", "at": 9}
+{"s": 201, "n": "target", "v": "ItemState"}
+{"s": 201, "n": "valueExpression", "v": "Join(If(IsPlanned, 'Coming', If(Status == 'Waiting', Join('Waiting on your ', ListName, ' list'), Status)), If(IsEmpty(ItemNow.Added), '', Join('. Added ', DateWords(ItemNow.Added), '.')))"}
+{"d": "b08878933", "t": "Behaviour", "in": "WatchReadListen", "at": 20}
+{"s": "b08878933", "n": "name", "v": "KeepItemWords"}
+{"s": "b08878933", "n": "description", "v": "Keeps what is typed in the open title's boxes straight away."}
+{"d": 202, "t": "Input", "in": "b08878933", "at": 0}
+{"s": 202, "n": "name", "v": "value"}
+{"s": 202, "n": "type", "v": "Text"}
+{"s": "b08878933", "n": "owner", "v": "TitleBox"}
+{"s": "b08878933", "n": "triggerKind", "v": "OnUIEvent"}
+{"s": "b08878933", "n": "triggerSource", "v": "ItemTyped"}
+{"d": 203, "t": "ChangeRecord", "in": "b08878933", "at": 1}
+{"s": 203, "n": "@in", "v": "actions"}
+{"s": 203, "n": "target", "v": "Items"}
+{"d": 204, "t": "Argument", "in": 203, "at": 0}
+{"s": 204, "n": "input", "v": "Key"}
+{"s": 204, "n": "valueExpression", "v": "ItemKey"}
+{"d": 205, "t": "Argument", "in": 203, "at": 1}
+{"s": 205, "n": "input", "v": "Title"}
+{"s": 205, "n": "valueExpression", "v": "If(IsEmpty(Trim(ItemTitle)), ItemNow.Title, Trim(ItemTitle))"}
+{"d": 206, "t": "Argument", "in": 203, "at": 2}
+{"s": 206, "n": "input", "v": "Link"}
+{"s": 206, "n": "valueExpression", "v": "Trim(ItemLink)"}
+{"d": 207, "t": "Argument", "in": 203, "at": 3}
+{"s": 207, "n": "input", "v": "Note"}
+{"s": 207, "n": "valueExpression", "v": "ItemNote"}
+{"d": 208, "t": "Argument", "in": 203, "at": 4}
+{"s": 208, "n": "input", "v": "UpTo"}
+{"s": 208, "n": "valueExpression", "v": "ItemUpTo"}
+{"d": 209, "t": "Argument", "in": 203, "at": 5}
+{"s": 209, "n": "input", "v": "Expected"}
+{"s": 209, "n": "valueExpression", "v": "ItemExpected"}
+{"d": 210, "t": "SetVariable", "in": "b08878933", "at": 2}
+{"s": 210, "n": "target", "v": "HasLink"}
+{"s": 210, "n": "valueExpression", "v": "!IsEmpty(Trim(ItemLink))"}
+{"d": "bf8e02e41", "t": "Behaviour", "in": "WatchReadListen", "at": 21}
+{"s": "bf8e02e41", "n": "name", "v": "PickWhere"}
+{"s": "bf8e02e41", "n": "description", "v": "Keeps where the open title can be found, adding a new provider when it is not one yet."}
+{"d": 211, "t": "Input", "in": "bf8e02e41", "at": 0}
+{"s": 211, "n": "name", "v": "value"}
+{"s": 211, "n": "type", "v": "Text"}
+{"s": "bf8e02e41", "n": "owner", "v": "WhereBox"}
+{"s": "bf8e02e41", "n": "triggerKind", "v": "OnUIEvent"}
+{"s": "bf8e02e41", "n": "triggerSource", "v": "WherePicked"}
+{"d": 212, "t": "SetVariable", "in": "bf8e02e41", "at": 1}
+{"s": 212, "n": "@in", "v": "actions"}
+{"s": 212, "n": "target", "v": "CodeType"}
+{"s": 212, "n": "valueExpression", "v": "'Provider'"}
+{"d": 213, "t": "SetVariable", "in": "bf8e02e41", "at": 2}
+{"s": 213, "n": "target", "v": "CodeName"}
+{"s": 213, "n": "valueExpression", "v": "value"}
+{"d": 214, "t": "InvokeBehavior", "in": "bf8e02e41", "at": 3}
+{"s": 214, "n": "target", "v": "FindOrAddCode"}
+{"d": 215, "t": "ChangeRecord", "in": "bf8e02e41", "at": 4}
+{"s": 215, "n": "target", "v": "Items"}
+{"d": 216, "t": "Argument", "in": 215, "at": 0}
+{"s": 216, "n": "input", "v": "Key"}
+{"s": 216, "n": "valueExpression", "v": "ItemKey"}
+{"d": 217, "t": "Argument", "in": 215, "at": 1}
+{"s": 217, "n": "input", "v": "Where"}
+{"s": 217, "n": "valueExpression", "v": "CodeKey"}
+{"d": 218, "t": "InvokeBehavior", "in": "bf8e02e41", "at": 5}
+{"s": 218, "n": "target", "v": "ShowCodeChoices"}
+{"d": 219, "t": "InvokeBehavior", "in": "bf8e02e41", "at": 6}
+{"s": 219, "n": "target", "v": "ReadItem"}
+{"d": "b57961a73", "t": "Behaviour", "in": "WatchReadListen", "at": 22}
+{"s": "b57961a73", "n": "name", "v": "PickKind"}
+{"s": "b57961a73", "n": "description", "v": "Keeps what kind the open title is, adding a new kind to this list when it is not one yet."}
+{"d": 220, "t": "Input", "in": "b57961a73", "at": 0}
+{"s": 220, "n": "name", "v": "value"}
+{"s": 220, "n": "type", "v": "Text"}
+{"s": "b57961a73", "n": "owner", "v": "KindBox"}
+{"s": "b57961a73", "n": "triggerKind", "v": "OnUIEvent"}
+{"s": "b57961a73", "n": "triggerSource", "v": "KindPicked"}
+{"d": 221, "t": "SetVariable", "in": "b57961a73", "at": 1}
+{"s": 221, "n": "@in", "v": "actions"}
+{"s": 221, "n": "target", "v": "CodeType"}
+{"s": 221, "n": "valueExpression", "v": "Join(ListName, ' kind')"}
+{"d": 222, "t": "SetVariable", "in": "b57961a73", "at": 2}
+{"s": 222, "n": "target", "v": "CodeName"}
+{"s": 222, "n": "valueExpression", "v": "value"}
+{"d": 223, "t": "InvokeBehavior", "in": "b57961a73", "at": 3}
+{"s": 223, "n": "target", "v": "FindOrAddCode"}
+{"d": 224, "t": "ChangeRecord", "in": "b57961a73", "at": 4}
+{"s": 224, "n": "target", "v": "Items"}
+{"d": 225, "t": "Argument", "in": 224, "at": 0}
+{"s": 225, "n": "input", "v": "Key"}
+{"s": 225, "n": "valueExpression", "v": "ItemKey"}
+{"d": 226, "t": "Argument", "in": 224, "at": 1}
+{"s": 226, "n": "input", "v": "Kind"}
+{"s": 226, "n": "valueExpression", "v": "CodeKey"}
+{"d": 227, "t": "InvokeBehavior", "in": "b57961a73", "at": 5}
+{"s": 227, "n": "target", "v": "ShowCodeChoices"}
+{"d": 228, "t": "InvokeBehavior", "in": "b57961a73", "at": 6}
+{"s": 228, "n": "target", "v": "ReadItem"}
+{"d": "bf162f8a3", "t": "Behaviour", "in": "WatchReadListen", "at": 23}
+{"s": "bf162f8a3", "n": "name", "v": "PickSuggestedBy"}
+{"s": "bf162f8a3", "n": "description", "v": "Keeps who suggested the open title, adding them when they are not a person here yet."}
+{"d": 229, "t": "Input", "in": "bf162f8a3", "at": 0}
+{"s": 229, "n": "name", "v": "value"}
+{"s": 229, "n": "type", "v": "Text"}
+{"s": "bf162f8a3", "n": "owner", "v": "SuggestedByBox"}
+{"s": "bf162f8a3", "n": "triggerKind", "v": "OnUIEvent"}
+{"s": "bf162f8a3", "n": "triggerSource", "v": "SuggestedByPicked"}
+{"d": 230, "t": "SetVariable", "in": "bf162f8a3", "at": 1}
+{"s": 230, "n": "@in", "v": "actions"}
+{"s": 230, "n": "target", "v": "CodeType"}
+{"s": 230, "n": "valueExpression", "v": "'Person'"}
+{"d": 231, "t": "SetVariable", "in": "bf162f8a3", "at": 2}
+{"s": 231, "n": "target", "v": "CodeName"}
+{"s": 231, "n": "valueExpression", "v": "value"}
+{"d": 232, "t": "InvokeBehavior", "in": "bf162f8a3", "at": 3}
+{"s": 232, "n": "target", "v": "FindOrAddCode"}
+{"d": 233, "t": "ChangeRecord", "in": "bf162f8a3", "at": 4}
+{"s": 233, "n": "target", "v": "Items"}
+{"d": 234, "t": "Argument", "in": 233, "at": 0}
+{"s": 234, "n": "input", "v": "Key"}
+{"s": 234, "n": "valueExpression", "v": "ItemKey"}
+{"d": 235, "t": "Argument", "in": 233, "at": 1}
+{"s": 235, "n": "input", "v": "SuggestedBy"}
+{"s": 235, "n": "valueExpression", "v": "CodeKey"}
+{"d": 236, "t": "InvokeBehavior", "in": "bf162f8a3", "at": 5}
+{"s": 236, "n": "target", "v": "ShowCodeChoices"}
+{"d": 237, "t": "InvokeBehavior", "in": "bf162f8a3", "at": 6}
+{"s": 237, "n": "target", "v": "ReadItem"}
+{"d": "bfa479443", "t": "Behaviour", "in": "WatchReadListen", "at": 24}
+{"s": "bfa479443", "n": "name", "v": "BackToList"}
+{"s": "bfa479443", "n": "description", "v": "Goes back to where the title was opened from."}
+{"d": 238, "t": "InvokeBehavior", "in": "bfa479443", "at": 0}
+{"s": 238, "n": "target", "v": "ShowMode"}
+{"d": "b867d3004", "t": "Behaviour", "in": "WatchReadListen", "at": 25}
+{"s": "b867d3004", "n": "name", "v": "StartItem"}
+{"s": "b867d3004", "n": "description", "v": "Marks the open title as started."}
+{"d": 239, "t": "ChangeRecord", "in": "b867d3004", "at": 0}
+{"s": 239, "n": "target", "v": "Items"}
+{"d": 240, "t": "Argument", "in": 239, "at": 0}
+{"s": 240, "n": "input", "v": "Key"}
+{"s": 240, "n": "valueExpression", "v": "ItemKey"}
+{"d": 241, "t": "Argument", "in": 239, "at": 1}
+{"s": 241, "n": "input", "v": "Status"}
+{"s": 241, "n": "valueExpression", "v": "'Started'"}
+{"d": 242, "t": "InvokeBehavior", "in": "b867d3004", "at": 1}
+{"s": 242, "n": "target", "v": "ReadItem"}
+{"d": "b528ecc82", "t": "Behaviour", "in": "WatchReadListen", "at": 26}
+{"s": "b528ecc82", "n": "name", "v": "ItemIsOut"}
+{"s": "b528ecc82", "n": "description", "v": "Moves the open title from Coming to the waiting ones."}
+{"d": 243, "t": "ChangeRecord", "in": "b528ecc82", "at": 0}
+{"s": 243, "n": "target", "v": "Items"}
+{"d": 244, "t": "Argument", "in": 243, "at": 0}
+{"s": 244, "n": "input", "v": "Key"}
+{"s": 244, "n": "valueExpression", "v": "ItemKey"}
+{"d": 245, "t": "Argument", "in": 243, "at": 1}
+{"s": 245, "n": "input", "v": "Status"}
+{"s": 245, "n": "valueExpression", "v": "'Waiting'"}
+{"d": 246, "t": "InvokeBehavior", "in": "b528ecc82", "at": 1}
+{"s": 246, "n": "target", "v": "ReadItem"}
+{"d": "bf4af44b3", "t": "Behaviour", "in": "WatchReadListen", "at": 27}
+{"s": "bf4af44b3", "n": "name", "v": "ItemIsPlanned"}
+{"s": "bf4af44b3", "n": "description", "v": "Moves the open title to Coming."}
+{"d": 247, "t": "ChangeRecord", "in": "bf4af44b3", "at": 0}
+{"s": 247, "n": "target", "v": "Items"}
+{"d": 248, "t": "Argument", "in": 247, "at": 0}
+{"s": 248, "n": "input", "v": "Key"}
+{"s": 248, "n": "valueExpression", "v": "ItemKey"}
+{"d": 249, "t": "Argument", "in": 247, "at": 1}
+{"s": 249, "n": "input", "v": "Status"}
+{"s": 249, "n": "valueExpression", "v": "'Planned'"}
+{"d": 250, "t": "InvokeBehavior", "in": "bf4af44b3", "at": 1}
+{"s": 250, "n": "target", "v": "ReadItem"}
+{"d": "b61773ca5", "t": "Behaviour", "in": "WatchReadListen", "at": 28}
+{"s": "b61773ca5", "n": "name", "v": "PutItemBack"}
+{"s": "b61773ca5", "n": "description", "v": "Puts a finished title back on its list, keeping its history."}
+{"d": 251, "t": "ChangeRecord", "in": "b61773ca5", "at": 0}
+{"s": 251, "n": "target", "v": "Items"}
+{"d": 252, "t": "Argument", "in": 251, "at": 0}
+{"s": 252, "n": "input", "v": "Key"}
+{"s": 252, "n": "valueExpression", "v": "ItemKey"}
+{"d": 253, "t": "Argument", "in": 251, "at": 1}
+{"s": 253, "n": "input", "v": "Status"}
+{"s": 253, "n": "valueExpression", "v": "'Waiting'"}
+{"d": 254, "t": "Argument", "in": 251, "at": 2}
+{"s": 254, "n": "input", "v": "Added"}
+{"s": 254, "n": "valueExpression", "v": "TodayText"}
+{"d": 255, "t": "Argument", "in": 251, "at": 3}
+{"s": 255, "n": "input", "v": "UpTo"}
+{"s": 255, "n": "valueExpression", "v": "''"}
+{"d": 256, "t": "InvokeBehavior", "in": "b61773ca5", "at": 1}
+{"s": 256, "n": "target", "v": "ReadItem"}
+{"d": "be7b1d1a0", "t": "Behaviour", "in": "WatchReadListen", "at": 29}
+{"s": "be7b1d1a0", "n": "name", "v": "RemoveItem"}
+{"s": "be7b1d1a0", "n": "description", "v": "Takes the open title off for good. One with a history only leaves the list."}
+{"d": 257, "t": "If", "in": "be7b1d1a0", "at": 0}
+{"s": 257, "n": "condition", "v": "Count(Filter(Pasts, 'Item', ItemKey)) == 0"}
+{"d": 258, "t": "Then", "in": 257, "at": 0}
+{"d": 259, "t": "RemoveRecord", "in": 258, "at": 0}
+{"s": 259, "n": "target", "v": "Items"}
+{"d": 260, "t": "Argument", "in": 259, "at": 0}
+{"s": 260, "n": "input", "v": "Key"}
+{"s": 260, "n": "valueExpression", "v": "ItemKey"}
+{"d": 261, "t": "Otherwise", "in": 257, "at": 1}
+{"d": 262, "t": "ChangeRecord", "in": 261, "at": 0}
+{"s": 262, "n": "target", "v": "Items"}
+{"d": 263, "t": "Argument", "in": 262, "at": 0}
+{"s": 263, "n": "input", "v": "Key"}
+{"s": 263, "n": "valueExpression", "v": "ItemKey"}
+{"d": 264, "t": "Argument", "in": 262, "at": 1}
+{"s": 264, "n": "input", "v": "Status"}
+{"s": 264, "n": "valueExpression", "v": "'Finished'"}
+{"d": 265, "t": "InvokeBehavior", "in": "be7b1d1a0", "at": 1}
+{"s": 265, "n": "target", "v": "ShowMode"}
+{"d": "b1dca8587", "t": "Behaviour", "in": "WatchReadListen", "at": 30}
+{"s": "b1dca8587", "n": "name", "v": "StartFinishing"}
+{"s": "b1dca8587", "n": "description", "v": "Asks for the date, stars and comment before the title goes into the history."}
+{"d": 266, "t": "SetVariable", "in": "b1dca8587", "at": 0}
+{"s": 266, "n": "target", "v": "FinishDate"}
+{"s": 266, "n": "valueExpression", "v": "DateWords(Today())"}
+{"d": 267, "t": "SetVariable", "in": "b1dca8587", "at": 1}
+{"s": 267, "n": "target", "v": "FinishStars"}
+{"s": 267, "n": "valueExpression", "v": "''"}
+{"d": 268, "t": "SetVariable", "in": "b1dca8587", "at": 2}
+{"s": 268, "n": "target", "v": "FinishPart"}
+{"s": 268, "n": "valueExpression", "v": "''"}
+{"d": 269, "t": "SetVariable", "in": "b1dca8587", "at": 3}
+{"s": 269, "n": "target", "v": "FinishComment"}
+{"s": 269, "n": "valueExpression", "v": "''"}
+{"d": 270, "t": "SetVariable", "in": "b1dca8587", "at": 4}
+{"s": 270, "n": "target", "v": "NextPlanned"}
+{"s": 270, "n": "valueExpression", "v": "'No'"}
+{"d": 271, "t": "SetVariable", "in": "b1dca8587", "at": 5}
+{"s": 271, "n": "target", "v": "NextIsPlanned"}
+{"s": 271, "n": "valueExpression", "v": "false"}
+{"d": 272, "t": "SetVariable", "in": "b1dca8587", "at": 6}
+{"s": 272, "n": "target", "v": "NextExpected"}
+{"s": 272, "n": "valueExpression", "v": "''"}
+{"d": 273, "t": "SetVariable", "in": "b1dca8587", "at": 7}
+{"s": 273, "n": "target", "v": "FinishWords"}
+{"s": 273, "n": "valueExpression", "v": "Join(Outcome, ': ', ItemTitle)"}
+{"d": 274, "t": "SetVariable", "in": "b1dca8587", "at": 8}
+{"s": 274, "n": "target", "v": "IsFinishing"}
+{"s": 274, "n": "valueExpression", "v": "true"}
+{"d": 275, "t": "InvokeBehavior", "in": "b1dca8587", "at": 9}
+{"s": 275, "n": "target", "v": "ShowItemState"}
+{"d": "b66a7286f", "t": "Behaviour", "in": "WatchReadListen", "at": 31}
+{"s": "b66a7286f", "n": "name", "v": "FinishItem"}
+{"s": "b66a7286f", "n": "description", "v": "Starts putting the open title into the history as finished."}
+{"d": 276, "t": "SetVariable", "in": "b66a7286f", "at": 0}
+{"s": 276, "n": "target", "v": "Outcome"}
+{"s": 276, "n": "valueExpression", "v": "'Finished'"}
+{"d": 277, "t": "InvokeBehavior", "in": "b66a7286f", "at": 1}
+{"s": 277, "n": "target", "v": "StartFinishing"}
+{"d": "b496f334b", "t": "Behaviour", "in": "WatchReadListen", "at": 32}
+{"s": "b496f334b", "n": "name", "v": "GiveUpItem"}
+{"s": "b496f334b", "n": "description", "v": "Starts putting the open title into the history as given up."}
+{"d": 278, "t": "SetVariable", "in": "b496f334b", "at": 0}
+{"s": 278, "n": "target", "v": "Outcome"}
+{"s": 278, "n": "valueExpression", "v": "'Gave up'"}
+{"d": 279, "t": "InvokeBehavior", "in": "b496f334b", "at": 1}
+{"s": 279, "n": "target", "v": "StartFinishing"}
+{"d": "b30650e5d", "t": "Behaviour", "in": "WatchReadListen", "at": 33}
+{"s": "b30650e5d", "n": "name", "v": "PickFinishStars"}
+{"s": "b30650e5d", "n": "description", "v": "Keeps the stars picked."}
+{"d": 280, "t": "Input", "in": "b30650e5d", "at": 0}
+{"s": 280, "n": "name", "v": "value"}
+{"s": 280, "n": "type", "v": "Text"}
+{"s": "b30650e5d", "n": "owner", "v": "FinishStarsBox"}
+{"s": "b30650e5d", "n": "triggerKind", "v": "OnUIEvent"}
+{"s": "b30650e5d", "n": "triggerSource", "v": "FinishStarsPicked"}
+{"d": 281, "t": "SetVariable", "in": "b30650e5d", "at": 1}
+{"s": 281, "n": "@in", "v": "actions"}
+{"s": 281, "n": "target", "v": "FinishStars"}
+{"s": 281, "n": "valueExpression", "v": "ToText(value)"}
+{"d": "bf3236856", "t": "Behaviour", "in": "WatchReadListen", "at": 34}
+{"s": "bf3236856", "n": "name", "v": "PickNextPlanned"}
+{"s": "bf3236856", "n": "description", "v": "Asks when the next one is expected, if one is planned."}
+{"d": 282, "t": "Input", "in": "bf3236856", "at": 0}
+{"s": 282, "n": "name", "v": "value"}
+{"s": 282, "n": "type", "v": "Text"}
+{"s": "bf3236856", "n": "owner", "v": "NextPlannedBox"}
+{"s": "bf3236856", "n": "triggerKind", "v": "OnUIEvent"}
+{"s": "bf3236856", "n": "triggerSource", "v": "NextPlannedPicked"}
+{"d": 283, "t": "SetVariable", "in": "bf3236856", "at": 1}
+{"s": 283, "n": "@in", "v": "actions"}
+{"s": 283, "n": "target", "v": "NextPlanned"}
+{"s": 283, "n": "valueExpression", "v": "value"}
+{"d": 284, "t": "SetVariable", "in": "bf3236856", "at": 2}
+{"s": 284, "n": "target", "v": "NextIsPlanned"}
+{"s": 284, "n": "valueExpression", "v": "value == 'Yes'"}
+{"d": "be1d6ea73", "t": "Behaviour", "in": "WatchReadListen", "at": 35}
+{"s": "be1d6ea73", "n": "name", "v": "CancelFinish"}
+{"s": "be1d6ea73", "n": "description", "v": "Leaves the title on the list."}
+{"d": 285, "t": "SetVariable", "in": "be1d6ea73", "at": 0}
+{"s": 285, "n": "target", "v": "IsFinishing"}
+{"s": 285, "n": "valueExpression", "v": "false"}
+{"d": 286, "t": "InvokeBehavior", "in": "be1d6ea73", "at": 1}
+{"s": 286, "n": "target", "v": "ShowItemState"}
+{"d": "bf67437bc", "t": "Behaviour", "in": "WatchReadListen", "at": 36}
+{"s": "bf67437bc", "n": "name", "v": "KeepFinish"}
+{"s": "bf67437bc", "n": "description", "v": "Adds an entry to the history. The title leaves the list, or waits under Coming when another is planned."}
+{"d": 287, "t": "If", "in": "bf67437bc", "at": 0}
+{"s": 287, "n": "condition", "v": "IsEmpty(Trim(FinishDate)) || DateKind(FinishDate) == 'Unknown'"}
+{"d": 288, "t": "Then", "in": 287, "at": 0}
+{"d": 289, "t": "SetVariable", "in": 288, "at": 0}
+{"s": 289, "n": "target", "v": "WhenWords"}
+{"s": 289, "n": "valueExpression", "v": "DateWords(Today())"}
+{"d": 290, "t": "SetVariable", "in": 288, "at": 1}
+{"s": 290, "n": "target", "v": "WhenDay"}
+{"s": 290, "n": "valueExpression", "v": "TodayText"}
+{"d": 291, "t": "Otherwise", "in": 287, "at": 1}
+{"d": 292, "t": "SetVariable", "in": 291, "at": 0}
+{"s": 292, "n": "target", "v": "WhenWords"}
+{"s": 292, "n": "valueExpression", "v": "DateWords(FinishDate)"}
+{"d": 293, "t": "SetVariable", "in": 291, "at": 1}
+{"s": 293, "n": "target", "v": "WhenDay"}
+{"s": 293, "n": "valueExpression", "v": "FormatDate(EarliestDate(FinishDate), 'yyyy-MM-dd')"}
+{"d": 294, "t": "AddRecord", "in": "bf67437bc", "at": 1}
+{"s": 294, "n": "target", "v": "Pasts"}
+{"d": 295, "t": "Argument", "in": 294, "at": 0}
+{"s": 295, "n": "input", "v": "Item"}
+{"s": 295, "n": "valueExpression", "v": "ItemKey"}
+{"d": 296, "t": "Argument", "in": 294, "at": 1}
+{"s": 296, "n": "input", "v": "Part"}
+{"s": 296, "n": "valueExpression", "v": "Trim(FinishPart)"}
+{"d": 297, "t": "Argument", "in": 294, "at": 2}
+{"s": 297, "n": "input", "v": "Outcome"}
+{"s": 297, "n": "valueExpression", "v": "Outcome"}
+{"d": 298, "t": "Argument", "in": 294, "at": 3}
+{"s": 298, "n": "input", "v": "When"}
+{"s": 298, "n": "valueExpression", "v": "WhenDay"}
+{"d": 299, "t": "Argument", "in": 294, "at": 4}
+{"s": 299, "n": "input", "v": "WhenWords"}
+{"s": 299, "n": "valueExpression", "v": "WhenWords"}
+{"d": 300, "t": "Argument", "in": 294, "at": 5}
+{"s": 300, "n": "input", "v": "Stars"}
+{"s": 300, "n": "valueExpression", "v": "FinishStars"}
+{"d": 301, "t": "Argument", "in": 294, "at": 6}
+{"s": 301, "n": "input", "v": "Comment"}
+{"s": 301, "n": "valueExpression", "v": "Trim(FinishComment)"}
+{"d": 302, "t": "If", "in": "bf67437bc", "at": 2}
+{"s": 302, "n": "condition", "v": "NextIsPlanned"}
+{"d": 303, "t": "Then", "in": 302, "at": 0}
+{"d": 304, "t": "ChangeRecord", "in": 303, "at": 0}
+{"s": 304, "n": "target", "v": "Items"}
+{"d": 305, "t": "Argument", "in": 304, "at": 0}
+{"s": 305, "n": "input", "v": "Key"}
+{"s": 305, "n": "valueExpression", "v": "ItemKey"}
+{"d": 306, "t": "Argument", "in": 304, "at": 1}
+{"s": 306, "n": "input", "v": "Status"}
+{"s": 306, "n": "valueExpression", "v": "'Planned'"}
+{"d": 307, "t": "Argument", "in": 304, "at": 2}
+{"s": 307, "n": "input", "v": "Expected"}
+{"s": 307, "n": "valueExpression", "v": "Trim(NextExpected)"}
+{"d": 308, "t": "Argument", "in": 304, "at": 3}
+{"s": 308, "n": "input", "v": "UpTo"}
+{"s": 308, "n": "valueExpression", "v": "''"}
+{"d": 309, "t": "Otherwise", "in": 302, "at": 1}
+{"d": 310, "t": "ChangeRecord", "in": 309, "at": 0}
+{"s": 310, "n": "target", "v": "Items"}
+{"d": 311, "t": "Argument", "in": 310, "at": 0}
+{"s": 311, "n": "input", "v": "Key"}
+{"s": 311, "n": "valueExpression", "v": "ItemKey"}
+{"d": 312, "t": "Argument", "in": 310, "at": 1}
+{"s": 312, "n": "input", "v": "Status"}
+{"s": 312, "n": "valueExpression", "v": "Outcome"}
+{"d": 313, "t": "Argument", "in": 310, "at": 2}
+{"s": 313, "n": "input", "v": "UpTo"}
+{"s": 313, "n": "valueExpression", "v": "''"}
+{"d": 314, "t": "SetVariable", "in": "bf67437bc", "at": 3}
+{"s": 314, "n": "target", "v": "IsFinishing"}
+{"s": 314, "n": "valueExpression", "v": "false"}
+{"d": 315, "t": "InvokeBehavior", "in": "bf67437bc", "at": 4}
+{"s": 315, "n": "target", "v": "ShowMode"}
+{"d": "bdfe226d5", "t": "Behaviour", "in": "WatchReadListen", "at": 37}
+{"s": "bdfe226d5", "n": "name", "v": "ShowItemPast"}
+{"s": "bdfe226d5", "n": "description", "v": "Lists every time the open title was finished or given up before."}
+{"d": 316, "t": "SetVariable", "in": "bdfe226d5", "at": 0}
+{"s": 316, "n": "target", "v": "Found"}
+{"s": 316, "n": "valueExpression", "v": "List()"}
+{"d": 317, "t": "SetVariable", "in": "bdfe226d5", "at": 1}
+{"s": 317, "n": "target", "v": "PastCount"}
+{"s": 317, "n": "valueExpression", "v": "0"}
+{"d": 318, "t": "ForEach", "in": "bdfe226d5", "at": 2}
+{"s": 318, "n": "target", "v": "P"}
+{"s": 318, "n": "valueExpression", "v": "Filter(Pasts, 'Item', ItemKey)"}
+{"d": 319, "t": "SetVariable", "in": 318, "at": 0}
+{"s": 319, "n": "@in", "v": "actions"}
+{"s": 319, "n": "target", "v": "PastOf"}
+{"s": 319, "n": "valueExpression", "v": "ItemNow"}
+{"d": 320, "t": "InvokeBehavior", "in": 318, "at": 1}
+{"s": 320, "n": "target", "v": "AddPastRow"}
+{"d": 321, "t": "SetVariable", "in": "bdfe226d5", "at": 3}
+{"s": 321, "n": "target", "v": "ItemPastRows"}
+{"s": 321, "n": "valueExpression", "v": "Sort(Found, 'Rank')"}
+{"d": 322, "t": "SetVariable", "in": "bdfe226d5", "at": 4}
+{"s": 322, "n": "target", "v": "HasItemPast"}
+{"s": 322, "n": "valueExpression", "v": "Count(ItemPastRows) > 0"}
+{"d": "bf6a5b50d", "t": "Behaviour", "in": "WatchReadListen", "at": 38}
+{"s": "bf6a5b50d", "n": "name", "v": "AddPastRow"}
+{"s": "bf6a5b50d", "n": "description", "v": "Adds one line of history, ranked so the newest comes first."}
+{"d": 323, "t": "SetVariable", "in": "bf6a5b50d", "at": 0}
+{"s": 323, "n": "target", "v": "PastCount"}
+{"s": 323, "n": "valueExpression", "v": "PastCount + 1"}
+{"d": 324, "t": "SetVariable", "in": "bf6a5b50d", "at": 1}
+{"s": 324, "n": "target", "v": "RowWords"}
+{"s": 324, "n": "valueExpression", "v": "Join(PastOf.Title, If(IsEmpty(P.Part), '', Join(', ', P.Part)), If(P.Outcome == 'Gave up', ' (gave up)', ''))"}
+{"d": 325, "t": "SetVariable", "in": "bf6a5b50d", "at": 2}
+{"s": 325, "n": "target", "v": "Found"}
+{"s": 325, "n": "valueExpression", "v": "Append(Found, Record('Key', P.Key, 'Line', If(Length(RowWords) > 28, Join(Left(RowWords, 27), '…'), RowWords), 'Shown', If(IsEmpty(P.Stars), '', Left('★★★★★', ToNumber(P.Stars))), 'Date', If(DateKind(P.WhenWords) == 'Exact', FormatDate(P.When, 'd MMM'), P.WhenWords), 'Year', Left(P.When, 4), 'Rank', (99999999 - ToNumber(Replace(P.When, '-', ''))) * 100000 - PastCount))"}
+{"d": "b41559070", "t": "Behaviour", "in": "WatchReadListen", "at": 39}
+{"s": "b41559070", "n": "name", "v": "ShowHistory"}
+{"s": "b41559070", "n": "description", "v": "Lists everything finished or given up, newest first under each year, narrowed by the search, list and stars."}
+{"d": 326, "t": "SetVariable", "in": "b41559070", "at": 0}
+{"s": 326, "n": "target", "v": "Found"}
+{"s": 326, "n": "valueExpression", "v": "List()"}
+{"d": 327, "t": "SetVariable", "in": "b41559070", "at": 1}
+{"s": 327, "n": "target", "v": "PastCount"}
+{"s": 327, "n": "valueExpression", "v": "0"}
+{"d": 328, "t": "SetVariable", "in": "b41559070", "at": 2}
+{"s": 328, "n": "target", "v": "LeastStars"}
+{"s": 328, "n": "valueExpression", "v": "If(HistoryStars == '5', 5, If(HistoryStars == '4 or more', 4, If(HistoryStars == '3 or more', 3, 0)))"}
+{"d": 329, "t": "ForEach", "in": "b41559070", "at": 3}
+{"s": 329, "n": "target", "v": "P"}
+{"s": 329, "n": "valueExpression", "v": "Pasts"}
+{"d": 330, "t": "SetVariable", "in": 329, "at": 0}
+{"s": 330, "n": "@in", "v": "actions"}
+{"s": 330, "n": "target", "v": "PastOf"}
+{"s": 330, "n": "valueExpression", "v": "First(Filter(Items, 'Key', P.Item))"}
+{"d": 331, "t": "SetVariable", "in": 329, "at": 1}
+{"s": 331, "n": "target", "v": "Show"}
+{"s": 331, "n": "valueExpression", "v": "HistoryList == 'All' || PastOf.List == HistoryList"}
+{"d": 332, "t": "If", "in": 329, "at": 2}
+{"s": 332, "n": "condition", "v": "Show && !IsEmpty(Trim(HistorySearch))"}
+{"d": 333, "t": "Then", "in": 332, "at": 0}
+{"d": 334, "t": "SetVariable", "in": 333, "at": 0}
+{"s": 334, "n": "target", "v": "Show"}
+{"s": 334, "n": "valueExpression", "v": "Contains(Join(PastOf.Title, ' ', P.Part, ' ', P.Comment), Trim(HistorySearch))"}
+{"d": 335, "t": "If", "in": 329, "at": 3}
+{"s": 335, "n": "condition", "v": "Show && LeastStars > 0"}
+{"d": 336, "t": "Then", "in": 335, "at": 0}
+{"d": 337, "t": "SetVariable", "in": 336, "at": 0}
+{"s": 337, "n": "target", "v": "Show"}
+{"s": 337, "n": "valueExpression", "v": "If(IsEmpty(P.Stars), 0, ToNumber(ToText(P.Stars))) >= LeastStars"}
+{"d": 338, "t": "If", "in": 329, "at": 4}
+{"s": 338, "n": "condition", "v": "Show"}
+{"d": 339, "t": "Then", "in": 338, "at": 0}
+{"d": 340, "t": "InvokeBehavior", "in": 339, "at": 0}
+{"s": 340, "n": "target", "v": "AddPastRow"}
+{"d": 341, "t": "SetVariable", "in": "b41559070", "at": 4}
+{"s": 341, "n": "target", "v": "YearShown"}
+{"s": 341, "n": "valueExpression", "v": "''"}
+{"d": 342, "t": "SetVariable", "in": "b41559070", "at": 5}
+{"s": 342, "n": "target", "v": "Rows"}
+{"s": 342, "n": "valueExpression", "v": "List()"}
+{"d": 343, "t": "ForEach", "in": "b41559070", "at": 6}
+{"s": 343, "n": "target", "v": "R"}
+{"s": 343, "n": "valueExpression", "v": "Sort(Found, 'Rank')"}
+{"d": 344, "t": "If", "in": 343, "at": 0}
+{"s": 344, "n": "@in", "v": "actions"}
+{"s": 344, "n": "condition", "v": "R.Year != YearShown"}
+{"d": 345, "t": "Then", "in": 344, "at": 0}
+{"d": 346, "t": "SetVariable", "in": 345, "at": 0}
+{"s": 346, "n": "target", "v": "YearShown"}
+{"s": 346, "n": "valueExpression", "v": "R.Year"}
+{"d": 347, "t": "SetVariable", "in": 345, "at": 1}
+{"s": 347, "n": "target", "v": "Rows"}
+{"s": 347, "n": "valueExpression", "v": "Append(Rows, Record('Key', Join('Year', YearShown), 'Line', Join('── ', YearShown, ' ──'), 'Shown', '', 'Date', ''))"}
+{"d": 348, "t": "SetVariable", "in": 343, "at": 1}
+{"s": 348, "n": "target", "v": "Rows"}
+{"s": 348, "n": "valueExpression", "v": "Append(Rows, R)"}
+{"d": 349, "t": "SetVariable", "in": "b41559070", "at": 7}
+{"s": 349, "n": "target", "v": "HistoryRows"}
+{"s": 349, "n": "valueExpression", "v": "Rows"}
+{"d": 350, "t": "SetVariable", "in": "b41559070", "at": 8}
+{"s": 350, "n": "target", "v": "HasHistory"}
+{"s": 350, "n": "valueExpression", "v": "PastCount > 0"}
+{"d": 351, "t": "SetVariable", "in": "b41559070", "at": 9}
+{"s": 351, "n": "target", "v": "HistoryNote"}
+{"s": 351, "n": "valueExpression", "v": "If(Count(Pasts) == 0, 'What you finish or give up on is kept here, with its date, stars and comment.', If(PastCount == 0, 'Nothing here matches.', Join(PastCount, If(PastCount == 1, ' entry', ' entries'), '. Tap one to open it.')))"}
+{"d": "bde2ab679", "t": "Behaviour", "in": "WatchReadListen", "at": 40}
+{"s": "bde2ab679", "n": "name", "v": "SearchHistory"}
+{"s": "bde2ab679", "n": "description", "v": "Narrows the history to the words typed."}
+{"d": 352, "t": "Input", "in": "bde2ab679", "at": 0}
+{"s": 352, "n": "name", "v": "value"}
+{"s": 352, "n": "type", "v": "Text"}
+{"s": "bde2ab679", "n": "owner", "v": "HistorySearchBox"}
+{"s": "bde2ab679", "n": "triggerKind", "v": "OnUIEvent"}
+{"s": "bde2ab679", "n": "triggerSource", "v": "HistorySearchTyped"}
+{"d": 353, "t": "InvokeBehavior", "in": "bde2ab679", "at": 1}
+{"s": 353, "n": "@in", "v": "actions"}
+{"s": 353, "n": "target", "v": "ShowHistory"}
+{"d": "b86d67afa", "t": "Behaviour", "in": "WatchReadListen", "at": 41}
+{"s": "b86d67afa", "n": "name", "v": "PickHistoryList"}
+{"s": "b86d67afa", "n": "description", "v": "Narrows the history to one list."}
+{"d": 354, "t": "Input", "in": "b86d67afa", "at": 0}
+{"s": 354, "n": "name", "v": "value"}
+{"s": 354, "n": "type", "v": "Text"}
+{"s": "b86d67afa", "n": "owner", "v": "HistoryListBox"}
+{"s": "b86d67afa", "n": "triggerKind", "v": "OnUIEvent"}
+{"s": "b86d67afa", "n": "triggerSource", "v": "HistoryListPicked"}
+{"d": 355, "t": "SetVariable", "in": "b86d67afa", "at": 1}
+{"s": 355, "n": "@in", "v": "actions"}
+{"s": 355, "n": "target", "v": "HistoryList"}
+{"s": 355, "n": "valueExpression", "v": "value"}
+{"d": 356, "t": "InvokeBehavior", "in": "b86d67afa", "at": 2}
+{"s": 356, "n": "target", "v": "ShowHistory"}
+{"d": "bd7f51cf2", "t": "Behaviour", "in": "WatchReadListen", "at": 42}
+{"s": "bd7f51cf2", "n": "name", "v": "PickHistoryStars"}
+{"s": "bd7f51cf2", "n": "description", "v": "Narrows the history by its stars."}
+{"d": 357, "t": "Input", "in": "bd7f51cf2", "at": 0}
+{"s": 357, "n": "name", "v": "value"}
+{"s": 357, "n": "type", "v": "Text"}
+{"s": "bd7f51cf2", "n": "owner", "v": "HistoryStarsBox"}
+{"s": "bd7f51cf2", "n": "triggerKind", "v": "OnUIEvent"}
+{"s": "bd7f51cf2", "n": "triggerSource", "v": "HistoryStarsPicked"}
+{"d": 358, "t": "SetVariable", "in": "bd7f51cf2", "at": 1}
+{"s": 358, "n": "@in", "v": "actions"}
+{"s": 358, "n": "target", "v": "HistoryStars"}
+{"s": 358, "n": "valueExpression", "v": "ToText(value)"}
+{"d": 359, "t": "InvokeBehavior", "in": "bd7f51cf2", "at": 2}
+{"s": 359, "n": "target", "v": "ShowHistory"}
+{"d": "bd32757b0", "t": "Behaviour", "in": "WatchReadListen", "at": 43}
+{"s": "bd32757b0", "n": "name", "v": "OpenPast"}
+{"s": "bd32757b0", "n": "description", "v": "Opens the line of history tapped. A year is only a heading."}
+{"d": 360, "t": "Input", "in": "bd32757b0", "at": 0}
+{"s": 360, "n": "name", "v": "key"}
+{"s": 360, "n": "type", "v": "Text"}
+{"d": 361, "t": "ChooseRecord", "in": "bd32757b0", "at": 1}
+{"s": 361, "n": "@in", "v": "actions"}
+{"s": 361, "n": "target", "v": "ItemPast"}
+{"d": 362, "t": "ChooseRecord", "in": "bd32757b0", "at": 2}
+{"s": 362, "n": "target", "v": "HistoryRowsList"}
+{"d": 363, "t": "If", "in": "bd32757b0", "at": 3}
+{"s": 363, "n": "condition", "v": "IsEmpty(key) || StartsWith(key, 'Year')"}
+{"d": 364, "t": "Then", "in": 363, "at": 0}
+{"d": 365, "t": "Stop", "in": 364, "at": 0}
+{"d": 366, "t": "SetVariable", "in": "bd32757b0", "at": 4}
+{"s": 366, "n": "target", "v": "PastKey"}
+{"s": 366, "n": "valueExpression", "v": "key"}
+{"d": 367, "t": "SetVariable", "in": "bd32757b0", "at": 5}
+{"s": 367, "n": "target", "v": "PastNow"}
+{"s": 367, "n": "valueExpression", "v": "First(Filter(Pasts, 'Key', PastKey))"}
+{"d": 368, "t": "SetVariable", "in": "bd32757b0", "at": 6}
+{"s": 368, "n": "target", "v": "PastOf"}
+{"s": 368, "n": "valueExpression", "v": "First(Filter(Items, 'Key', PastNow.Item))"}
+{"d": 369, "t": "SetVariable", "in": "bd32757b0", "at": 7}
+{"s": 369, "n": "target", "v": "PastTitle"}
+{"s": 369, "n": "valueExpression", "v": "PastOf.Title"}
+{"d": 370, "t": "SetVariable", "in": "bd32757b0", "at": 8}
+{"s": 370, "n": "target", "v": "PastState"}
+{"s": 370, "n": "valueExpression", "v": "Join(PastNow.Outcome, ', from your ', PastOf.List, ' list')"}
+{"d": 371, "t": "SetVariable", "in": "bd32757b0", "at": 9}
+{"s": 371, "n": "target", "v": "PastDate"}
+{"s": 371, "n": "valueExpression", "v": "PastNow.WhenWords"}
+{"d": 372, "t": "SetVariable", "in": "bd32757b0", "at": 10}
+{"s": 372, "n": "target", "v": "PastStars"}
+{"s": 372, "n": "valueExpression", "v": "Coalesce(ToText(PastNow.Stars), '')"}
+{"d": 373, "t": "SetVariable", "in": "bd32757b0", "at": 11}
+{"s": 373, "n": "target", "v": "PastPart"}
+{"s": 373, "n": "valueExpression", "v": "Coalesce(PastNow.Part, '')"}
+{"d": 374, "t": "SetVariable", "in": "bd32757b0", "at": 12}
+{"s": 374, "n": "target", "v": "PastComment"}
+{"s": 374, "n": "valueExpression", "v": "Coalesce(PastNow.Comment, '')"}
+{"d": 375, "t": "InvokeBehavior", "in": "bd32757b0", "at": 13}
+{"s": 375, "n": "target", "v": "HidePages"}
+{"d": 376, "t": "SetVariable", "in": "bd32757b0", "at": 14}
+{"s": 376, "n": "target", "v": "ShowsPast"}
+{"s": 376, "n": "valueExpression", "v": "true"}
+{"d": "b706a9d7e", "t": "Behaviour", "in": "WatchReadListen", "at": 44}
+{"s": "b706a9d7e", "n": "name", "v": "KeepPastWords"}
+{"s": "b706a9d7e", "n": "description", "v": "Keeps what is typed about a line of history straight away."}
+{"d": 377, "t": "Input", "in": "b706a9d7e", "at": 0}
+{"s": 377, "n": "name", "v": "value"}
+{"s": 377, "n": "type", "v": "Text"}
+{"s": "b706a9d7e", "n": "owner", "v": "PastDateBox"}
+{"s": "b706a9d7e", "n": "triggerKind", "v": "OnUIEvent"}
+{"s": "b706a9d7e", "n": "triggerSource", "v": "PastTyped"}
+{"d": 378, "t": "ChangeRecord", "in": "b706a9d7e", "at": 1}
+{"s": 378, "n": "@in", "v": "actions"}
+{"s": 378, "n": "target", "v": "Pasts"}
+{"d": 379, "t": "Argument", "in": 378, "at": 0}
+{"s": 379, "n": "input", "v": "Key"}
+{"s": 379, "n": "valueExpression", "v": "PastKey"}
+{"d": 380, "t": "Argument", "in": 378, "at": 1}
+{"s": 380, "n": "input", "v": "Part"}
+{"s": 380, "n": "valueExpression", "v": "PastPart"}
+{"d": 381, "t": "Argument", "in": 378, "at": 2}
+{"s": 381, "n": "input", "v": "Comment"}
+{"s": 381, "n": "valueExpression", "v": "PastComment"}
+{"d": 382, "t": "If", "in": "b706a9d7e", "at": 2}
+{"s": 382, "n": "condition", "v": "!IsEmpty(Trim(PastDate))"}
+{"d": 383, "t": "Then", "in": 382, "at": 0}
+{"d": 384, "t": "If", "in": 383, "at": 0}
+{"s": 384, "n": "condition", "v": "DateKind(PastDate) != 'Unknown'"}
+{"d": 385, "t": "Then", "in": 384, "at": 0}
+{"d": 386, "t": "ChangeRecord", "in": 385, "at": 0}
+{"s": 386, "n": "target", "v": "Pasts"}
+{"d": 387, "t": "Argument", "in": 386, "at": 0}
+{"s": 387, "n": "input", "v": "Key"}
+{"s": 387, "n": "valueExpression", "v": "PastKey"}
+{"d": 388, "t": "Argument", "in": 386, "at": 1}
+{"s": 388, "n": "input", "v": "WhenWords"}
+{"s": 388, "n": "valueExpression", "v": "DateWords(PastDate)"}
+{"d": 389, "t": "Argument", "in": 386, "at": 2}
+{"s": 389, "n": "input", "v": "When"}
+{"s": 389, "n": "valueExpression", "v": "FormatDate(EarliestDate(PastDate), 'yyyy-MM-dd')"}
+{"d": "ba950f831", "t": "Behaviour", "in": "WatchReadListen", "at": 45}
+{"s": "ba950f831", "n": "name", "v": "PickPastStars"}
+{"s": "ba950f831", "n": "description", "v": "Keeps the stars given to a line of history."}
+{"d": 390, "t": "Input", "in": "ba950f831", "at": 0}
+{"s": 390, "n": "name", "v": "value"}
+{"s": 390, "n": "type", "v": "Text"}
+{"s": "ba950f831", "n": "owner", "v": "PastStarsBox"}
+{"s": "ba950f831", "n": "triggerKind", "v": "OnUIEvent"}
+{"s": "ba950f831", "n": "triggerSource", "v": "PastStarsPicked"}
+{"d": 391, "t": "SetVariable", "in": "ba950f831", "at": 1}
+{"s": 391, "n": "@in", "v": "actions"}
+{"s": 391, "n": "target", "v": "PastStars"}
+{"s": 391, "n": "valueExpression", "v": "ToText(value)"}
+{"d": 392, "t": "ChangeRecord", "in": "ba950f831", "at": 2}
+{"s": 392, "n": "target", "v": "Pasts"}
+{"d": 393, "t": "Argument", "in": 392, "at": 0}
+{"s": 393, "n": "input", "v": "Key"}
+{"s": 393, "n": "valueExpression", "v": "PastKey"}
+{"d": 394, "t": "Argument", "in": 392, "at": 1}
+{"s": 394, "n": "input", "v": "Stars"}
+{"s": 394, "n": "valueExpression", "v": "PastStars"}
+{"d": "bcaa99cce", "t": "Behaviour", "in": "WatchReadListen", "at": 46}
+{"s": "bcaa99cce", "n": "name", "v": "OpenPastItem"}
+{"s": "bcaa99cce", "n": "description", "v": "Opens the title a line of history is about."}
+{"d": 395, "t": "SetVariable", "in": "bcaa99cce", "at": 0}
+{"s": 395, "n": "target", "v": "ItemKey"}
+{"s": 395, "n": "valueExpression", "v": "PastOf.Key"}
+{"d": 396, "t": "SetVariable", "in": "bcaa99cce", "at": 1}
+{"s": 396, "n": "target", "v": "ListName"}
+{"s": 396, "n": "valueExpression", "v": "PastOf.List"}
+{"d": 397, "t": "InvokeBehavior", "in": "bcaa99cce", "at": 2}
+{"s": 397, "n": "target", "v": "ShowItem"}
+{"d": "b04e13f5e", "t": "Behaviour", "in": "WatchReadListen", "at": 47}
+{"s": "b04e13f5e", "n": "name", "v": "RemovePast"}
+{"s": "b04e13f5e", "n": "description", "v": "Takes one line out of the history. A title left with no history and not on a list goes too."}
+{"d": 398, "t": "RemoveRecord", "in": "b04e13f5e", "at": 0}
+{"s": 398, "n": "target", "v": "Pasts"}
+{"d": 399, "t": "Argument", "in": 398, "at": 0}
+{"s": 399, "n": "input", "v": "Key"}
+{"s": 399, "n": "valueExpression", "v": "PastKey"}
+{"d": 400, "t": "If", "in": "b04e13f5e", "at": 1}
+{"s": 400, "n": "condition", "v": "Count(Filter(Pasts, 'Item', PastOf.Key)) == 0 && (PastOf.Status == 'Finished' || PastOf.Status == 'Gave up')"}
+{"d": 401, "t": "Then", "in": 400, "at": 0}
+{"d": 402, "t": "RemoveRecord", "in": 401, "at": 0}
+{"s": 402, "n": "target", "v": "Items"}
+{"d": 403, "t": "Argument", "in": 402, "at": 0}
+{"s": 403, "n": "input", "v": "Key"}
+{"s": 403, "n": "valueExpression", "v": "PastOf.Key"}
+{"d": 404, "t": "InvokeBehavior", "in": "b04e13f5e", "at": 2}
+{"s": 404, "n": "target", "v": "ShowMode"}
+{"d": "b105cb428", "t": "Behaviour", "in": "WatchReadListen", "at": 48}
+{"s": "b105cb428", "n": "name", "v": "ShowCodes"}
+{"s": "b105cb428", "n": "description", "v": "Lists the custom codes of the type chosen, in alphabetical order."}
+{"d": 405, "t": "SetVariable", "in": "b105cb428", "at": 0}
+{"s": 405, "n": "target", "v": "CodeRows"}
+{"s": 405, "n": "valueExpression", "v": "Sort(Filter(CustomCodes, 'CodeType', CodesType), 'Name')"}
+{"d": 406, "t": "SetVariable", "in": "b105cb428", "at": 1}
+{"s": 406, "n": "target", "v": "HasCode"}
+{"s": 406, "n": "valueExpression", "v": "false"}
+{"d": 407, "t": "SetVariable", "in": "b105cb428", "at": 2}
+{"s": 407, "n": "target", "v": "CodesNote"}
+{"s": 407, "n": "valueExpression", "v": "If(Count(CodeRows) == 0, 'None yet. Type a new one in its drop-down to add it.', 'Tap one to rename or remove it.')"}
+{"d": "bd6fd6b39", "t": "Behaviour", "in": "WatchReadListen", "at": 49}
+{"s": "bd6fd6b39", "n": "name", "v": "PickCodesType"}
+{"s": "bd6fd6b39", "n": "description", "v": "Shows the codes of another type."}
+{"d": 408, "t": "Input", "in": "bd6fd6b39", "at": 0}
+{"s": 408, "n": "name", "v": "value"}
+{"s": 408, "n": "type", "v": "Text"}
+{"s": "bd6fd6b39", "n": "owner", "v": "CodeTypeBox"}
+{"s": "bd6fd6b39", "n": "triggerKind", "v": "OnUIEvent"}
+{"s": "bd6fd6b39", "n": "triggerSource", "v": "CodesTypePicked"}
+{"d": 409, "t": "SetVariable", "in": "bd6fd6b39", "at": 1}
+{"s": 409, "n": "@in", "v": "actions"}
+{"s": 409, "n": "target", "v": "CodesType"}
+{"s": 409, "n": "valueExpression", "v": "value"}
+{"d": 410, "t": "InvokeBehavior", "in": "bd6fd6b39", "at": 2}
+{"s": 410, "n": "target", "v": "ShowCodes"}
+{"d": "be61cafec", "t": "Behaviour", "in": "WatchReadListen", "at": 50}
+{"s": "be61cafec", "n": "name", "v": "OpenCode"}
+{"s": "be61cafec", "n": "description", "v": "Picks one code to rename or remove, and says how many titles use it."}
+{"d": 411, "t": "Input", "in": "be61cafec", "at": 0}
+{"s": 411, "n": "name", "v": "key"}
+{"s": 411, "n": "type", "v": "Text"}
+{"d": 412, "t": "If", "in": "be61cafec", "at": 1}
+{"s": 412, "n": "@in", "v": "actions"}
+{"s": 412, "n": "condition", "v": "IsEmpty(key)"}
+{"d": 413, "t": "Then", "in": 412, "at": 0}
+{"d": 414, "t": "Stop", "in": 413, "at": 0}
+{"d": 415, "t": "SetVariable", "in": "be61cafec", "at": 2}
+{"s": 415, "n": "target", "v": "EditCodeKey"}
+{"s": 415, "n": "valueExpression", "v": "key"}
+{"d": 416, "t": "SetVariable", "in": "be61cafec", "at": 3}
+{"s": 416, "n": "target", "v": "CodeNewName"}
+{"s": 416, "n": "valueExpression", "v": "Field(First(Filter(CustomCodes, 'Key', key)), 'Name')"}
+{"d": 417, "t": "SetVariable", "in": "be61cafec", "at": 4}
+{"s": 417, "n": "target", "v": "HasCode"}
+{"s": 417, "n": "valueExpression", "v": "true"}
+{"d": 418, "t": "SetVariable", "in": "be61cafec", "at": 5}
+{"s": 418, "n": "target", "v": "Uses"}
+{"s": 418, "n": "valueExpression", "v": "Count(Filter(Items, 'Where', key)) + Count(Filter(Items, 'Kind', key)) + Count(Filter(Items, 'SuggestedBy', key))"}
+{"d": 419, "t": "SetVariable", "in": "be61cafec", "at": 6}
+{"s": 419, "n": "target", "v": "CodesNote"}
+{"s": 419, "n": "valueExpression", "v": "If(Uses == 0, 'Not used by any title.', Join('Used by ', Uses, If(Uses == 1, ' title.', ' titles.')))"}
+{"d": "bf5d6686e", "t": "Behaviour", "in": "WatchReadListen", "at": 51}
+{"s": "bf5d6686e", "n": "name", "v": "RenameCode"}
+{"s": "bf5d6686e", "n": "description", "v": "Renames the code picked, unless its type already has that name."}
+{"d": 420, "t": "If", "in": "bf5d6686e", "at": 0}
+{"s": 420, "n": "condition", "v": "!HasCode || IsEmpty(Trim(CodeNewName))"}
+{"d": 421, "t": "Then", "in": 420, "at": 0}
+{"d": 422, "t": "Stop", "in": 421, "at": 0}
+{"d": 423, "t": "SetVariable", "in": "bf5d6686e", "at": 1}
+{"s": 423, "n": "target", "v": "CodeType"}
+{"s": 423, "n": "valueExpression", "v": "CodesType"}
+{"d": 424, "t": "SetVariable", "in": "bf5d6686e", "at": 2}
+{"s": 424, "n": "target", "v": "CodeName"}
+{"s": 424, "n": "valueExpression", "v": "Trim(CodeNewName)"}
+{"d": 425, "t": "InvokeBehavior", "in": "bf5d6686e", "at": 3}
+{"s": 425, "n": "target", "v": "FindCode"}
+{"d": 426, "t": "If", "in": "bf5d6686e", "at": 4}
+{"s": 426, "n": "condition", "v": "!IsEmpty(CodeKey) && CodeKey != EditCodeKey"}
+{"d": 427, "t": "Then", "in": 426, "at": 0}
+{"d": 428, "t": "SetVariable", "in": 427, "at": 0}
+{"s": 428, "n": "target", "v": "CodesNote"}
+{"s": 428, "n": "valueExpression", "v": "Join('There is already one called ', CodeName, '.')"}
+{"d": 429, "t": "Stop", "in": 427, "at": 1}
+{"d": 430, "t": "ChangeRecord", "in": "bf5d6686e", "at": 5}
+{"s": 430, "n": "target", "v": "CustomCodes"}
+{"d": 431, "t": "Argument", "in": 430, "at": 0}
+{"s": 431, "n": "input", "v": "Key"}
+{"s": 431, "n": "valueExpression", "v": "EditCodeKey"}
+{"d": 432, "t": "Argument", "in": 430, "at": 1}
+{"s": 432, "n": "input", "v": "Name"}
+{"s": 432, "n": "valueExpression", "v": "CodeName"}
+{"d": 433, "t": "InvokeBehavior", "in": "bf5d6686e", "at": 6}
+{"s": 433, "n": "target", "v": "ShowCodes"}
+{"d": "b2b82d513", "t": "Behaviour", "in": "WatchReadListen", "at": 52}
+{"s": "b2b82d513", "n": "name", "v": "RemoveCode"}
+{"s": "b2b82d513", "n": "description", "v": "Removes the code picked when no title uses it."}
+{"d": 434, "t": "If", "in": "b2b82d513", "at": 0}
+{"s": 434, "n": "condition", "v": "!HasCode"}
+{"d": 435, "t": "Then", "in": 434, "at": 0}
+{"d": 436, "t": "Stop", "in": 435, "at": 0}
+{"d": 437, "t": "If", "in": "b2b82d513", "at": 1}
+{"s": 437, "n": "condition", "v": "Uses > 0"}
+{"d": 438, "t": "Then", "in": 437, "at": 0}
+{"d": 439, "t": "SetVariable", "in": 438, "at": 0}
+{"s": 439, "n": "target", "v": "CodesNote"}
+{"s": 439, "n": "valueExpression", "v": "Join('Still used by ', Uses, If(Uses == 1, ' title', ' titles'), ', so it stays. You can rename it.')"}
+{"d": 440, "t": "Stop", "in": 438, "at": 1}
+{"d": 441, "t": "RemoveRecord", "in": "b2b82d513", "at": 2}
+{"s": 441, "n": "target", "v": "CustomCodes"}
+{"d": 442, "t": "Argument", "in": 441, "at": 0}
+{"s": 442, "n": "input", "v": "Key"}
+{"s": 442, "n": "valueExpression", "v": "EditCodeKey"}
+{"d": 443, "t": "InvokeBehavior", "in": "b2b82d513", "at": 3}
+{"s": 443, "n": "target", "v": "ShowCodes"}
+{"d": 444, "t": "Function", "in": "WatchReadListen", "at": 53}
+{"s": 444, "n": "name", "v": "RenderMainWindow"}
+{"s": 444, "n": "type", "v": "UIStateFunction"}
+{"d": 445, "t": "DeclarativeUI", "in": 444, "at": 0}
+{"s": 445, "n": "@as", "v": "implementation"}
+{"s": 445, "n": "uiRoot", "v": "MainWindow"}
+{"d": 446, "t": "Window", "in": "WatchReadListen", "at": 54}
+{"s": 446, "n": "@in", "v": "uiModel.windows"}
+{"s": 446, "n": "name", "v": "MainWindow"}
+{"s": 446, "n": "title", "v": "WR&L"}
+{"d": "c6cfc8547", "t": "DockPanel", "in": 446, "at": 0}
+{"s": "c6cfc8547", "n": "@as", "v": "content"}
+{"s": "c6cfc8547", "n": "name", "v": "MainPanel"}
+{"d": "c4551adaf", "t": "TextBlock", "in": "c6cfc8547", "at": 0}
+{"s": "c4551adaf", "n": "name", "v": "AppTitle"}
+{"s": "c4551adaf", "n": "text", "v": "WR&L"}
+{"s": "c4551adaf", "n": "dock", "v": "Top"}
+{"s": "c4551adaf", "n": "deepConfigOverrides.FontSize", "v": "20"}
+{"s": "c4551adaf", "n": "deepConfigOverrides.FontWeight", "v": "SemiBold"}
+{"s": "c4551adaf", "n": "deepConfigOverrides.Margin", "v": "16,10,16,2"}
+{"d": "cb571878a", "t": "TabControl", "in": "c6cfc8547", "at": 1}
+{"s": "cb571878a", "n": "name", "v": "Modes"}
+{"s": "cb571878a", "n": "dock", "v": "Top"}
+{"s": "cb571878a", "n": "selectedIndexBinding", "v": "{Mode}"}
+{"s": "cb571878a", "n": "event", "v": "ModeChosen"}
+{"d": "ccc167a12", "t": "StackPanel", "in": "cb571878a", "at": 0}
+{"s": "ccc167a12", "n": "name", "v": "WatchTab"}
+{"s": "ccc167a12", "n": "header", "v": "Watch"}
+{"s": "ccc167a12", "n": "children", "v": []}
+{"d": "cd7d1a594", "t": "StackPanel", "in": "cb571878a", "at": 1}
+{"s": "cd7d1a594", "n": "name", "v": "ReadTab"}
+{"s": "cd7d1a594", "n": "header", "v": "Read"}
+{"s": "cd7d1a594", "n": "children", "v": []}
+{"d": "c0e63c88c", "t": "StackPanel", "in": "cb571878a", "at": 2}
+{"s": "c0e63c88c", "n": "name", "v": "ListenTab"}
+{"s": "c0e63c88c", "n": "header", "v": "Listen"}
+{"s": "c0e63c88c", "n": "children", "v": []}
+{"d": "c975efb53", "t": "StackPanel", "in": "cb571878a", "at": 3}
+{"s": "c975efb53", "n": "name", "v": "HistoryTab"}
+{"s": "c975efb53", "n": "header", "v": "History"}
+{"s": "c975efb53", "n": "children", "v": []}
+{"d": "cc0c67ab8", "t": "StackPanel", "in": "cb571878a", "at": 4}
+{"s": "cc0c67ab8", "n": "name", "v": "CodesTab"}
+{"s": "cc0c67ab8", "n": "header", "v": "Codes"}
+{"s": "cc0c67ab8", "n": "children", "v": []}
+{"d": "c73d0463c", "t": "ScrollViewer", "in": "c6cfc8547", "at": 2}
+{"s": "c73d0463c", "n": "name", "v": "Page"}
+{"s": "c73d0463c", "n": "dock", "v": "Fill"}
+{"d": "c02724f07", "t": "StackPanel", "in": "c73d0463c", "at": 0}
+{"s": "c02724f07", "n": "name", "v": "Pages"}
+{"s": "c02724f07", "n": "deepConfigOverrides.Margin", "v": "16,12,16,12"}
+{"d": "c3101f244", "t": "StackPanel", "in": "c02724f07", "at": 0}
+{"s": "c3101f244", "n": "name", "v": "ListPanel"}
+{"s": "c3101f244", "n": "visible", "v": "{ShowsList}"}
+{"d": "c9fb49791", "t": "TextBlock", "in": "c3101f244", "at": 0}
+{"s": "c9fb49791", "n": "name", "v": "NewTitleLabel"}
+{"s": "c9fb49791", "n": "text", "v": "Add a title"}
+{"s": "c9fb49791", "n": "deepConfigOverrides.Margin", "v": "0,0,0,2"}
+{"d": "c83c2601b", "t": "StackPanel", "in": "c3101f244", "at": 1}
+{"s": "c83c2601b", "n": "name", "v": "AddRow"}
+{"s": "c83c2601b", "n": "orientation", "v": "Horizontal"}
+{"d": "c724b4700", "t": "ValueEditor", "in": "c83c2601b", "at": 0}
+{"s": "c724b4700", "n": "name", "v": "NewTitleBox"}
+{"s": "c724b4700", "n": "dataType", "v": "String"}
+{"s": "c724b4700", "n": "target", "v": "NewTitle"}
+{"s": "c724b4700", "n": "deepConfigOverrides.LabelWidth", "v": "0"}
+{"s": "c724b4700", "n": "deepConfigOverrides.Width", "v": "228"}
+{"s": "c724b4700", "n": "deepConfigOverrides.Margin", "v": "0,0,8,0"}
+{"d": "cf4c13aa1", "t": "Button", "in": "c83c2601b", "at": 1}
+{"s": "cf4c13aa1", "n": "name", "v": "AddButton"}
+{"s": "cf4c13aa1", "n": "text", "v": "Add"}
+{"s": "cf4c13aa1", "n": "command", "v": "AddButtonPressed"}
+{"s": "cf4c13aa1", "n": "tooltip", "v": "Put this title on the list"}
+{"s": "cf4c13aa1", "n": "deepConfigOverrides.MinWidth", "v": "72"}
+{"s": "cf4c13aa1", "n": "role", "v": "Primary"}
+{"s": "c83c2601b", "n": "deepConfigOverrides.Margin", "v": "0,0,0,10"}
+{"d": "c694d0a45", "t": "StackPanel", "in": "c3101f244", "at": 2}
+{"s": "c694d0a45", "n": "name", "v": "FilterRow"}
+{"s": "c694d0a45", "n": "orientation", "v": "Horizontal"}
+{"d": "c7c9f4939", "t": "StackPanel", "in": "c694d0a45", "at": 0}
+{"s": "c7c9f4939", "n": "name", "v": "FilterWhereBoxPanel"}
+{"d": "c300e4508", "t": "TextBlock", "in": "c7c9f4939", "at": 0}
+{"s": "c300e4508", "n": "name", "v": "FilterWhereBoxLabel"}
+{"s": "c300e4508", "n": "text", "v": "Where"}
+{"s": "c300e4508", "n": "deepConfigOverrides.Margin", "v": "0,0,0,2"}
+{"d": "cc3a21aaf", "t": "ComboBox", "in": "c7c9f4939", "at": 1}
+{"s": "cc3a21aaf", "n": "name", "v": "FilterWhereBox"}
+{"s": "cc3a21aaf", "n": "itemsCollection", "v": "Providers"}
+{"s": "cc3a21aaf", "n": "text", "v": "{FilterWhere}"}
+{"s": "cc3a21aaf", "n": "event", "v": "FilterWherePicked"}
+{"s": "cc3a21aaf", "n": "typeToFind", "v": true}
+{"s": "cc3a21aaf", "n": "deepConfigOverrides.Width", "v": "146"}
+{"s": "cc3a21aaf", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Left"}
+{"s": "c7c9f4939", "n": "deepConfigOverrides.Margin", "v": "0,0,12,8"}
+{"d": "c31b714fe", "t": "StackPanel", "in": "c694d0a45", "at": 1}
+{"s": "c31b714fe", "n": "name", "v": "FilterKindBoxPanel"}
+{"d": "cfd7076a5", "t": "TextBlock", "in": "c31b714fe", "at": 0}
+{"s": "cfd7076a5", "n": "name", "v": "FilterKindBoxLabel"}
+{"s": "cfd7076a5", "n": "text", "v": "Kind"}
+{"s": "cfd7076a5", "n": "deepConfigOverrides.Margin", "v": "0,0,0,2"}
+{"d": "c01519a3d", "t": "ComboBox", "in": "c31b714fe", "at": 1}
+{"s": "c01519a3d", "n": "name", "v": "FilterKindBox"}
+{"s": "c01519a3d", "n": "itemsCollection", "v": "Kinds"}
+{"s": "c01519a3d", "n": "text", "v": "{FilterKind}"}
+{"s": "c01519a3d", "n": "event", "v": "FilterKindPicked"}
+{"s": "c01519a3d", "n": "typeToFind", "v": true}
+{"s": "c01519a3d", "n": "deepConfigOverrides.Width", "v": "146"}
+{"s": "c01519a3d", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Left"}
+{"s": "c31b714fe", "n": "deepConfigOverrides.Margin", "v": "0,0,0,8"}
+{"d": "c23dc0d0c", "t": "TextBlock", "in": "c3101f244", "at": 3}
+{"s": "c23dc0d0c", "n": "name", "v": "ListNoteText"}
+{"s": "c23dc0d0c", "n": "text", "v": "{ListNote}"}
+{"s": "c23dc0d0c", "n": "deepConfigOverrides.TextWrapping", "v": "Wrap"}
+{"s": "c23dc0d0c", "n": "deepConfigOverrides.Opacity", "v": "0.75"}
+{"s": "c23dc0d0c", "n": "deepConfigOverrides.Margin", "v": "0,0,0,6"}
+{"d": "cc0196a23", "t": "Collection", "in": "c3101f244", "at": 4}
+{"s": "cc0196a23", "n": "name", "v": "ItemList"}
+{"s": "cc0196a23", "n": "entity", "v": "ItemRow"}
+{"s": "cc0196a23", "n": "producer", "v": "Imported"}
+{"s": "cc0196a23", "n": "adapter", "v": "List"}
+{"s": "cc0196a23", "n": "adapterSettings.List", "v": "{ItemRows}"}
+{"s": "cc0196a23", "n": "showRecords", "v": true}
+{"s": "cc0196a23", "n": "selectionSurface", "v": "Table"}
+{"s": "cc0196a23", "n": "fields", "v": ["Line","Place"]}
+{"s": "cc0196a23", "n": "announces.Selected", "v": "ItemPicked"}
+{"s": "cc0196a23", "n": "deepConfigOverrides.Height", "v": "280"}
+{"s": "cc0196a23", "n": "visible", "v": "{HasItems}"}
+{"d": "cf7dcc0ff", "t": "StackPanel", "in": "c3101f244", "at": 5}
+{"s": "cf7dcc0ff", "n": "name", "v": "ComingPanel"}
+{"s": "cf7dcc0ff", "n": "visible", "v": "{HasComing}"}
+{"s": "cf7dcc0ff", "n": "deepConfigOverrides.Margin", "v": "0,14,0,0"}
+{"d": "c76752f89", "t": "TextBlock", "in": "cf7dcc0ff", "at": 0}
+{"s": "c76752f89", "n": "name", "v": "ComingHeading"}
+{"s": "c76752f89", "n": "text", "v": "Coming"}
+{"s": "c76752f89", "n": "deepConfigOverrides.FontWeight", "v": "SemiBold"}
+{"s": "c76752f89", "n": "deepConfigOverrides.TextWrapping", "v": "Wrap"}
+{"s": "c76752f89", "n": "deepConfigOverrides.Margin", "v": "0,0,0,4"}
+{"d": "cd3912468", "t": "Collection", "in": "cf7dcc0ff", "at": 1}
+{"s": "cd3912468", "n": "name", "v": "ComingList"}
+{"s": "cd3912468", "n": "entity", "v": "ItemRow"}
+{"s": "cd3912468", "n": "producer", "v": "Imported"}
+{"s": "cd3912468", "n": "adapter", "v": "List"}
+{"s": "cd3912468", "n": "adapterSettings.List", "v": "{ComingRows}"}
+{"s": "cd3912468", "n": "showRecords", "v": true}
+{"s": "cd3912468", "n": "selectionSurface", "v": "Table"}
+{"s": "cd3912468", "n": "fields", "v": ["Line","Expected"]}
+{"s": "cd3912468", "n": "announces.Selected", "v": "ItemPicked"}
+{"s": "cd3912468", "n": "deepConfigOverrides.Height", "v": "150"}
+{"d": "cc6dbb8e5", "t": "StackPanel", "in": "c02724f07", "at": 1}
+{"s": "cc6dbb8e5", "n": "name", "v": "ItemPanel"}
+{"s": "cc6dbb8e5", "n": "visible", "v": "{ShowsItem}"}
+{"d": "c1146b1e2", "t": "Button", "in": "cc6dbb8e5", "at": 0}
+{"s": "c1146b1e2", "n": "name", "v": "BackButton"}
+{"s": "c1146b1e2", "n": "text", "v": "‹ Back"}
+{"s": "c1146b1e2", "n": "command", "v": "BackButtonPressed"}
+{"s": "c1146b1e2", "n": "tooltip", "v": "Back to the list"}
+{"s": "c1146b1e2", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Left"}
+{"s": "c1146b1e2", "n": "deepConfigOverrides.Margin", "v": "0,0,0,8"}
+{"d": "ceb6d5036", "t": "TextBlock", "in": "cc6dbb8e5", "at": 1}
+{"s": "ceb6d5036", "n": "name", "v": "ItemStateText"}
+{"s": "ceb6d5036", "n": "text", "v": "{ItemState}"}
+{"s": "ceb6d5036", "n": "deepConfigOverrides.TextWrapping", "v": "Wrap"}
+{"s": "ceb6d5036", "n": "deepConfigOverrides.Opacity", "v": "0.75"}
+{"s": "ceb6d5036", "n": "deepConfigOverrides.Margin", "v": "0,0,0,8"}
+{"d": "c407c35a6", "t": "StackPanel", "in": "cc6dbb8e5", "at": 2}
+{"s": "c407c35a6", "n": "name", "v": "ItemButtons"}
+{"s": "c407c35a6", "n": "orientation", "v": "Horizontal"}
+{"d": "c0433c05e", "t": "Button", "in": "c407c35a6", "at": 0}
+{"s": "c0433c05e", "n": "name", "v": "StartButton"}
+{"s": "c0433c05e", "n": "text", "v": "Start"}
+{"s": "c0433c05e", "n": "command", "v": "StartButtonPressed"}
+{"s": "c0433c05e", "n": "tooltip", "v": "You have begun it"}
+{"s": "c0433c05e", "n": "visible", "v": "{CanStart}"}
+{"s": "c0433c05e", "n": "deepConfigOverrides.Margin", "v": "0,0,8,8"}
+{"s": "c0433c05e", "n": "role", "v": "Primary"}
+{"d": "c690829cb", "t": "Button", "in": "c407c35a6", "at": 1}
+{"s": "c690829cb", "n": "name", "v": "OutNowButton"}
+{"s": "c690829cb", "n": "text", "v": "It's out"}
+{"s": "c690829cb", "n": "command", "v": "OutNowButtonPressed"}
+{"s": "c690829cb", "n": "tooltip", "v": "Move it up to the waiting ones"}
+{"s": "c690829cb", "n": "visible", "v": "{IsPlanned}"}
+{"s": "c690829cb", "n": "deepConfigOverrides.Margin", "v": "0,0,8,8"}
+{"s": "c690829cb", "n": "role", "v": "Primary"}
+{"d": "cf90fb3a2", "t": "Button", "in": "c407c35a6", "at": 2}
+{"s": "cf90fb3a2", "n": "name", "v": "FinishedButton"}
+{"s": "cf90fb3a2", "n": "text", "v": "Finished"}
+{"s": "cf90fb3a2", "n": "command", "v": "FinishedButtonPressed"}
+{"s": "cf90fb3a2", "n": "tooltip", "v": "Put it in your history"}
+{"s": "cf90fb3a2", "n": "visible", "v": "{CanFinish}"}
+{"s": "cf90fb3a2", "n": "deepConfigOverrides.Margin", "v": "0,0,8,8"}
+{"d": "c7ef936f1", "t": "Button", "in": "c407c35a6", "at": 3}
+{"s": "c7ef936f1", "n": "name", "v": "GaveUpButton"}
+{"s": "c7ef936f1", "n": "text", "v": "Gave up"}
+{"s": "c7ef936f1", "n": "command", "v": "GaveUpButtonPressed"}
+{"s": "c7ef936f1", "n": "tooltip", "v": "Put it in your history as given up"}
+{"s": "c7ef936f1", "n": "visible", "v": "{CanFinish}"}
+{"s": "c7ef936f1", "n": "deepConfigOverrides.Margin", "v": "0,0,8,8"}
+{"d": "c8f969ae1", "t": "Button", "in": "c407c35a6", "at": 4}
+{"s": "c8f969ae1", "n": "name", "v": "PlannedButton"}
+{"s": "c8f969ae1", "n": "text", "v": "Not out yet"}
+{"s": "c8f969ae1", "n": "command", "v": "PlannedButtonPressed"}
+{"s": "c8f969ae1", "n": "tooltip", "v": "Move it down to Coming"}
+{"s": "c8f969ae1", "n": "visible", "v": "{CanStart}"}
+{"s": "c8f969ae1", "n": "deepConfigOverrides.Margin", "v": "0,0,8,8"}
+{"s": "c407c35a6", "n": "visible", "v": "{IsOnList}"}
+{"d": "c87ee6af8", "t": "Button", "in": "cc6dbb8e5", "at": 3}
+{"s": "c87ee6af8", "n": "name", "v": "PutBackButton"}
+{"s": "c87ee6af8", "n": "text", "v": "Put back on the list"}
+{"s": "c87ee6af8", "n": "command", "v": "PutBackButtonPressed"}
+{"s": "c87ee6af8", "n": "tooltip", "v": "Watch, read or listen to it again"}
+{"s": "c87ee6af8", "n": "visible", "v": "{IsOffList}"}
+{"s": "c87ee6af8", "n": "deepConfigOverrides.Margin", "v": "0,0,8,8"}
+{"s": "c87ee6af8", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Left"}
+{"s": "c87ee6af8", "n": "role", "v": "Primary"}
+{"d": "cbb83c49a", "t": "Border", "in": "cc6dbb8e5", "at": 4}
+{"s": "cbb83c49a", "n": "name", "v": "FinishCard"}
+{"s": "cbb83c49a", "n": "visible", "v": "{IsFinishing}"}
+{"s": "cbb83c49a", "n": "deepConfigOverrides.Margin", "v": "0,0,0,12"}
+{"s": "cbb83c49a", "n": "deepConfigOverrides.Padding", "v": "10"}
+{"s": "cbb83c49a", "n": "deepConfigOverrides.CornerRadius", "v": "6"}
+{"s": "cbb83c49a", "n": "deepConfigOverrides.BorderThickness", "v": "1"}
+{"d": "c4278e508", "t": "StackPanel", "in": "cbb83c49a", "at": 0}
+{"s": "c4278e508", "n": "name", "v": "FinishPanel"}
+{"d": "cfe97bfca", "t": "TextBlock", "in": "c4278e508", "at": 0}
+{"s": "cfe97bfca", "n": "name", "v": "FinishHeading"}
+{"s": "cfe97bfca", "n": "text", "v": "{FinishWords}"}
+{"s": "cfe97bfca", "n": "deepConfigOverrides.FontWeight", "v": "SemiBold"}
+{"s": "cfe97bfca", "n": "deepConfigOverrides.TextWrapping", "v": "Wrap"}
+{"s": "cfe97bfca", "n": "deepConfigOverrides.Margin", "v": "0,0,0,8"}
+{"d": "c39429532", "t": "StackPanel", "in": "c4278e508", "at": 1}
+{"s": "c39429532", "n": "name", "v": "FinishRow"}
+{"s": "c39429532", "n": "orientation", "v": "Horizontal"}
+{"d": "cf460b18f", "t": "StackPanel", "in": "c39429532", "at": 0}
+{"s": "cf460b18f", "n": "name", "v": "FinishDateBoxPanel"}
+{"d": "c5b52ca94", "t": "TextBlock", "in": "cf460b18f", "at": 0}
+{"s": "c5b52ca94", "n": "name", "v": "FinishDateBoxLabel"}
+{"s": "c5b52ca94", "n": "text", "v": "When"}
+{"s": "c5b52ca94", "n": "deepConfigOverrides.Margin", "v": "0,0,0,2"}
+{"d": "cf0534677", "t": "ValueEditor", "in": "cf460b18f", "at": 1}
+{"s": "cf0534677", "n": "name", "v": "FinishDateBox"}
+{"s": "cf0534677", "n": "dataType", "v": "String"}
+{"s": "cf0534677", "n": "target", "v": "FinishDate"}
+{"s": "cf0534677", "n": "deepConfigOverrides.LabelWidth", "v": "0"}
+{"s": "cf0534677", "n": "deepConfigOverrides.Width", "v": "137"}
+{"s": "cf0534677", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Left"}
+{"s": "cf460b18f", "n": "deepConfigOverrides.Margin", "v": "0,0,12,8"}
+{"d": "c75fd864f", "t": "StackPanel", "in": "c39429532", "at": 1}
+{"s": "c75fd864f", "n": "name", "v": "FinishStarsBoxPanel"}
+{"d": "c07c140df", "t": "TextBlock", "in": "c75fd864f", "at": 0}
+{"s": "c07c140df", "n": "name", "v": "FinishStarsBoxLabel"}
+{"s": "c07c140df", "n": "text", "v": "Stars"}
+{"s": "c07c140df", "n": "deepConfigOverrides.Margin", "v": "0,0,0,2"}
+{"d": "ca157766b", "t": "ComboBox", "in": "c75fd864f", "at": 1}
+{"s": "ca157766b", "n": "name", "v": "FinishStarsBox"}
+{"s": "ca157766b", "n": "items", "v": ["","1","2","3","4","5"]}
+{"s": "ca157766b", "n": "text", "v": "{FinishStars}"}
+{"s": "ca157766b", "n": "event", "v": "FinishStarsPicked"}
+{"s": "ca157766b", "n": "deepConfigOverrides.Width", "v": "137"}
+{"s": "ca157766b", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Left"}
+{"s": "c75fd864f", "n": "deepConfigOverrides.Margin", "v": "0,0,0,8"}
+{"d": "c967d9330", "t": "StackPanel", "in": "c4278e508", "at": 2}
+{"s": "c967d9330", "n": "name", "v": "FinishPartBoxPanel"}
+{"d": "c8003b10f", "t": "TextBlock", "in": "c967d9330", "at": 0}
+{"s": "c8003b10f", "n": "name", "v": "FinishPartBoxLabel"}
+{"s": "c8003b10f", "n": "text", "v": "Which part, such as Series 2 (optional)"}
+{"s": "c8003b10f", "n": "deepConfigOverrides.Margin", "v": "0,0,0,2"}
+{"d": "c45045a4c", "t": "ValueEditor", "in": "c967d9330", "at": 1}
+{"s": "c45045a4c", "n": "name", "v": "FinishPartBox"}
+{"s": "c45045a4c", "n": "dataType", "v": "String"}
+{"s": "c45045a4c", "n": "target", "v": "FinishPart"}
+{"s": "c45045a4c", "n": "deepConfigOverrides.LabelWidth", "v": "0"}
+{"s": "c45045a4c", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Stretch"}
+{"s": "c967d9330", "n": "deepConfigOverrides.Margin", "v": "0,0,0,8"}
+{"d": "c49227520", "t": "StackPanel", "in": "c4278e508", "at": 3}
+{"s": "c49227520", "n": "name", "v": "FinishCommentBoxPanel"}
+{"d": "cadddcf8f", "t": "TextBlock", "in": "c49227520", "at": 0}
+{"s": "cadddcf8f", "n": "name", "v": "FinishCommentBoxLabel"}
+{"s": "cadddcf8f", "n": "text", "v": "Comment"}
+{"s": "cadddcf8f", "n": "deepConfigOverrides.Margin", "v": "0,0,0,2"}
+{"d": "c659db860", "t": "ValueEditor", "in": "c49227520", "at": 1}
+{"s": "c659db860", "n": "name", "v": "FinishCommentBox"}
+{"s": "c659db860", "n": "dataType", "v": "String"}
+{"s": "c659db860", "n": "target", "v": "FinishComment"}
+{"s": "c659db860", "n": "deepConfigOverrides.LabelWidth", "v": "0"}
+{"s": "c659db860", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Stretch"}
+{"s": "c49227520", "n": "deepConfigOverrides.Margin", "v": "0,0,0,8"}
+{"d": "c5d83868c", "t": "StackPanel", "in": "c4278e508", "at": 4}
+{"s": "c5d83868c", "n": "name", "v": "NextRow"}
+{"s": "c5d83868c", "n": "orientation", "v": "Horizontal"}
+{"d": "c07f50fe3", "t": "StackPanel", "in": "c5d83868c", "at": 0}
+{"s": "c07f50fe3", "n": "name", "v": "NextPlannedBoxPanel"}
+{"d": "c079f126b", "t": "TextBlock", "in": "c07f50fe3", "at": 0}
+{"s": "c079f126b", "n": "name", "v": "NextPlannedBoxLabel"}
+{"s": "c079f126b", "n": "text", "v": "Is another planned?"}
+{"s": "c079f126b", "n": "deepConfigOverrides.Margin", "v": "0,0,0,2"}
+{"d": "c5ef03211", "t": "ComboBox", "in": "c07f50fe3", "at": 1}
+{"s": "c5ef03211", "n": "name", "v": "NextPlannedBox"}
+{"s": "c5ef03211", "n": "items", "v": ["No","Yes"]}
+{"s": "c5ef03211", "n": "text", "v": "{NextPlanned}"}
+{"s": "c5ef03211", "n": "event", "v": "NextPlannedPicked"}
+{"s": "c5ef03211", "n": "deepConfigOverrides.Width", "v": "137"}
+{"s": "c5ef03211", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Left"}
+{"s": "c07f50fe3", "n": "deepConfigOverrides.Margin", "v": "0,0,12,8"}
+{"d": "cc95d8265", "t": "StackPanel", "in": "c5d83868c", "at": 1}
+{"s": "cc95d8265", "n": "name", "v": "NextExpectedBoxPanel"}
+{"d": "cd5dbed66", "t": "TextBlock", "in": "cc95d8265", "at": 0}
+{"s": "cd5dbed66", "n": "name", "v": "NextExpectedBoxLabel"}
+{"s": "cd5dbed66", "n": "text", "v": "Expected"}
+{"s": "cd5dbed66", "n": "deepConfigOverrides.Margin", "v": "0,0,0,2"}
+{"d": "c60347ce5", "t": "ValueEditor", "in": "cc95d8265", "at": 1}
+{"s": "c60347ce5", "n": "name", "v": "NextExpectedBox"}
+{"s": "c60347ce5", "n": "dataType", "v": "String"}
+{"s": "c60347ce5", "n": "target", "v": "NextExpected"}
+{"s": "c60347ce5", "n": "deepConfigOverrides.LabelWidth", "v": "0"}
+{"s": "c60347ce5", "n": "deepConfigOverrides.Width", "v": "137"}
+{"s": "c60347ce5", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Left"}
+{"s": "cc95d8265", "n": "deepConfigOverrides.Margin", "v": "0,0,0,8"}
+{"s": "cc95d8265", "n": "visible", "v": "{NextIsPlanned}"}
+{"d": "ce3a3e184", "t": "StackPanel", "in": "c4278e508", "at": 5}
+{"s": "ce3a3e184", "n": "name", "v": "FinishButtons"}
+{"s": "ce3a3e184", "n": "orientation", "v": "Horizontal"}
+{"d": "c5ca3aab9", "t": "Button", "in": "ce3a3e184", "at": 0}
+{"s": "c5ca3aab9", "n": "name", "v": "KeepFinishButton"}
+{"s": "c5ca3aab9", "n": "text", "v": "Save to history"}
+{"s": "c5ca3aab9", "n": "command", "v": "KeepFinishButtonPressed"}
+{"s": "c5ca3aab9", "n": "tooltip", "v": "Keep this in your history"}
+{"s": "c5ca3aab9", "n": "deepConfigOverrides.Margin", "v": "0,0,8,8"}
+{"s": "c5ca3aab9", "n": "role", "v": "Primary"}
+{"d": "c0580a967", "t": "Button", "in": "ce3a3e184", "at": 1}
+{"s": "c0580a967", "n": "name", "v": "CancelFinishButton"}
+{"s": "c0580a967", "n": "text", "v": "Cancel"}
+{"s": "c0580a967", "n": "command", "v": "CancelFinishButtonPressed"}
+{"s": "c0580a967", "n": "tooltip", "v": "Leave it on the list"}
+{"s": "c0580a967", "n": "deepConfigOverrides.Margin", "v": "0,0,8,8"}
+{"d": "c2aa1570b", "t": "StackPanel", "in": "cc6dbb8e5", "at": 5}
+{"s": "c2aa1570b", "n": "name", "v": "DetailsPanel"}
+{"s": "c2aa1570b", "n": "visible", "v": "{ShowsDetails}"}
+{"d": "c1d2e8e5a", "t": "StackPanel", "in": "c2aa1570b", "at": 0}
+{"s": "c1d2e8e5a", "n": "name", "v": "TitleBoxPanel"}
+{"d": "cad4ee8f4", "t": "TextBlock", "in": "c1d2e8e5a", "at": 0}
+{"s": "cad4ee8f4", "n": "name", "v": "TitleBoxLabel"}
+{"s": "cad4ee8f4", "n": "text", "v": "Title"}
+{"s": "cad4ee8f4", "n": "deepConfigOverrides.Margin", "v": "0,0,0,2"}
+{"d": "cc05465ac", "t": "ValueEditor", "in": "c1d2e8e5a", "at": 1}
+{"s": "cc05465ac", "n": "name", "v": "TitleBox"}
+{"s": "cc05465ac", "n": "dataType", "v": "String"}
+{"s": "cc05465ac", "n": "target", "v": "ItemTitle"}
+{"s": "cc05465ac", "n": "event", "v": "TitleBoxTyped"}
+{"s": "cc05465ac", "n": "deepConfigOverrides.LabelWidth", "v": "0"}
+{"s": "cc05465ac", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Stretch"}
+{"s": "c1d2e8e5a", "n": "deepConfigOverrides.Margin", "v": "0,0,0,8"}
+{"d": "cce98a8b2", "t": "StackPanel", "in": "c2aa1570b", "at": 1}
+{"s": "cce98a8b2", "n": "name", "v": "ExpectedBoxPanel"}
+{"d": "c8bc40f35", "t": "TextBlock", "in": "cce98a8b2", "at": 0}
+{"s": "c8bc40f35", "n": "name", "v": "ExpectedBoxLabel"}
+{"s": "c8bc40f35", "n": "text", "v": "Expected, such as 14 March 2027, March 2027 or 2027"}
+{"s": "c8bc40f35", "n": "deepConfigOverrides.Margin", "v": "0,0,0,2"}
+{"d": "cfc94964b", "t": "ValueEditor", "in": "cce98a8b2", "at": 1}
+{"s": "cfc94964b", "n": "name", "v": "ExpectedBox"}
+{"s": "cfc94964b", "n": "dataType", "v": "String"}
+{"s": "cfc94964b", "n": "target", "v": "ItemExpected"}
+{"s": "cfc94964b", "n": "event", "v": "ExpectedBoxTyped"}
+{"s": "cfc94964b", "n": "deepConfigOverrides.LabelWidth", "v": "0"}
+{"s": "cfc94964b", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Stretch"}
+{"s": "cce98a8b2", "n": "deepConfigOverrides.Margin", "v": "0,0,0,8"}
+{"s": "cce98a8b2", "n": "visible", "v": "{IsPlanned}"}
+{"d": "cead056ba", "t": "StackPanel", "in": "c2aa1570b", "at": 2}
+{"s": "cead056ba", "n": "name", "v": "UpToBoxPanel"}
+{"d": "c9d1747bb", "t": "TextBlock", "in": "cead056ba", "at": 0}
+{"s": "c9d1747bb", "n": "name", "v": "UpToBoxLabel"}
+{"s": "c9d1747bb", "n": "text", "v": "Up to, such as Series 2, episode 4"}
+{"s": "c9d1747bb", "n": "deepConfigOverrides.Margin", "v": "0,0,0,2"}
+{"d": "c19c14618", "t": "ValueEditor", "in": "cead056ba", "at": 1}
+{"s": "c19c14618", "n": "name", "v": "UpToBox"}
+{"s": "c19c14618", "n": "dataType", "v": "String"}
+{"s": "c19c14618", "n": "target", "v": "ItemUpTo"}
+{"s": "c19c14618", "n": "event", "v": "UpToBoxTyped"}
+{"s": "c19c14618", "n": "deepConfigOverrides.LabelWidth", "v": "0"}
+{"s": "c19c14618", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Stretch"}
+{"s": "cead056ba", "n": "deepConfigOverrides.Margin", "v": "0,0,0,8"}
+{"s": "cead056ba", "n": "visible", "v": "{IsStarted}"}
+{"d": "c7be36490", "t": "StackPanel", "in": "c2aa1570b", "at": 3}
+{"s": "c7be36490", "n": "name", "v": "WhereRow"}
+{"s": "c7be36490", "n": "orientation", "v": "Horizontal"}
+{"d": "c9fb15750", "t": "StackPanel", "in": "c7be36490", "at": 0}
+{"s": "c9fb15750", "n": "name", "v": "WhereBoxPanel"}
+{"d": "c66161bfd", "t": "TextBlock", "in": "c9fb15750", "at": 0}
+{"s": "c66161bfd", "n": "name", "v": "WhereBoxLabel"}
+{"s": "c66161bfd", "n": "text", "v": "Where"}
+{"s": "c66161bfd", "n": "deepConfigOverrides.Margin", "v": "0,0,0,2"}
+{"d": "cfc126479", "t": "ComboBox", "in": "c9fb15750", "at": 1}
+{"s": "cfc126479", "n": "name", "v": "WhereBox"}
+{"s": "cfc126479", "n": "itemsCollection", "v": "Providers"}
+{"s": "cfc126479", "n": "text", "v": "{ItemWhere}"}
+{"s": "cfc126479", "n": "event", "v": "WherePicked"}
+{"s": "cfc126479", "n": "typeToFind", "v": true}
+{"s": "cfc126479", "n": "newItem", "v": "Provider"}
+{"s": "cfc126479", "n": "deepConfigOverrides.Width", "v": "146"}
+{"s": "cfc126479", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Left"}
+{"s": "c9fb15750", "n": "deepConfigOverrides.Margin", "v": "0,0,12,8"}
+{"d": "c6dc73fb0", "t": "StackPanel", "in": "c7be36490", "at": 1}
+{"s": "c6dc73fb0", "n": "name", "v": "KindBoxPanel"}
+{"d": "c16680dd6", "t": "TextBlock", "in": "c6dc73fb0", "at": 0}
+{"s": "c16680dd6", "n": "name", "v": "KindBoxLabel"}
+{"s": "c16680dd6", "n": "text", "v": "Kind"}
+{"s": "c16680dd6", "n": "deepConfigOverrides.Margin", "v": "0,0,0,2"}
+{"d": "ce1587953", "t": "ComboBox", "in": "c6dc73fb0", "at": 1}
+{"s": "ce1587953", "n": "name", "v": "KindBox"}
+{"s": "ce1587953", "n": "itemsCollection", "v": "Kinds"}
+{"s": "ce1587953", "n": "text", "v": "{ItemKind}"}
+{"s": "ce1587953", "n": "event", "v": "KindPicked"}
+{"s": "ce1587953", "n": "typeToFind", "v": true}
+{"s": "ce1587953", "n": "newItem", "v": "Kind"}
+{"s": "ce1587953", "n": "deepConfigOverrides.Width", "v": "146"}
+{"s": "ce1587953", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Left"}
+{"s": "c6dc73fb0", "n": "deepConfigOverrides.Margin", "v": "0,0,0,8"}
+{"d": "c2fa455f6", "t": "StackPanel", "in": "c2aa1570b", "at": 4}
+{"s": "c2fa455f6", "n": "name", "v": "SuggestedByBoxPanel"}
+{"d": "c35c40e6a", "t": "TextBlock", "in": "c2fa455f6", "at": 0}
+{"s": "c35c40e6a", "n": "name", "v": "SuggestedByBoxLabel"}
+{"s": "c35c40e6a", "n": "text", "v": "Suggested by"}
+{"s": "c35c40e6a", "n": "deepConfigOverrides.Margin", "v": "0,0,0,2"}
+{"d": "c281f104f", "t": "ComboBox", "in": "c2fa455f6", "at": 1}
+{"s": "c281f104f", "n": "name", "v": "SuggestedByBox"}
+{"s": "c281f104f", "n": "itemsCollection", "v": "Persons"}
+{"s": "c281f104f", "n": "text", "v": "{ItemSuggestedBy}"}
+{"s": "c281f104f", "n": "event", "v": "SuggestedByPicked"}
+{"s": "c281f104f", "n": "typeToFind", "v": true}
+{"s": "c281f104f", "n": "newItem", "v": "Person"}
+{"s": "c281f104f", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Stretch"}
+{"s": "c2fa455f6", "n": "deepConfigOverrides.Margin", "v": "0,0,0,8"}
+{"d": "c3f91b8f7", "t": "StackPanel", "in": "c2aa1570b", "at": 5}
+{"s": "c3f91b8f7", "n": "name", "v": "NoteBoxPanel"}
+{"d": "cd09e65db", "t": "TextBlock", "in": "c3f91b8f7", "at": 0}
+{"s": "cd09e65db", "n": "name", "v": "NoteBoxLabel"}
+{"s": "cd09e65db", "n": "text", "v": "Note"}
+{"s": "cd09e65db", "n": "deepConfigOverrides.Margin", "v": "0,0,0,2"}
+{"d": "c3f441e5a", "t": "ValueEditor", "in": "c3f91b8f7", "at": 1}
+{"s": "c3f441e5a", "n": "name", "v": "NoteBox"}
+{"s": "c3f441e5a", "n": "dataType", "v": "String"}
+{"s": "c3f441e5a", "n": "target", "v": "ItemNote"}
+{"s": "c3f441e5a", "n": "event", "v": "NoteBoxTyped"}
+{"s": "c3f441e5a", "n": "deepConfigOverrides.LabelWidth", "v": "0"}
+{"s": "c3f441e5a", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Stretch"}
+{"s": "c3f91b8f7", "n": "deepConfigOverrides.Margin", "v": "0,0,0,8"}
+{"d": "cf1cf5939", "t": "StackPanel", "in": "c2aa1570b", "at": 6}
+{"s": "cf1cf5939", "n": "name", "v": "LinkBoxPanel"}
+{"d": "caed41a67", "t": "TextBlock", "in": "cf1cf5939", "at": 0}
+{"s": "caed41a67", "n": "name", "v": "LinkBoxLabel"}
+{"s": "caed41a67", "n": "text", "v": "Link"}
+{"s": "caed41a67", "n": "deepConfigOverrides.Margin", "v": "0,0,0,2"}
+{"d": "c7d32a91e", "t": "ValueEditor", "in": "cf1cf5939", "at": 1}
+{"s": "c7d32a91e", "n": "name", "v": "LinkBox"}
+{"s": "c7d32a91e", "n": "dataType", "v": "String"}
+{"s": "c7d32a91e", "n": "target", "v": "ItemLink"}
+{"s": "c7d32a91e", "n": "event", "v": "LinkBoxTyped"}
+{"s": "c7d32a91e", "n": "deepConfigOverrides.LabelWidth", "v": "0"}
+{"s": "c7d32a91e", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Stretch"}
+{"s": "cf1cf5939", "n": "deepConfigOverrides.Margin", "v": "0,0,0,8"}
+{"d": "cb7354584", "t": "HyperlinkButton", "in": "c2aa1570b", "at": 7}
+{"s": "cb7354584", "n": "name", "v": "OpenLink"}
+{"s": "cb7354584", "n": "text", "v": "Open the link"}
+{"s": "cb7354584", "n": "url", "v": "{ItemLink}"}
+{"s": "cb7354584", "n": "visible", "v": "{HasLink}"}
+{"s": "cb7354584", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Left"}
+{"s": "cb7354584", "n": "deepConfigOverrides.Margin", "v": "0,0,0,8"}
+{"d": "cf90fd64a", "t": "StackPanel", "in": "c2aa1570b", "at": 8}
+{"s": "cf90fd64a", "n": "name", "v": "ItemPastPanel"}
+{"s": "cf90fd64a", "n": "visible", "v": "{HasItemPast}"}
+{"s": "cf90fd64a", "n": "deepConfigOverrides.Margin", "v": "0,6,0,8"}
+{"d": "c96f9bb27", "t": "TextBlock", "in": "cf90fd64a", "at": 0}
+{"s": "c96f9bb27", "n": "name", "v": "ItemPastHeading"}
+{"s": "c96f9bb27", "n": "text", "v": "Before"}
+{"s": "c96f9bb27", "n": "deepConfigOverrides.FontWeight", "v": "SemiBold"}
+{"s": "c96f9bb27", "n": "deepConfigOverrides.TextWrapping", "v": "Wrap"}
+{"s": "c96f9bb27", "n": "deepConfigOverrides.Margin", "v": "0,0,0,4"}
+{"d": "cf2498318", "t": "Collection", "in": "cf90fd64a", "at": 1}
+{"s": "cf2498318", "n": "name", "v": "ItemPast"}
+{"s": "cf2498318", "n": "entity", "v": "PastRow"}
+{"s": "cf2498318", "n": "producer", "v": "Imported"}
+{"s": "cf2498318", "n": "adapter", "v": "List"}
+{"s": "cf2498318", "n": "adapterSettings.List", "v": "{ItemPastRows}"}
+{"s": "cf2498318", "n": "showRecords", "v": true}
+{"s": "cf2498318", "n": "selectionSurface", "v": "Table"}
+{"s": "cf2498318", "n": "fields", "v": ["Line","Shown","Date"]}
+{"s": "cf2498318", "n": "announces.Selected", "v": "PastPicked"}
+{"s": "cf2498318", "n": "deepConfigOverrides.Height", "v": "120"}
+{"d": "c99d81ac1", "t": "Button", "in": "c2aa1570b", "at": 9}
+{"s": "c99d81ac1", "n": "name", "v": "RemoveItemButton"}
+{"s": "c99d81ac1", "n": "text", "v": "Remove from the list"}
+{"s": "c99d81ac1", "n": "command", "v": "RemoveItemButtonPressed"}
+{"s": "c99d81ac1", "n": "tooltip", "v": "Take it off without keeping it in your history"}
+{"s": "c99d81ac1", "n": "visible", "v": "{IsOnList}"}
+{"s": "c99d81ac1", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Left"}
+{"s": "c99d81ac1", "n": "deepConfigOverrides.Margin", "v": "0,8,0,0"}
+{"d": "c811028cb", "t": "StackPanel", "in": "c02724f07", "at": 2}
+{"s": "c811028cb", "n": "name", "v": "HistoryPanel"}
+{"s": "c811028cb", "n": "visible", "v": "{ShowsHistory}"}
+{"d": "c7ec1db73", "t": "StackPanel", "in": "c811028cb", "at": 0}
+{"s": "c7ec1db73", "n": "name", "v": "HistorySearchBoxPanel"}
+{"d": "c42e720e6", "t": "TextBlock", "in": "c7ec1db73", "at": 0}
+{"s": "c42e720e6", "n": "name", "v": "HistorySearchBoxLabel"}
+{"s": "c42e720e6", "n": "text", "v": "Search"}
+{"s": "c42e720e6", "n": "deepConfigOverrides.Margin", "v": "0,0,0,2"}
+{"d": "c35ba27fd", "t": "ValueEditor", "in": "c7ec1db73", "at": 1}
+{"s": "c35ba27fd", "n": "name", "v": "HistorySearchBox"}
+{"s": "c35ba27fd", "n": "dataType", "v": "String"}
+{"s": "c35ba27fd", "n": "target", "v": "HistorySearch"}
+{"s": "c35ba27fd", "n": "event", "v": "HistorySearchBoxTyped"}
+{"s": "c35ba27fd", "n": "deepConfigOverrides.LabelWidth", "v": "0"}
+{"s": "c35ba27fd", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Stretch"}
+{"s": "c7ec1db73", "n": "deepConfigOverrides.Margin", "v": "0,0,0,8"}
+{"d": "c90f17038", "t": "StackPanel", "in": "c811028cb", "at": 1}
+{"s": "c90f17038", "n": "name", "v": "HistoryFilterRow"}
+{"s": "c90f17038", "n": "orientation", "v": "Horizontal"}
+{"d": "c2a6c9509", "t": "StackPanel", "in": "c90f17038", "at": 0}
+{"s": "c2a6c9509", "n": "name", "v": "HistoryListBoxPanel"}
+{"d": "c0337c5ab", "t": "TextBlock", "in": "c2a6c9509", "at": 0}
+{"s": "c0337c5ab", "n": "name", "v": "HistoryListBoxLabel"}
+{"s": "c0337c5ab", "n": "text", "v": "List"}
+{"s": "c0337c5ab", "n": "deepConfigOverrides.Margin", "v": "0,0,0,2"}
+{"d": "cd3567a00", "t": "ComboBox", "in": "c2a6c9509", "at": 1}
+{"s": "cd3567a00", "n": "name", "v": "HistoryListBox"}
+{"s": "cd3567a00", "n": "items", "v": ["All","Watch","Read","Listen"]}
+{"s": "cd3567a00", "n": "text", "v": "{HistoryList}"}
+{"s": "cd3567a00", "n": "event", "v": "HistoryListPicked"}
+{"s": "cd3567a00", "n": "deepConfigOverrides.Width", "v": "146"}
+{"s": "cd3567a00", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Left"}
+{"s": "c2a6c9509", "n": "deepConfigOverrides.Margin", "v": "0,0,12,8"}
+{"d": "cfdb0c042", "t": "StackPanel", "in": "c90f17038", "at": 1}
+{"s": "cfdb0c042", "n": "name", "v": "HistoryStarsBoxPanel"}
+{"d": "ca25f6e7c", "t": "TextBlock", "in": "cfdb0c042", "at": 0}
+{"s": "ca25f6e7c", "n": "name", "v": "HistoryStarsBoxLabel"}
+{"s": "ca25f6e7c", "n": "text", "v": "Stars"}
+{"s": "ca25f6e7c", "n": "deepConfigOverrides.Margin", "v": "0,0,0,2"}
+{"d": "ced792645", "t": "ComboBox", "in": "cfdb0c042", "at": 1}
+{"s": "ced792645", "n": "name", "v": "HistoryStarsBox"}
+{"s": "ced792645", "n": "items", "v": ["Any","5","4 or more","3 or more"]}
+{"s": "ced792645", "n": "text", "v": "{HistoryStars}"}
+{"s": "ced792645", "n": "event", "v": "HistoryStarsPicked"}
+{"s": "ced792645", "n": "deepConfigOverrides.Width", "v": "146"}
+{"s": "ced792645", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Left"}
+{"s": "cfdb0c042", "n": "deepConfigOverrides.Margin", "v": "0,0,0,8"}
+{"d": "cbc21948b", "t": "TextBlock", "in": "c811028cb", "at": 2}
+{"s": "cbc21948b", "n": "name", "v": "HistoryNoteText"}
+{"s": "cbc21948b", "n": "text", "v": "{HistoryNote}"}
+{"s": "cbc21948b", "n": "deepConfigOverrides.TextWrapping", "v": "Wrap"}
+{"s": "cbc21948b", "n": "deepConfigOverrides.Opacity", "v": "0.75"}
+{"s": "cbc21948b", "n": "deepConfigOverrides.Margin", "v": "0,0,0,6"}
+{"d": "ce1da76c1", "t": "Collection", "in": "c811028cb", "at": 3}
+{"s": "ce1da76c1", "n": "name", "v": "HistoryRowsList"}
+{"s": "ce1da76c1", "n": "entity", "v": "PastRow"}
+{"s": "ce1da76c1", "n": "producer", "v": "Imported"}
+{"s": "ce1da76c1", "n": "adapter", "v": "List"}
+{"s": "ce1da76c1", "n": "adapterSettings.List", "v": "{HistoryRows}"}
+{"s": "ce1da76c1", "n": "showRecords", "v": true}
+{"s": "ce1da76c1", "n": "selectionSurface", "v": "Table"}
+{"s": "ce1da76c1", "n": "fields", "v": ["Line","Shown","Date"]}
+{"s": "ce1da76c1", "n": "announces.Selected", "v": "PastPicked"}
+{"s": "ce1da76c1", "n": "deepConfigOverrides.Height", "v": "400"}
+{"s": "ce1da76c1", "n": "visible", "v": "{HasHistory}"}
+{"d": "cec7efa34", "t": "StackPanel", "in": "c02724f07", "at": 3}
+{"s": "cec7efa34", "n": "name", "v": "PastPanel"}
+{"s": "cec7efa34", "n": "visible", "v": "{ShowsPast}"}
+{"d": "ce25049f4", "t": "Button", "in": "cec7efa34", "at": 0}
+{"s": "ce25049f4", "n": "name", "v": "PastBackButton"}
+{"s": "ce25049f4", "n": "text", "v": "‹ Back"}
+{"s": "ce25049f4", "n": "command", "v": "PastBackButtonPressed"}
+{"s": "ce25049f4", "n": "tooltip", "v": "Back to your history"}
+{"s": "ce25049f4", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Left"}
+{"s": "ce25049f4", "n": "deepConfigOverrides.Margin", "v": "0,0,0,8"}
+{"d": "c11084669", "t": "TextBlock", "in": "cec7efa34", "at": 1}
+{"s": "c11084669", "n": "name", "v": "PastHeading"}
+{"s": "c11084669", "n": "text", "v": "{PastTitle}"}
+{"s": "c11084669", "n": "deepConfigOverrides.FontWeight", "v": "SemiBold"}
+{"s": "c11084669", "n": "deepConfigOverrides.TextWrapping", "v": "Wrap"}
+{"s": "c11084669", "n": "deepConfigOverrides.FontSize", "v": "18"}
+{"s": "c11084669", "n": "deepConfigOverrides.Margin", "v": "0,0,0,2"}
+{"d": "c4d3b9951", "t": "TextBlock", "in": "cec7efa34", "at": 2}
+{"s": "c4d3b9951", "n": "name", "v": "PastStateText"}
+{"s": "c4d3b9951", "n": "text", "v": "{PastState}"}
+{"s": "c4d3b9951", "n": "deepConfigOverrides.TextWrapping", "v": "Wrap"}
+{"s": "c4d3b9951", "n": "deepConfigOverrides.Opacity", "v": "0.75"}
+{"s": "c4d3b9951", "n": "deepConfigOverrides.Margin", "v": "0,0,0,10"}
+{"d": "c184cf202", "t": "StackPanel", "in": "cec7efa34", "at": 3}
+{"s": "c184cf202", "n": "name", "v": "PastRow1"}
+{"s": "c184cf202", "n": "orientation", "v": "Horizontal"}
+{"d": "c321641fc", "t": "StackPanel", "in": "c184cf202", "at": 0}
+{"s": "c321641fc", "n": "name", "v": "PastDateBoxPanel"}
+{"d": "c2f06dcb8", "t": "TextBlock", "in": "c321641fc", "at": 0}
+{"s": "c2f06dcb8", "n": "name", "v": "PastDateBoxLabel"}
+{"s": "c2f06dcb8", "n": "text", "v": "When"}
+{"s": "c2f06dcb8", "n": "deepConfigOverrides.Margin", "v": "0,0,0,2"}
+{"d": "ce6272bb6", "t": "ValueEditor", "in": "c321641fc", "at": 1}
+{"s": "ce6272bb6", "n": "name", "v": "PastDateBox"}
+{"s": "ce6272bb6", "n": "dataType", "v": "String"}
+{"s": "ce6272bb6", "n": "target", "v": "PastDate"}
+{"s": "ce6272bb6", "n": "event", "v": "PastDateBoxTyped"}
+{"s": "ce6272bb6", "n": "deepConfigOverrides.LabelWidth", "v": "0"}
+{"s": "ce6272bb6", "n": "deepConfigOverrides.Width", "v": "146"}
+{"s": "ce6272bb6", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Left"}
+{"s": "c321641fc", "n": "deepConfigOverrides.Margin", "v": "0,0,12,8"}
+{"d": "c0770a9e1", "t": "StackPanel", "in": "c184cf202", "at": 1}
+{"s": "c0770a9e1", "n": "name", "v": "PastStarsBoxPanel"}
+{"d": "ce0416066", "t": "TextBlock", "in": "c0770a9e1", "at": 0}
+{"s": "ce0416066", "n": "name", "v": "PastStarsBoxLabel"}
+{"s": "ce0416066", "n": "text", "v": "Stars"}
+{"s": "ce0416066", "n": "deepConfigOverrides.Margin", "v": "0,0,0,2"}
+{"d": "c9c0e1fde", "t": "ComboBox", "in": "c0770a9e1", "at": 1}
+{"s": "c9c0e1fde", "n": "name", "v": "PastStarsBox"}
+{"s": "c9c0e1fde", "n": "items", "v": ["","1","2","3","4","5"]}
+{"s": "c9c0e1fde", "n": "text", "v": "{PastStars}"}
+{"s": "c9c0e1fde", "n": "event", "v": "PastStarsPicked"}
+{"s": "c9c0e1fde", "n": "deepConfigOverrides.Width", "v": "146"}
+{"s": "c9c0e1fde", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Left"}
+{"s": "c0770a9e1", "n": "deepConfigOverrides.Margin", "v": "0,0,0,8"}
+{"d": "cc24a808f", "t": "StackPanel", "in": "cec7efa34", "at": 4}
+{"s": "cc24a808f", "n": "name", "v": "PastPartBoxPanel"}
+{"d": "cbb337185", "t": "TextBlock", "in": "cc24a808f", "at": 0}
+{"s": "cbb337185", "n": "name", "v": "PastPartBoxLabel"}
+{"s": "cbb337185", "n": "text", "v": "Which part"}
+{"s": "cbb337185", "n": "deepConfigOverrides.Margin", "v": "0,0,0,2"}
+{"d": "c4763a867", "t": "ValueEditor", "in": "cc24a808f", "at": 1}
+{"s": "c4763a867", "n": "name", "v": "PastPartBox"}
+{"s": "c4763a867", "n": "dataType", "v": "String"}
+{"s": "c4763a867", "n": "target", "v": "PastPart"}
+{"s": "c4763a867", "n": "event", "v": "PastPartBoxTyped"}
+{"s": "c4763a867", "n": "deepConfigOverrides.LabelWidth", "v": "0"}
+{"s": "c4763a867", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Stretch"}
+{"s": "cc24a808f", "n": "deepConfigOverrides.Margin", "v": "0,0,0,8"}
+{"d": "ced3eea5d", "t": "StackPanel", "in": "cec7efa34", "at": 5}
+{"s": "ced3eea5d", "n": "name", "v": "PastCommentBoxPanel"}
+{"d": "c09ecb562", "t": "TextBlock", "in": "ced3eea5d", "at": 0}
+{"s": "c09ecb562", "n": "name", "v": "PastCommentBoxLabel"}
+{"s": "c09ecb562", "n": "text", "v": "Comment"}
+{"s": "c09ecb562", "n": "deepConfigOverrides.Margin", "v": "0,0,0,2"}
+{"d": "cb83f6f52", "t": "ValueEditor", "in": "ced3eea5d", "at": 1}
+{"s": "cb83f6f52", "n": "name", "v": "PastCommentBox"}
+{"s": "cb83f6f52", "n": "dataType", "v": "String"}
+{"s": "cb83f6f52", "n": "target", "v": "PastComment"}
+{"s": "cb83f6f52", "n": "event", "v": "PastCommentBoxTyped"}
+{"s": "cb83f6f52", "n": "deepConfigOverrides.LabelWidth", "v": "0"}
+{"s": "cb83f6f52", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Stretch"}
+{"s": "ced3eea5d", "n": "deepConfigOverrides.Margin", "v": "0,0,0,8"}
+{"d": "cb20bf4f9", "t": "StackPanel", "in": "cec7efa34", "at": 6}
+{"s": "cb20bf4f9", "n": "name", "v": "PastButtons"}
+{"s": "cb20bf4f9", "n": "orientation", "v": "Horizontal"}
+{"d": "ce4dba577", "t": "Button", "in": "cb20bf4f9", "at": 0}
+{"s": "ce4dba577", "n": "name", "v": "OpenItemButton"}
+{"s": "ce4dba577", "n": "text", "v": "Open the item"}
+{"s": "ce4dba577", "n": "command", "v": "OpenItemButtonPressed"}
+{"s": "ce4dba577", "n": "tooltip", "v": "See its details, or put it back on the list"}
+{"s": "ce4dba577", "n": "deepConfigOverrides.Margin", "v": "0,0,8,8"}
+{"s": "ce4dba577", "n": "role", "v": "Primary"}
+{"d": "c0a89e4b4", "t": "Button", "in": "cb20bf4f9", "at": 1}
+{"s": "c0a89e4b4", "n": "name", "v": "RemovePastButton"}
+{"s": "c0a89e4b4", "n": "text", "v": "Remove"}
+{"s": "c0a89e4b4", "n": "command", "v": "RemovePastButtonPressed"}
+{"s": "c0a89e4b4", "n": "tooltip", "v": "Take this out of your history"}
+{"s": "c0a89e4b4", "n": "deepConfigOverrides.Margin", "v": "0,0,8,8"}
+{"s": "cb20bf4f9", "n": "deepConfigOverrides.Margin", "v": "0,6,0,0"}
+{"d": "c40049f36", "t": "StackPanel", "in": "c02724f07", "at": 4}
+{"s": "c40049f36", "n": "name", "v": "CodesPanel"}
+{"s": "c40049f36", "n": "visible", "v": "{ShowsCodes}"}
+{"d": "c78eb7e41", "t": "TextBlock", "in": "c40049f36", "at": 0}
+{"s": "c78eb7e41", "n": "name", "v": "CodesIntro"}
+{"s": "c78eb7e41", "n": "text", "v": "The choices you have added to the drop-downs. Renaming one here renames it everywhere."}
+{"s": "c78eb7e41", "n": "deepConfigOverrides.TextWrapping", "v": "Wrap"}
+{"s": "c78eb7e41", "n": "deepConfigOverrides.Opacity", "v": "0.75"}
+{"s": "c78eb7e41", "n": "deepConfigOverrides.Margin", "v": "0,0,0,8"}
+{"d": "c890a93a5", "t": "StackPanel", "in": "c40049f36", "at": 1}
+{"s": "c890a93a5", "n": "name", "v": "CodeTypeBoxPanel"}
+{"d": "cca310fdc", "t": "TextBlock", "in": "c890a93a5", "at": 0}
+{"s": "cca310fdc", "n": "name", "v": "CodeTypeBoxLabel"}
+{"s": "cca310fdc", "n": "text", "v": "Type"}
+{"s": "cca310fdc", "n": "deepConfigOverrides.Margin", "v": "0,0,0,2"}
+{"d": "c96001359", "t": "ComboBox", "in": "c890a93a5", "at": 1}
+{"s": "c96001359", "n": "name", "v": "CodeTypeBox"}
+{"s": "c96001359", "n": "items", "v": ["Provider","Person","Watch kind","Read kind","Listen kind"]}
+{"s": "c96001359", "n": "text", "v": "{CodesType}"}
+{"s": "c96001359", "n": "event", "v": "CodesTypePicked"}
+{"s": "c96001359", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Stretch"}
+{"s": "c890a93a5", "n": "deepConfigOverrides.Margin", "v": "0,0,0,8"}
+{"d": "c2f40a8ab", "t": "Collection", "in": "c40049f36", "at": 2}
+{"s": "c2f40a8ab", "n": "name", "v": "CodeList"}
+{"s": "c2f40a8ab", "n": "entity", "v": "CustomCode"}
+{"s": "c2f40a8ab", "n": "producer", "v": "Imported"}
+{"s": "c2f40a8ab", "n": "adapter", "v": "List"}
+{"s": "c2f40a8ab", "n": "adapterSettings.List", "v": "{CodeRows}"}
+{"s": "c2f40a8ab", "n": "showRecords", "v": true}
+{"s": "c2f40a8ab", "n": "selectionSurface", "v": "Table"}
+{"s": "c2f40a8ab", "n": "fields", "v": ["Name"]}
+{"s": "c2f40a8ab", "n": "announces.Selected", "v": "CodePicked"}
+{"s": "c2f40a8ab", "n": "deepConfigOverrides.Height", "v": "300"}
+{"d": "cfc5e29a6", "t": "TextBlock", "in": "c40049f36", "at": 3}
+{"s": "cfc5e29a6", "n": "name", "v": "CodesNoteText"}
+{"s": "cfc5e29a6", "n": "text", "v": "{CodesNote}"}
+{"s": "cfc5e29a6", "n": "deepConfigOverrides.TextWrapping", "v": "Wrap"}
+{"s": "cfc5e29a6", "n": "deepConfigOverrides.Opacity", "v": "0.75"}
+{"s": "cfc5e29a6", "n": "deepConfigOverrides.Margin", "v": "0,8,0,0"}
+{"d": "c02e1921a", "t": "StackPanel", "in": "c40049f36", "at": 4}
+{"s": "c02e1921a", "n": "name", "v": "CodeEditPanel"}
+{"s": "c02e1921a", "n": "visible", "v": "{HasCode}"}
+{"s": "c02e1921a", "n": "deepConfigOverrides.Margin", "v": "0,8,0,0"}
+{"d": "cec7d5275", "t": "ValueEditor", "in": "c02e1921a", "at": 0}
+{"s": "cec7d5275", "n": "name", "v": "CodeNameBox"}
+{"s": "cec7d5275", "n": "dataType", "v": "String"}
+{"s": "cec7d5275", "n": "target", "v": "CodeNewName"}
+{"s": "cec7d5275", "n": "deepConfigOverrides.LabelWidth", "v": "0"}
+{"s": "cec7d5275", "n": "deepConfigOverrides.HorizontalAlignment", "v": "Stretch"}
+{"s": "cec7d5275", "n": "deepConfigOverrides.Margin", "v": "0,0,0,8"}
+{"d": "cb60f509e", "t": "StackPanel", "in": "c02e1921a", "at": 1}
+{"s": "cb60f509e", "n": "name", "v": "CodeButtons"}
+{"s": "cb60f509e", "n": "orientation", "v": "Horizontal"}
+{"d": "c210d9393", "t": "Button", "in": "cb60f509e", "at": 0}
+{"s": "c210d9393", "n": "name", "v": "RenameCodeButton"}
+{"s": "c210d9393", "n": "text", "v": "Rename"}
+{"s": "c210d9393", "n": "command", "v": "RenameCodeButtonPressed"}
+{"s": "c210d9393", "n": "tooltip", "v": "Use this name everywhere"}
+{"s": "c210d9393", "n": "deepConfigOverrides.Margin", "v": "0,0,8,8"}
+{"s": "c210d9393", "n": "role", "v": "Primary"}
+{"d": "c6c7d7498", "t": "Button", "in": "cb60f509e", "at": 1}
+{"s": "c6c7d7498", "n": "name", "v": "RemoveCodeButton"}
+{"s": "c6c7d7498", "n": "text", "v": "Remove"}
+{"s": "c6c7d7498", "n": "command", "v": "RemoveCodeButtonPressed"}
+{"s": "c6c7d7498", "n": "tooltip", "v": "Take it out of the drop-down; only one nothing uses"}
+{"s": "c6c7d7498", "n": "deepConfigOverrides.Margin", "v": "0,0,8,8"}
+{"d": "cac810672", "t": "Collection", "in": "c6cfc8547", "at": 3}
+{"s": "cac810672", "n": "name", "v": "Providers"}
+{"s": "cac810672", "n": "entity", "v": "CustomCode"}
+{"s": "cac810672", "n": "producer", "v": "Imported"}
+{"s": "cac810672", "n": "adapter", "v": "List"}
+{"s": "cac810672", "n": "adapterSettings.List", "v": "{ProviderRows}"}
+{"s": "cac810672", "n": "fields", "v": ["Name"]}
+{"d": "c2a77976d", "t": "Collection", "in": "c6cfc8547", "at": 4}
+{"s": "c2a77976d", "n": "name", "v": "Persons"}
+{"s": "c2a77976d", "n": "entity", "v": "CustomCode"}
+{"s": "c2a77976d", "n": "producer", "v": "Imported"}
+{"s": "c2a77976d", "n": "adapter", "v": "List"}
+{"s": "c2a77976d", "n": "adapterSettings.List", "v": "{PersonRows}"}
+{"s": "c2a77976d", "n": "fields", "v": ["Name"]}
+{"d": "c67a67b4b", "t": "Collection", "in": "c6cfc8547", "at": 5}
+{"s": "c67a67b4b", "n": "name", "v": "Kinds"}
+{"s": "c67a67b4b", "n": "entity", "v": "CustomCode"}
+{"s": "c67a67b4b", "n": "producer", "v": "Imported"}
+{"s": "c67a67b4b", "n": "adapter", "v": "List"}
+{"s": "c67a67b4b", "n": "adapterSettings.List", "v": "{KindRows}"}
+{"s": "c67a67b4b", "n": "fields", "v": ["Name"]}
+{"d": "c17ddbcd2", "t": "Collection", "in": "c6cfc8547", "at": 6}
+{"s": "c17ddbcd2", "n": "name", "v": "Items"}
+{"s": "c17ddbcd2", "n": "entity", "v": "Item"}
+{"s": "c17ddbcd2", "n": "producer", "v": "Static"}
+{"d": "cf083a450", "t": "Collection", "in": "c6cfc8547", "at": 7}
+{"s": "cf083a450", "n": "name", "v": "Pasts"}
+{"s": "cf083a450", "n": "entity", "v": "Past"}
+{"s": "cf083a450", "n": "producer", "v": "Static"}
+{"d": "ccb8ccb8c", "t": "Collection", "in": "c6cfc8547", "at": 8}
+{"s": "ccb8ccb8c", "n": "name", "v": "CustomCodes"}
+{"s": "ccb8ccb8c", "n": "entity", "v": "CustomCode"}
+{"s": "ccb8ccb8c", "n": "producer", "v": "Static"}
+{"d": 447, "t": "Command", "in": "WatchReadListen", "at": 55}
+{"s": 447, "n": "name", "v": "AddButtonPressed"}
+{"s": 447, "n": "behavior", "v": "AddItem"}
+{"d": 448, "t": "Command", "in": "WatchReadListen", "at": 56}
+{"s": 448, "n": "name", "v": "BackButtonPressed"}
+{"s": 448, "n": "behavior", "v": "BackToList"}
+{"d": 449, "t": "Command", "in": "WatchReadListen", "at": 57}
+{"s": 449, "n": "name", "v": "StartButtonPressed"}
+{"s": 449, "n": "behavior", "v": "StartItem"}
+{"d": 450, "t": "Command", "in": "WatchReadListen", "at": 58}
+{"s": 450, "n": "name", "v": "OutNowButtonPressed"}
+{"s": 450, "n": "behavior", "v": "ItemIsOut"}
+{"d": 451, "t": "Command", "in": "WatchReadListen", "at": 59}
+{"s": 451, "n": "name", "v": "PlannedButtonPressed"}
+{"s": 451, "n": "behavior", "v": "ItemIsPlanned"}
+{"d": 452, "t": "Command", "in": "WatchReadListen", "at": 60}
+{"s": 452, "n": "name", "v": "FinishedButtonPressed"}
+{"s": 452, "n": "behavior", "v": "FinishItem"}
+{"d": 453, "t": "Command", "in": "WatchReadListen", "at": 61}
+{"s": 453, "n": "name", "v": "GaveUpButtonPressed"}
+{"s": 453, "n": "behavior", "v": "GiveUpItem"}
+{"d": 454, "t": "Command", "in": "WatchReadListen", "at": 62}
+{"s": 454, "n": "name", "v": "PutBackButtonPressed"}
+{"s": 454, "n": "behavior", "v": "PutItemBack"}
+{"d": 455, "t": "Command", "in": "WatchReadListen", "at": 63}
+{"s": 455, "n": "name", "v": "KeepFinishButtonPressed"}
+{"s": 455, "n": "behavior", "v": "KeepFinish"}
+{"d": 456, "t": "Command", "in": "WatchReadListen", "at": 64}
+{"s": 456, "n": "name", "v": "CancelFinishButtonPressed"}
+{"s": 456, "n": "behavior", "v": "CancelFinish"}
+{"d": 457, "t": "Command", "in": "WatchReadListen", "at": 65}
+{"s": 457, "n": "name", "v": "RemoveItemButtonPressed"}
+{"s": 457, "n": "behavior", "v": "RemoveItem"}
+{"d": 458, "t": "Command", "in": "WatchReadListen", "at": 66}
+{"s": 458, "n": "name", "v": "PastBackButtonPressed"}
+{"s": 458, "n": "behavior", "v": "BackToList"}
+{"d": 459, "t": "Command", "in": "WatchReadListen", "at": 67}
+{"s": 459, "n": "name", "v": "OpenItemButtonPressed"}
+{"s": 459, "n": "behavior", "v": "OpenPastItem"}
+{"d": 460, "t": "Command", "in": "WatchReadListen", "at": 68}
+{"s": 460, "n": "name", "v": "RemovePastButtonPressed"}
+{"s": 460, "n": "behavior", "v": "RemovePast"}
+{"d": 461, "t": "Command", "in": "WatchReadListen", "at": 69}
+{"s": 461, "n": "name", "v": "RenameCodeButtonPressed"}
+{"s": 461, "n": "behavior", "v": "RenameCode"}
+{"d": 462, "t": "Command", "in": "WatchReadListen", "at": 70}
+{"s": 462, "n": "name", "v": "RemoveCodeButtonPressed"}
+{"s": 462, "n": "behavior", "v": "RemoveCode"}
+{"d": 463, "t": "Command", "in": "WatchReadListen", "at": 71}
+{"s": 463, "n": "name", "v": "ItemPicked"}
+{"s": 463, "n": "behavior", "v": "OpenItem"}
+{"d": 464, "t": "Command", "in": "WatchReadListen", "at": 72}
+{"s": 464, "n": "name", "v": "PastPicked"}
+{"s": 464, "n": "behavior", "v": "OpenPast"}
+{"d": 465, "t": "Command", "in": "WatchReadListen", "at": 73}
+{"s": 465, "n": "name", "v": "CodePicked"}
+{"s": 465, "n": "behavior", "v": "OpenCode"}
+{"d": 466, "t": "Variable", "in": "WatchReadListen", "at": 74}
+{"s": 466, "n": "name", "v": "ListName"}
+{"s": 466, "n": "type", "v": "string"}
+{"s": 466, "n": "default", "v": ""}
+{"d": 467, "t": "Variable", "in": "WatchReadListen", "at": 75}
+{"s": 467, "n": "name", "v": "NewList"}
+{"s": 467, "n": "type", "v": "string"}
+{"s": 467, "n": "default", "v": ""}
+{"d": 468, "t": "Variable", "in": "WatchReadListen", "at": 76}
+{"s": 468, "n": "name", "v": "TodayText"}
+{"s": 468, "n": "type", "v": "string"}
+{"s": 468, "n": "default", "v": ""}
+{"d": 469, "t": "Variable", "in": "WatchReadListen", "at": 77}
+{"s": 469, "n": "name", "v": "RowWords"}
+{"s": 469, "n": "type", "v": "string"}
+{"s": 469, "n": "default", "v": ""}
+{"d": 470, "t": "Variable", "in": "WatchReadListen", "at": 78}
+{"s": 470, "n": "name", "v": "NewTitle"}
+{"s": 470, "n": "type", "v": "string"}
+{"s": 470, "n": "default", "v": ""}
+{"d": 471, "t": "Variable", "in": "WatchReadListen", "at": 79}
+{"s": 471, "n": "name", "v": "FilterWhere"}
+{"s": 471, "n": "type", "v": "string"}
+{"s": 471, "n": "default", "v": ""}
+{"d": 472, "t": "Variable", "in": "WatchReadListen", "at": 80}
+{"s": 472, "n": "name", "v": "FilterKind"}
+{"s": 472, "n": "type", "v": "string"}
+{"s": 472, "n": "default", "v": ""}
+{"d": 473, "t": "Variable", "in": "WatchReadListen", "at": 81}
+{"s": 473, "n": "name", "v": "ListNote"}
+{"s": 473, "n": "type", "v": "string"}
+{"s": 473, "n": "default", "v": ""}
+{"d": 474, "t": "Variable", "in": "WatchReadListen", "at": 82}
+{"s": 474, "n": "name", "v": "CodeType"}
+{"s": 474, "n": "type", "v": "string"}
+{"s": 474, "n": "default", "v": ""}
+{"d": 475, "t": "Variable", "in": "WatchReadListen", "at": 83}
+{"s": 475, "n": "name", "v": "CodeName"}
+{"s": 475, "n": "type", "v": "string"}
+{"s": 475, "n": "default", "v": ""}
+{"d": 476, "t": "Variable", "in": "WatchReadListen", "at": 84}
+{"s": 476, "n": "name", "v": "CodeKey"}
+{"s": 476, "n": "type", "v": "string"}
+{"s": 476, "n": "default", "v": ""}
+{"d": 477, "t": "Variable", "in": "WatchReadListen", "at": 85}
+{"s": 477, "n": "name", "v": "KindKey"}
+{"s": 477, "n": "type", "v": "string"}
+{"s": 477, "n": "default", "v": ""}
+{"d": 478, "t": "Variable", "in": "WatchReadListen", "at": 86}
+{"s": 478, "n": "name", "v": "WhereKey"}
+{"s": 478, "n": "type", "v": "string"}
+{"s": 478, "n": "default", "v": ""}
+{"d": 479, "t": "Variable", "in": "WatchReadListen", "at": 87}
+{"s": 479, "n": "name", "v": "Status"}
+{"s": 479, "n": "type", "v": "string"}
+{"s": 479, "n": "default", "v": ""}
+{"d": 480, "t": "Variable", "in": "WatchReadListen", "at": 88}
+{"s": 480, "n": "name", "v": "Place"}
+{"s": 480, "n": "type", "v": "string"}
+{"s": 480, "n": "default", "v": ""}
+{"d": 481, "t": "Variable", "in": "WatchReadListen", "at": 89}
+{"s": 481, "n": "name", "v": "KindName"}
+{"s": 481, "n": "type", "v": "string"}
+{"s": 481, "n": "default", "v": ""}
+{"d": 482, "t": "Variable", "in": "WatchReadListen", "at": 90}
+{"s": 482, "n": "name", "v": "ComingRank"}
+{"s": 482, "n": "type", "v": "string"}
+{"s": 482, "n": "default", "v": ""}
+{"d": 483, "t": "Variable", "in": "WatchReadListen", "at": 91}
+{"s": 483, "n": "name", "v": "ItemKey"}
+{"s": 483, "n": "type", "v": "string"}
+{"s": 483, "n": "default", "v": ""}
+{"d": 484, "t": "Variable", "in": "WatchReadListen", "at": 92}
+{"s": 484, "n": "name", "v": "ItemTitle"}
+{"s": 484, "n": "type", "v": "string"}
+{"s": 484, "n": "default", "v": ""}
+{"d": 485, "t": "Variable", "in": "WatchReadListen", "at": 93}
+{"s": 485, "n": "name", "v": "ItemLink"}
+{"s": 485, "n": "type", "v": "string"}
+{"s": 485, "n": "default", "v": ""}
+{"d": 486, "t": "Variable", "in": "WatchReadListen", "at": 94}
+{"s": 486, "n": "name", "v": "ItemNote"}
+{"s": 486, "n": "type", "v": "string"}
+{"s": 486, "n": "default", "v": ""}
+{"d": 487, "t": "Variable", "in": "WatchReadListen", "at": 95}
+{"s": 487, "n": "name", "v": "ItemUpTo"}
+{"s": 487, "n": "type", "v": "string"}
+{"s": 487, "n": "default", "v": ""}
+{"d": 488, "t": "Variable", "in": "WatchReadListen", "at": 96}
+{"s": 488, "n": "name", "v": "ItemExpected"}
+{"s": 488, "n": "type", "v": "string"}
+{"s": 488, "n": "default", "v": ""}
+{"d": 489, "t": "Variable", "in": "WatchReadListen", "at": 97}
+{"s": 489, "n": "name", "v": "ItemWhere"}
+{"s": 489, "n": "type", "v": "string"}
+{"s": 489, "n": "default", "v": ""}
+{"d": 490, "t": "Variable", "in": "WatchReadListen", "at": 98}
+{"s": 490, "n": "name", "v": "ItemKind"}
+{"s": 490, "n": "type", "v": "string"}
+{"s": 490, "n": "default", "v": ""}
+{"d": 491, "t": "Variable", "in": "WatchReadListen", "at": 99}
+{"s": 491, "n": "name", "v": "ItemSuggestedBy"}
+{"s": 491, "n": "type", "v": "string"}
+{"s": 491, "n": "default", "v": ""}
+{"d": 492, "t": "Variable", "in": "WatchReadListen", "at": 100}
+{"s": 492, "n": "name", "v": "ItemState"}
+{"s": 492, "n": "type", "v": "string"}
+{"s": 492, "n": "default", "v": ""}
+{"d": 493, "t": "Variable", "in": "WatchReadListen", "at": 101}
+{"s": 493, "n": "name", "v": "Outcome"}
+{"s": 493, "n": "type", "v": "string"}
+{"s": 493, "n": "default", "v": ""}
+{"d": 494, "t": "Variable", "in": "WatchReadListen", "at": 102}
+{"s": 494, "n": "name", "v": "FinishWords"}
+{"s": 494, "n": "type", "v": "string"}
+{"s": 494, "n": "default", "v": ""}
+{"d": 495, "t": "Variable", "in": "WatchReadListen", "at": 103}
+{"s": 495, "n": "name", "v": "FinishDate"}
+{"s": 495, "n": "type", "v": "string"}
+{"s": 495, "n": "default", "v": ""}
+{"d": 496, "t": "Variable", "in": "WatchReadListen", "at": 104}
+{"s": 496, "n": "name", "v": "FinishStars"}
+{"s": 496, "n": "type", "v": "string"}
+{"s": 496, "n": "default", "v": ""}
+{"d": 497, "t": "Variable", "in": "WatchReadListen", "at": 105}
+{"s": 497, "n": "name", "v": "FinishPart"}
+{"s": 497, "n": "type", "v": "string"}
+{"s": 497, "n": "default", "v": ""}
+{"d": 498, "t": "Variable", "in": "WatchReadListen", "at": 106}
+{"s": 498, "n": "name", "v": "FinishComment"}
+{"s": 498, "n": "type", "v": "string"}
+{"s": 498, "n": "default", "v": ""}
+{"d": 499, "t": "Variable", "in": "WatchReadListen", "at": 107}
+{"s": 499, "n": "name", "v": "NextExpected"}
+{"s": 499, "n": "type", "v": "string"}
+{"s": 499, "n": "default", "v": ""}
+{"d": 500, "t": "Variable", "in": "WatchReadListen", "at": 108}
+{"s": 500, "n": "name", "v": "WhenWords"}
+{"s": 500, "n": "type", "v": "string"}
+{"s": 500, "n": "default", "v": ""}
+{"d": 501, "t": "Variable", "in": "WatchReadListen", "at": 109}
+{"s": 501, "n": "name", "v": "WhenDay"}
+{"s": 501, "n": "type", "v": "string"}
+{"s": 501, "n": "default", "v": ""}
+{"d": 502, "t": "Variable", "in": "WatchReadListen", "at": 110}
+{"s": 502, "n": "name", "v": "HistorySearch"}
+{"s": 502, "n": "type", "v": "string"}
+{"s": 502, "n": "default", "v": ""}
+{"d": 503, "t": "Variable", "in": "WatchReadListen", "at": 111}
+{"s": 503, "n": "name", "v": "HistoryNote"}
+{"s": 503, "n": "type", "v": "string"}
+{"s": 503, "n": "default", "v": ""}
+{"d": 504, "t": "Variable", "in": "WatchReadListen", "at": 112}
+{"s": 504, "n": "name", "v": "YearShown"}
+{"s": 504, "n": "type", "v": "string"}
+{"s": 504, "n": "default", "v": ""}
+{"d": 505, "t": "Variable", "in": "WatchReadListen", "at": 113}
+{"s": 505, "n": "name", "v": "PastKey"}
+{"s": 505, "n": "type", "v": "string"}
+{"s": 505, "n": "default", "v": ""}
+{"d": 506, "t": "Variable", "in": "WatchReadListen", "at": 114}
+{"s": 506, "n": "name", "v": "PastTitle"}
+{"s": 506, "n": "type", "v": "string"}
+{"s": 506, "n": "default", "v": ""}
+{"d": 507, "t": "Variable", "in": "WatchReadListen", "at": 115}
+{"s": 507, "n": "name", "v": "PastState"}
+{"s": 507, "n": "type", "v": "string"}
+{"s": 507, "n": "default", "v": ""}
+{"d": 508, "t": "Variable", "in": "WatchReadListen", "at": 116}
+{"s": 508, "n": "name", "v": "PastDate"}
+{"s": 508, "n": "type", "v": "string"}
+{"s": 508, "n": "default", "v": ""}
+{"d": 509, "t": "Variable", "in": "WatchReadListen", "at": 117}
+{"s": 509, "n": "name", "v": "PastStars"}
+{"s": 509, "n": "type", "v": "string"}
+{"s": 509, "n": "default", "v": ""}
+{"d": 510, "t": "Variable", "in": "WatchReadListen", "at": 118}
+{"s": 510, "n": "name", "v": "PastPart"}
+{"s": 510, "n": "type", "v": "string"}
+{"s": 510, "n": "default", "v": ""}
+{"d": 511, "t": "Variable", "in": "WatchReadListen", "at": 119}
+{"s": 511, "n": "name", "v": "PastComment"}
+{"s": 511, "n": "type", "v": "string"}
+{"s": 511, "n": "default", "v": ""}
+{"d": 512, "t": "Variable", "in": "WatchReadListen", "at": 120}
+{"s": 512, "n": "name", "v": "CodesNote"}
+{"s": 512, "n": "type", "v": "string"}
+{"s": 512, "n": "default", "v": ""}
+{"d": 513, "t": "Variable", "in": "WatchReadListen", "at": 121}
+{"s": 513, "n": "name", "v": "EditCodeKey"}
+{"s": 513, "n": "type", "v": "string"}
+{"s": 513, "n": "default", "v": ""}
+{"d": 514, "t": "Variable", "in": "WatchReadListen", "at": 122}
+{"s": 514, "n": "name", "v": "CodeNewName"}
+{"s": 514, "n": "type", "v": "string"}
+{"s": 514, "n": "default", "v": ""}
+{"d": 515, "t": "Variable", "in": "WatchReadListen", "at": 123}
+{"s": 515, "n": "name", "v": "NextPlanned"}
+{"s": 515, "n": "type", "v": "string"}
+{"s": 515, "n": "default", "v": "No"}
+{"d": 516, "t": "Variable", "in": "WatchReadListen", "at": 124}
+{"s": 516, "n": "name", "v": "HistoryList"}
+{"s": 516, "n": "type", "v": "string"}
+{"s": 516, "n": "default", "v": "All"}
+{"d": 517, "t": "Variable", "in": "WatchReadListen", "at": 125}
+{"s": 517, "n": "name", "v": "HistoryStars"}
+{"s": 517, "n": "type", "v": "string"}
+{"s": 517, "n": "default", "v": "Any"}
+{"d": 518, "t": "Variable", "in": "WatchReadListen", "at": 126}
+{"s": 518, "n": "name", "v": "CodesType"}
+{"s": 518, "n": "type", "v": "string"}
+{"s": 518, "n": "default", "v": "Provider"}
+{"d": 519, "t": "Variable", "in": "WatchReadListen", "at": 127}
+{"s": 519, "n": "name", "v": "ShowsList"}
+{"s": 519, "n": "type", "v": "boolean"}
+{"s": 519, "n": "default", "v": false}
+{"d": 520, "t": "Variable", "in": "WatchReadListen", "at": 128}
+{"s": 520, "n": "name", "v": "ShowsItem"}
+{"s": 520, "n": "type", "v": "boolean"}
+{"s": 520, "n": "default", "v": false}
+{"d": 521, "t": "Variable", "in": "WatchReadListen", "at": 129}
+{"s": 521, "n": "name", "v": "ShowsHistory"}
+{"s": 521, "n": "type", "v": "boolean"}
+{"s": 521, "n": "default", "v": false}
+{"d": 522, "t": "Variable", "in": "WatchReadListen", "at": 130}
+{"s": 522, "n": "name", "v": "ShowsPast"}
+{"s": 522, "n": "type", "v": "boolean"}
+{"s": 522, "n": "default", "v": false}
+{"d": 523, "t": "Variable", "in": "WatchReadListen", "at": 131}
+{"s": 523, "n": "name", "v": "ShowsCodes"}
+{"s": 523, "n": "type", "v": "boolean"}
+{"s": 523, "n": "default", "v": false}
+{"d": 524, "t": "Variable", "in": "WatchReadListen", "at": 132}
+{"s": 524, "n": "name", "v": "HasItems"}
+{"s": 524, "n": "type", "v": "boolean"}
+{"s": 524, "n": "default", "v": false}
+{"d": 525, "t": "Variable", "in": "WatchReadListen", "at": 133}
+{"s": 525, "n": "name", "v": "HasComing"}
+{"s": 525, "n": "type", "v": "boolean"}
+{"s": 525, "n": "default", "v": false}
+{"d": 526, "t": "Variable", "in": "WatchReadListen", "at": 134}
+{"s": 526, "n": "name", "v": "Show"}
+{"s": 526, "n": "type", "v": "boolean"}
+{"s": 526, "n": "default", "v": false}
+{"d": 527, "t": "Variable", "in": "WatchReadListen", "at": 135}
+{"s": 527, "n": "name", "v": "IsPlanned"}
+{"s": 527, "n": "type", "v": "boolean"}
+{"s": 527, "n": "default", "v": false}
+{"d": 528, "t": "Variable", "in": "WatchReadListen", "at": 136}
+{"s": 528, "n": "name", "v": "IsStarted"}
+{"s": 528, "n": "type", "v": "boolean"}
+{"s": 528, "n": "default", "v": false}
+{"d": 529, "t": "Variable", "in": "WatchReadListen", "at": 137}
+{"s": 529, "n": "name", "v": "IsOnList"}
+{"s": 529, "n": "type", "v": "boolean"}
+{"s": 529, "n": "default", "v": false}
+{"d": 530, "t": "Variable", "in": "WatchReadListen", "at": 138}
+{"s": 530, "n": "name", "v": "IsOffList"}
+{"s": 530, "n": "type", "v": "boolean"}
+{"s": 530, "n": "default", "v": false}
+{"d": 531, "t": "Variable", "in": "WatchReadListen", "at": 139}
+{"s": 531, "n": "name", "v": "CanStart"}
+{"s": 531, "n": "type", "v": "boolean"}
+{"s": 531, "n": "default", "v": false}
+{"d": 532, "t": "Variable", "in": "WatchReadListen", "at": 140}
+{"s": 532, "n": "name", "v": "CanFinish"}
+{"s": 532, "n": "type", "v": "boolean"}
+{"s": 532, "n": "default", "v": false}
+{"d": 533, "t": "Variable", "in": "WatchReadListen", "at": 141}
+{"s": 533, "n": "name", "v": "IsFinishing"}
+{"s": 533, "n": "type", "v": "boolean"}
+{"s": 533, "n": "default", "v": false}
+{"d": 534, "t": "Variable", "in": "WatchReadListen", "at": 142}
+{"s": 534, "n": "name", "v": "HasLink"}
+{"s": 534, "n": "type", "v": "boolean"}
+{"s": 534, "n": "default", "v": false}
+{"d": 535, "t": "Variable", "in": "WatchReadListen", "at": 143}
+{"s": 535, "n": "name", "v": "HasItemPast"}
+{"s": 535, "n": "type", "v": "boolean"}
+{"s": 535, "n": "default", "v": false}
+{"d": 536, "t": "Variable", "in": "WatchReadListen", "at": 144}
+{"s": 536, "n": "name", "v": "NextIsPlanned"}
+{"s": 536, "n": "type", "v": "boolean"}
+{"s": 536, "n": "default", "v": false}
+{"d": 537, "t": "Variable", "in": "WatchReadListen", "at": 145}
+{"s": 537, "n": "name", "v": "HasHistory"}
+{"s": 537, "n": "type", "v": "boolean"}
+{"s": 537, "n": "default", "v": false}
+{"d": 538, "t": "Variable", "in": "WatchReadListen", "at": 146}
+{"s": 538, "n": "name", "v": "HasCode"}
+{"s": 538, "n": "type", "v": "boolean"}
+{"s": 538, "n": "default", "v": false}
+{"d": 539, "t": "Variable", "in": "WatchReadListen", "at": 147}
+{"s": 539, "n": "name", "v": "ShowsDetails"}
+{"s": 539, "n": "type", "v": "boolean"}
+{"s": 539, "n": "default", "v": false}
+{"d": 540, "t": "Variable", "in": "WatchReadListen", "at": 148}
+{"s": 540, "n": "name", "v": "Mode"}
+{"s": 540, "n": "type", "v": "int"}
+{"s": 540, "n": "default", "v": 0}
+{"d": 541, "t": "Variable", "in": "WatchReadListen", "at": 149}
+{"s": 541, "n": "name", "v": "OnList"}
+{"s": 541, "n": "type", "v": "int"}
+{"s": 541, "n": "default", "v": 0}
+{"d": 542, "t": "Variable", "in": "WatchReadListen", "at": 150}
+{"s": 542, "n": "name", "v": "PastCount"}
+{"s": 542, "n": "type", "v": "int"}
+{"s": 542, "n": "default", "v": 0}
+{"d": 543, "t": "Variable", "in": "WatchReadListen", "at": 151}
+{"s": 543, "n": "name", "v": "LeastStars"}
+{"s": 543, "n": "type", "v": "int"}
+{"s": 543, "n": "default", "v": 0}
+{"d": 544, "t": "Variable", "in": "WatchReadListen", "at": 152}
+{"s": 544, "n": "name", "v": "Uses"}
+{"s": 544, "n": "type", "v": "int"}
+{"s": 544, "n": "default", "v": 0}
+{"d": 545, "t": "Variable", "in": "WatchReadListen", "at": 153}
+{"s": 545, "n": "name", "v": "Rows"}
+{"s": 545, "n": "type", "v": "object"}
+{"d": 546, "t": "Variable", "in": "WatchReadListen", "at": 154}
+{"s": 546, "n": "name", "v": "Later"}
+{"s": 546, "n": "type", "v": "object"}
+{"d": 547, "t": "Variable", "in": "WatchReadListen", "at": 155}
+{"s": 547, "n": "name", "v": "Found"}
+{"s": 547, "n": "type", "v": "object"}
+{"d": 548, "t": "Variable", "in": "WatchReadListen", "at": 156}
+{"s": 548, "n": "name", "v": "ItemRows"}
+{"s": 548, "n": "type", "v": "object"}
+{"d": 549, "t": "Variable", "in": "WatchReadListen", "at": 157}
+{"s": 549, "n": "name", "v": "ComingRows"}
+{"s": 549, "n": "type", "v": "object"}
+{"d": 550, "t": "Variable", "in": "WatchReadListen", "at": 158}
+{"s": 550, "n": "name", "v": "ItemPastRows"}
+{"s": 550, "n": "type", "v": "object"}
+{"d": 551, "t": "Variable", "in": "WatchReadListen", "at": 159}
+{"s": 551, "n": "name", "v": "HistoryRows"}
+{"s": 551, "n": "type", "v": "object"}
+{"d": 552, "t": "Variable", "in": "WatchReadListen", "at": 160}
+{"s": 552, "n": "name", "v": "CodeRows"}
+{"s": 552, "n": "type", "v": "object"}
+{"d": 553, "t": "Variable", "in": "WatchReadListen", "at": 161}
+{"s": 553, "n": "name", "v": "ProviderRows"}
+{"s": 553, "n": "type", "v": "object"}
+{"d": 554, "t": "Variable", "in": "WatchReadListen", "at": 162}
+{"s": 554, "n": "name", "v": "PersonRows"}
+{"s": 554, "n": "type", "v": "object"}
+{"d": 555, "t": "Variable", "in": "WatchReadListen", "at": 163}
+{"s": 555, "n": "name", "v": "KindRows"}
+{"s": 555, "n": "type", "v": "object"}
+{"d": 556, "t": "Variable", "in": "WatchReadListen", "at": 164}
+{"s": 556, "n": "name", "v": "ItemNow"}
+{"s": 556, "n": "type", "v": "object"}
+{"d": 557, "t": "Variable", "in": "WatchReadListen", "at": 165}
+{"s": 557, "n": "name", "v": "PastNow"}
+{"s": 557, "n": "type", "v": "object"}
+{"d": 558, "t": "Variable", "in": "WatchReadListen", "at": 166}
+{"s": 558, "n": "name", "v": "PastOf"}
+{"s": 558, "n": "type", "v": "object"}
+{"d": 559, "t": "Route", "in": "WatchReadListen", "at": 167}
+{"s": 559, "n": "@in", "v": "messageProcessor.routes"}
+{"s": 559, "n": "on", "v": "TitleBoxTyped"}
+{"s": 559, "n": "post", "v": "ItemTyped"}
+{"d": 560, "t": "Route", "in": "WatchReadListen", "at": 168}
+{"s": 560, "n": "@in", "v": "messageProcessor.routes"}
+{"s": 560, "n": "on", "v": "ExpectedBoxTyped"}
+{"s": 560, "n": "post", "v": "ItemTyped"}
+{"d": 561, "t": "Route", "in": "WatchReadListen", "at": 169}
+{"s": 561, "n": "@in", "v": "messageProcessor.routes"}
+{"s": 561, "n": "on", "v": "UpToBoxTyped"}
+{"s": 561, "n": "post", "v": "ItemTyped"}
+{"d": 562, "t": "Route", "in": "WatchReadListen", "at": 170}
+{"s": 562, "n": "@in", "v": "messageProcessor.routes"}
+{"s": 562, "n": "on", "v": "NoteBoxTyped"}
+{"s": 562, "n": "post", "v": "ItemTyped"}
+{"d": 563, "t": "Route", "in": "WatchReadListen", "at": 171}
+{"s": 563, "n": "@in", "v": "messageProcessor.routes"}
+{"s": 563, "n": "on", "v": "LinkBoxTyped"}
+{"s": 563, "n": "post", "v": "ItemTyped"}
+{"d": 564, "t": "Route", "in": "WatchReadListen", "at": 172}
+{"s": 564, "n": "@in", "v": "messageProcessor.routes"}
+{"s": 564, "n": "on", "v": "HistorySearchBoxTyped"}
+{"s": 564, "n": "post", "v": "HistorySearchTyped"}
+{"d": 565, "t": "Route", "in": "WatchReadListen", "at": 173}
+{"s": 565, "n": "@in", "v": "messageProcessor.routes"}
+{"s": 565, "n": "on", "v": "PastDateBoxTyped"}
+{"s": 565, "n": "post", "v": "PastTyped"}
+{"d": 566, "t": "Route", "in": "WatchReadListen", "at": 174}
+{"s": 566, "n": "@in", "v": "messageProcessor.routes"}
+{"s": 566, "n": "on", "v": "PastPartBoxTyped"}
+{"s": 566, "n": "post", "v": "PastTyped"}
+{"d": 567, "t": "Route", "in": "WatchReadListen", "at": 175}
+{"s": 567, "n": "@in", "v": "messageProcessor.routes"}
+{"s": 567, "n": "on", "v": "PastCommentBoxTyped"}
+{"s": 567, "n": "post", "v": "PastTyped"}

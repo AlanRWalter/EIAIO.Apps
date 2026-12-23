@@ -1,0 +1,90 @@
+{
+  "$description": "Skin tract Phase D (TP-Skin-PhaseD-RealHousePaletteAndContent): real Semantic vocabulary, Dark Mode, superseding Phase C's placeholder content. Every reference targets a Primitive name only, per Skin_Foundations_Spec.md §3 Decision 3. Mode-invariant entries (weight/border) intentionally resolve to the identical Primitive as the Light file.",
+  "color": {
+    "$type": "color",
+    "action": {
+      "primary": { "$value": "{primitive.color.blue.400}" }
+    },
+    "on-action": {
+      "primary": { "$value": "{primitive.color.neutral.950}" }
+    },
+    "border": {
+      "action": { "$value": "{primitive.color.blue.300}" },
+      "subtle": { "$value": "{primitive.color.neutral.600}" },
+      "divider": { "$value": "{primitive.color.neutral.700}" }
+    },
+    "text": {
+      "primary": { "$value": "{primitive.color.neutral.100}" },
+      "secondary": { "$value": "{primitive.color.neutral.400}" }
+    },
+    "surface": {
+      "default": { "$value": "{primitive.color.neutral.900}" },
+      "muted": { "$value": "{primitive.color.neutral.700}" }
+    },
+    "accent": {
+      "$description": "Skins phase 3: Manager accents. Each Manager's Finder takes one, picked by the Manager's permanent id.",
+      "1": {
+        "surface": { "$value": "{primitive.color.amber.900}" },
+        "text": { "$value": "{primitive.color.amber.100}" }
+      },
+      "2": {
+        "surface": { "$value": "{primitive.color.blue.900}" },
+        "text": { "$value": "{primitive.color.blue.100}" }
+      },
+      "3": {
+        "surface": { "$value": "{primitive.color.green.900}" },
+        "text": { "$value": "{primitive.color.green.100}" }
+      },
+      "4": {
+        "surface": { "$value": "{primitive.color.teal.900}" },
+        "text": { "$value": "{primitive.color.teal.100}" }
+      },
+      "5": {
+        "surface": { "$value": "{primitive.color.violet.900}" },
+        "text": { "$value": "{primitive.color.violet.100}" }
+      },
+      "6": {
+        "surface": { "$value": "{primitive.color.rose.900}" },
+        "text": { "$value": "{primitive.color.rose.100}" }
+      }
+    },
+    "status": {
+      "error": { "$value": "{primitive.color.rose.300}" },
+      "warning": { "$value": "{primitive.color.amber.300}" },
+      "success": { "$value": "{primitive.color.green.300}" }
+    }
+  },
+  "weight": {
+    "$type": "fontWeight",
+    "emphasis": { "$value": "{primitive.fontWeight.bold}" },
+    "regular": { "$value": "{primitive.fontWeight.regular}" }
+  },
+  "border": {
+    "$type": "dimension",
+    "thick": { "$value": "{primitive.dimension.2}" }
+  },
+  "space": {
+    "$type": "dimension",
+    "gap": { "$value": "{primitive.space.4}", "$description": "Between siblings in a stack." },
+    "inset": { "$value": "{primitive.space.12}" },
+    "section": { "$value": "{primitive.space.16}" }
+  },
+  "radius": {
+    "$type": "dimension",
+    "control": { "$value": "{primitive.radius.4}", "$description": "Buttons, text boxes and drop-downs." }
+  },
+  "size": {
+    "text": {
+      "$type": "dimension",
+      "caption": { "$value": "{primitive.fontSize.12}" },
+      "body": { "$value": "{primitive.fontSize.14}" },
+      "subheading": { "$value": "{primitive.fontSize.16}" },
+      "heading": { "$value": "{primitive.fontSize.18}" },
+      "title": { "$value": "{primitive.fontSize.24}" }
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "body": { "$value": "{primitive.fontFamily.sans}" }
+  }
+}
