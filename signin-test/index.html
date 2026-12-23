@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>Sign-in test</title>
+<style>
+  body { font: 17px system-ui, -apple-system, sans-serif; margin: 24px; background: #faf8f4; color: #2a2723; }
+  button { font-size: 17px; padding: 12px 18px; border-radius: 8px; border: 1px solid #ddd5c6; background: #8a6d2f; color: #fff; margin: 6px 0; }
+  #log { margin-top: 16px; white-space: pre-wrap; font-size: 15px; }
+</style>
+<script src="https://accounts.google.com/gsi/client" async></script>
+</head>
+<body>
+<h2>Google sign-in test</h2>
+<p>Tap a button. The first time Google asks you to choose your account and allow access. Later taps should flash and close.</p>
+<button id="go">Sign in and make a test file</button><br />
+<button id="again">Use Drive again (needs a fresh sign-in after an hour)</button>
+<div id="log"></div>
+<script>
+const CLIENT_ID = '339469561296-ktblmantc2l8cp0ea16d3j60ep63bv7b.apps.googleusercontent.com';
+const log = t => { document.getElementById('log').textContent = new Date().toLocaleTimeString() + '  ' + t + '\n' + document.getElementById('log').textContent; };
+let token = JSON.parse(localStorage.getItem('test.token') || 'null');
+const fresh = () => token && token.until > Date.now() + 60000;
+const signIn = () => new Promise((done, failed) => {
+  const client = google.accounts.oauth2.initTokenClient({
+    client_id: CLIENT_ID, scope: 'https://www.googleapis.com/auth/drive.file',
+    callback: r => r.error ? failed(new Error(r.error)) : done(r),
+    error_callback: e => failed(new Error(e.type || 'closed'))
+  });
+  client.requestAccessToken({ prompt: localStorage.getItem('test.asked') ? '' : 'consent' });
+}).then(r => { token = { value: r.access_token, until: Date.now() + r.expires_in * 1000 }; localStorage.setItem('test.token', JSON.stringify(token)); localStorage.setItem('test.asked', '1'); log('Signed in, good for ' + Math.round(r.expires_in / 60) + ' minutes'); });
+const drive = async (url, init = {}) => {
+  if (!fresh()) await signIn();
+  const r = await fetch(url, { ...init, headers: { ...(init.headers || {}), Authorization: 'Bearer ' + token.value } });
+  if (!r.ok) throw new Error('Drive answered ' + r.status);
+  return r.json();
+};
+document.getElementById('go').onclick = async () => {
+  try {
+    const meta = await drive('https://www.googleapis.com/drive/v3/files', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'EIAIO sign-in test.txt' }) });
+    log('Made a test file in your Drive: ' + meta.name);
+  } catch (e) { log('Problem: ' + e.message); }
+};
+document.getElementById('again').onclick = async () => {
+  try { const list = await drive('https://www.googleapis.com/drive/v3/files?q=' + encodeURIComponent("name='EIAIO sign-in test.txt'")); log('Drive answered: ' + list.files.length + ' test file(s)'); }
+  catch (e) { log('Problem: ' + e.message); }
+};
+log(fresh() ? 'Still signed in' : 'Not signed in');
+</script>
+</body>
+</html>
