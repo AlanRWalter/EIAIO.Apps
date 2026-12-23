@@ -8,13 +8,13 @@
     "/home/user/eiaio_v41/src/Schema/EIAIOBaseDefaults.json"
   ],
   "sourceHashes": {
-    "/home/user/eiaio_v41/apps/Chores/Chores.atoms.json": "c9f54733ee9a596363ccc8bb42663a8d488ba60f5216e5bf529d498ec6bf8225",
+    "/home/user/eiaio_v41/apps/Chores/Chores.atoms.json": "7f9a65a77d94d7861d2949f5678ca605b58670adfd7ab997c50cd1f59b3f8b55",
     "/home/user/eiaio_v41/BuildOutput/Compiled/FrozenSchema.bin": "4d06661bf5b0119786ed1465b184d54e8ff085f703ceb6e0b7a316460676b332",
     "/home/user/eiaio_v41/resources/LookAndFeel/Primitives.tokens.json": "06c0eb84ede79aa07d509cb8c04fd3874e3489afd1a1fbec0ce0370bbdf6c329",
     "/home/user/eiaio_v41/resources/LookAndFeel/Roomy/Semantic.Light.tokens.json": "99f6d636a5095be8c131ad3920d94cfdbd63f7f2c57f7469757983b38c517b7c",
     "/home/user/eiaio_v41/resources/LookAndFeel/Roomy/Component.tokens.json": "490ef3a901fdd96e9a82741bd1e4a4762bab0bd529e110be13382cf10a92324b",
     "/home/user/eiaio_v41/src/Schema/EIAIOBaseDefaults.json": "2621193ce3718c7b7d07526c76006dc81ebb57c4378ca3b346d6e0bc76d2d517"
   },
-  "buildTimestampUtc": "2026-12-23T07:20:30.1048238Z",
+  "buildTimestampUtc": "2026-12-23T11:57:02.8691190Z",
   "compilerVersion": "1.0.0.0"
 }
