@@ -43,7 +43,7 @@ const show = html => {
 
 const bundle = await (await fetch('app/bundle.json')).json();
 const records = recordKeeper(bundle, status);
-const shared = household(bundle, status);
+const shared = await household(bundle, status);
 // After each Save the records are kept, and a household member's change is handed over shortly after.
 const saveRecords = (k, json) => { records.saveRecords(k, json); shared.changed(); };
 
@@ -62,6 +62,12 @@ await Promise.all(bundle.files.map(async file => {
 
 window.press = el => host.Press(el.dataset.id);
 window.typed = el => host.Typed(el.dataset.id, el.value);
+window.lookedUp = el => {
+    const words = el.value.trim();
+    const known = words === '' || [...el.list.options].some(o => o.value.toLowerCase() === words.toLowerCase());
+    if (known || el.dataset.new && confirm(`Add “${words}” as a new ${el.dataset.new}?`)) host.Typed(el.dataset.id, words);
+    else el.value = el.defaultValue;
+};
 window.ticked = el => host.Ticked(el.dataset.id, el.checked);
 window.numbered = el => host.Numbered(el.dataset.id, Number(el.value));
 window.picked = (id, index) => host.Picked(id, index);

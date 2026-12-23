@@ -17,6 +17,7 @@
 <body>
   <header id="status">
     <span id="status-text" role="status">Loading…</span>
+    <button id="household-signin" class="signin" hidden title="Google sign-in lasts an hour; sharing waits until you sign in again">Sign in to share</button>
     <details id="records" class="records">
       <summary>Records</summary>
       <div class="menu">
@@ -26,7 +27,7 @@
         <button id="use-file" title="Use records kept in a file, for example from another computer">Use a kept file…</button>
         <button id="reconnect">Reconnect the kept file</button>
         <button id="unlink">Stop keeping in the file</button>
-        <button id="household-start" title="Share these records with everyone in your household, through a script in your Google account">Start a household…</button>
+        <button id="household-start" title="Share these records with everyone in your household, through your Google Drive">Start a household…</button>
         <button id="household-invite">Invite your household…</button>
         <button id="household-leave">Stop sharing on this device</button>
       </div>
@@ -37,15 +38,30 @@
   <dialog id="household-start-dialog" class="household">
     <form method="dialog">
       <h2>Start a household</h2>
-      <p>Everyone in the household will share these records. They are kept in your Google Drive, by a small script that runs in your Google account.</p>
-      <ol>
-        <li>Open <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">a new Apps Script project</a>, signed in to your Google account.</li>
-        <li>Replace everything in the project's Code.gs with the household script, and save.<button type="button" id="copy-script" class="step">Copy the household script</button></li>
-        <li>Choose <b>Deploy</b>, <b>New deployment</b>, type <b>Web app</b>. Set <b>Execute as: Me</b> and <b>Who has access: Anyone</b>. Deploy, allow access, and copy the <b>Web app URL</b>.</li>
-        <li>Paste it here:<input id="household-url" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec" /></li>
-      </ol>
+      <p>Everyone in your household will share these records. They are kept in a file in your Google Drive. This app can see only the files it makes, never the rest of your Drive.</p>
+      <button id="household-google" class="main wide">Sign in with Google and start</button>
       <p id="household-problem" class="problem" role="alert"></p>
-      <menu><button value="cancel">Cancel</button><button id="household-go" class="main">Start</button></menu>
+      <details id="household-own-script" class="own-script">
+        <summary>Or use a household script in your Google account</summary>
+        <p>Nobody then signs in with Google on their phone, but it takes more setting up.</p>
+        <ol>
+          <li>Open <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">a new Apps Script project</a>, signed in to your Google account.</li>
+          <li>Replace everything in the project's Code.gs with the household script, and save.<button type="button" id="copy-script" class="step">Copy the household script</button></li>
+          <li>Choose <b>Deploy</b>, <b>New deployment</b>, type <b>Web app</b>. Set <b>Execute as: Me</b> and <b>Who has access: Anyone</b>. Deploy, allow access, and copy the <b>Web app URL</b>.</li>
+          <li>Paste it here:<input id="household-url" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec" /></li>
+        </ol>
+        <button id="household-go" class="step">Start with the script</button>
+      </details>
+      <menu><button value="cancel">Cancel</button></menu>
+    </form>
+  </dialog>
+  <dialog id="household-join-dialog" class="household">
+    <form method="dialog">
+      <h2>Join your household</h2>
+      <p>Your household shares these records through a file in Google Drive. Sign in with your own Google account, or the household's, to join.</p>
+      <p id="household-join-replaces">The records already in this browser will be replaced by the household's.</p>
+      <p class="problem" role="alert"></p>
+      <menu><button value="cancel">Not now</button><button id="household-join-go" class="main" autofocus>Sign in with Google</button></menu>
     </form>
   </dialog>
   <dialog id="household-share" class="household">

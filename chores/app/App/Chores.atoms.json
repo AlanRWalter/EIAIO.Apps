@@ -1756,9 +1756,10 @@
 {"s": "c61cbfa6d", "n": "name", "v": "NewStepLabel"}
 {"s": "c61cbfa6d", "n": "text", "v": "New step"}
 {"s": "c61cbfa6d", "n": "deepConfigOverrides.Margin", "v": "0,0,0,2"}
-{"d": "c1b1ff65d", "t": "TextBox", "in": "c1695bdfe", "at": 1}
+{"d": "c1b1ff65d", "t": "ValueEditor", "in": "c1695bdfe", "at": 1}
 {"s": "c1b1ff65d", "n": "name", "v": "NewStepBox"}
-{"s": "c1b1ff65d", "n": "editsTarget", "v": "NewStepName"}
+{"s": "c1b1ff65d", "n": "dataType", "v": "String"}
+{"s": "c1b1ff65d", "n": "target", "v": "NewStepName"}
 {"s": "c1b1ff65d", "n": "deepConfigOverrides.LabelWidth", "v": "0"}
 {"s": "c1b1ff65d", "n": "deepConfigOverrides.Width", "v": "200"}
 {"d": "c0d732246", "t": "StackPanel", "in": "c049a3419", "at": 1}
@@ -1767,9 +1768,10 @@
 {"s": "cf3942463", "n": "name", "v": "NewStepMinutesLabel"}
 {"s": "cf3942463", "n": "text", "v": "Min"}
 {"s": "cf3942463", "n": "deepConfigOverrides.Margin", "v": "0,0,0,2"}
-{"d": "ced8edb61", "t": "TextBox", "in": "c0d732246", "at": 1}
+{"d": "ced8edb61", "t": "ValueEditor", "in": "c0d732246", "at": 1}
 {"s": "ced8edb61", "n": "name", "v": "NewStepMinutesBox"}
-{"s": "ced8edb61", "n": "editsTarget", "v": "NewStepMinutes"}
+{"s": "ced8edb61", "n": "dataType", "v": "String"}
+{"s": "ced8edb61", "n": "target", "v": "NewStepMinutes"}
 {"s": "ced8edb61", "n": "deepConfigOverrides.LabelWidth", "v": "0"}
 {"s": "ced8edb61", "n": "deepConfigOverrides.Width", "v": "64"}
 {"d": "c3cae97de", "t": "StackPanel", "in": "c6610c726", "at": 4}
