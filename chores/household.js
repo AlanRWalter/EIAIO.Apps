@@ -4,7 +4,6 @@
 // keeps every record, so the app works offline; the page hands over what it changed and takes in what the others
 // changed when the app opens, every minute while it is on screen, when it comes back to the screen, and shortly
 // after each change.
-import { google, googleSettings } from './google.js';
 import { drivePlace } from './household-drive.js';
 import { scriptPlace, isScriptAddress } from './household-apps-script.js';
 
@@ -29,11 +28,10 @@ const ask = (dialogId, buttonId, act) => new Promise(done => {
   dialog.showModal();
 });
 
-export async function household(bundle, status) {
+// signIn is the page's Google sign-in (google.js), or null where the app has no Google settings for this site.
+export async function household(bundle, status, signIn, needChanged = () => {}) {
   const app = bundle.app, title = bundle.title;
   const key = `eiaio.household.${app}`;
-  const settings = await googleSettings();
-  const signIn = settings ? google(settings) : null;
   const drive = signIn ? drivePlace(signIn, app) : null;
   const script = scriptPlace(app);
   const placeOf = j => j?.via === 'drive' ? drive : script;
@@ -43,7 +41,7 @@ export async function household(bundle, status) {
   const keep = () => joined ? localStorage.setItem(key, JSON.stringify(joined)) : localStorage.removeItem(key);
   const place = () => placeOf(joined);
 
-  const signInButton = () => { byId('household-signin').hidden = !(joined && place()?.needsTap()); };
+  const signInButton = () => needChanged();
 
   const talk = async () => {
     const sent = records.Outgoing(app);
@@ -114,7 +112,11 @@ export async function household(bundle, status) {
   };
 
   const shared = {
-    // While sign-in has run out the Sign in to share button says so, so the words don't repeat it.
+    // Google sign-in has run out; the sign-in button in the status bar asks for the tap that renews it.
+    needsTap: () => !!joined && !!place()?.needsTap(),
+    async tap() { await place().tap(); await sync(); },
+
+    // While sign-in has run out the Sign in to Google button says so, so the words don't repeat it.
     where: () => joined ? (notReached ? `shared with your household (${notReached})` : 'shared with your household') : null,
 
     // Before the app starts, so it opens on the household's latest records. A phone that has reached the household
@@ -210,10 +212,6 @@ export async function household(bundle, status) {
         keep();
         location.reload();
       });
-      byId('household-signin').onclick = async () => {
-        try { await place().tap(); signInButton(); await sync(); status(`${title} · records ${shared.where()}`); }
-        catch (e) { status(`Not signed in: ${e.message}`); }
-      };
       signInButton();
       byId('copy-link').onclick = () => navigator.clipboard.writeText(joinLink());
       const share = byId('share-link');

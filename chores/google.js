@@ -1,11 +1,13 @@
 // Signing in with Google and using Google Drive from the page, for any EIAIO app whose WebPage folder carries a
 // google.json ({ clientId, apiKey, appId }) registered for the site the app is published on. The app asks only for
-// the files it makes itself (or that the person opens with it), never the rest of their Drive.
+// the files it makes itself (or that the person opens with it), never the rest of their Drive; and, for an app whose
+// google.json asks for reminders, only for the calendar it makes itself, never the rest of their Calendar.
 //
 // A page with no server of its own gets a Google sign-in that lasts an hour and can only be renewed from a tap,
 // because renewing opens a Google window for a moment. So sign-in is asked for only from a tap, and anything that
 // finds it run out says so and waits for one.
 const SCOPE = 'https://www.googleapis.com/auth/drive.file';
+export const CALENDAR_SCOPE = 'https://www.googleapis.com/auth/calendar.app.created';
 const DRIVE = 'https://www.googleapis.com/drive/v3/files';
 const UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files';
 const TOKEN = 'eiaio.google.token', ASKED = 'eiaio.google.asked';
@@ -33,10 +35,13 @@ export function google(settings) {
   let token = (() => { try { return JSON.parse(localStorage.getItem(TOKEN) ?? 'null'); } catch { return null; } })();
   let client = null;
 
+  // One sign-in covers everything the app does with Google, so one tap renews it all.
+  const scope = [SCOPE, ...(settings.reminders ? [CALENDAR_SCOPE] : [])].join(' ');
+
   // Loaded ahead of the tap: a browser lets a page open a window only straight from the tap itself, so the sign-in
   // code must be there already when the person taps.
   const prepare = () => load('https://accounts.google.com/gsi/client').then(() => {
-    client ??= window.google.accounts.oauth2.initTokenClient({ client_id: settings.clientId, scope: SCOPE, callback: () => {} });
+    client ??= window.google.accounts.oauth2.initTokenClient({ client_id: settings.clientId, scope, callback: () => {} });
   });
 
   const signedIn = () => !!token && token.until > Date.now() + SPARE;
@@ -48,7 +53,7 @@ export function google(settings) {
       client.error_callback = e => failed(new Error(e.type === 'popup_closed' ? 'the Google window was closed' : `Google sign-in stopped (${e.type})`));
       client.requestAccessToken({ prompt: localStorage.getItem(ASKED) ? '' : 'consent' });
     });
-    token = { value: answer.access_token, until: Date.now() + answer.expires_in * 1000 };
+    token = { value: answer.access_token, until: Date.now() + answer.expires_in * 1000, scope: answer.scope ?? '' };
     localStorage.setItem(TOKEN, JSON.stringify(token));
     localStorage.setItem(ASKED, '1');
   };
@@ -57,14 +62,18 @@ export function google(settings) {
     if (!signedIn()) throw new DriveProblem(401, 'Google sign-in has run out');
     const response = await fetch(url, { ...init, headers: { ...init.headers, Authorization: `Bearer ${token.value}` } });
     if (response.status === 401) { token = null; localStorage.removeItem(TOKEN); }
-    if (!response.ok) throw new DriveProblem(response.status, `Google Drive answered ${response.status}`);
+    if (!response.ok) throw new DriveProblem(response.status, `Google answered ${response.status}`);
+    if (response.status === 204) return null;
     return as === 'json' ? response.json() : response.text();
   };
 
   const json = () => ({ 'Content-Type': 'application/json' });
 
+  // The person may untick a part of what the sign-in asked for; that part then stays out of reach.
+  const allows = wanted => signedIn() && (token.scope ?? '').split(' ').includes(wanted);
+
   return {
-    prepare, signedIn, signIn,
+    prepare, signedIn, signIn, allows, call,
 
     // A new file in the person's Drive holding value as JSON; its id and version come back.
     async create(name, value) {

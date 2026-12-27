@@ -1,0 +1,94 @@
+{
+  "format": "EIAIO Lists of Values",
+  "lists": [
+    {
+      "name": "Priority",
+      "help": "How soon a chore needs doing.",
+      "values": [
+        {
+          "code": "Urgent",
+          "label": "Urgent",
+          "order": 1
+        },
+        {
+          "code": "Normal",
+          "label": "Normal",
+          "order": 2
+        },
+        {
+          "code": "Whenever",
+          "label": "Whenever",
+          "order": 3
+        }
+      ]
+    },
+    {
+      "name": "RepeatUnit",
+      "help": "How often a chore comes round again.",
+      "values": [
+        {
+          "code": "Never",
+          "label": "Never",
+          "order": 1
+        },
+        {
+          "code": "Days",
+          "label": "Days",
+          "order": 2
+        },
+        {
+          "code": "Weeks",
+          "label": "Weeks",
+          "order": 3
+        },
+        {
+          "code": "Months",
+          "label": "Months",
+          "order": 4
+        },
+        {
+          "code": "Years",
+          "label": "Years",
+          "order": 5
+        },
+        {
+          "code": "Weekdays",
+          "label": "Weekdays",
+          "order": 6
+        }
+      ]
+    },
+    {
+      "name": "CountsFrom",
+      "help": "Whether the next time counts from when it was done or from the calendar.",
+      "values": [
+        {
+          "code": "When done",
+          "label": "When done",
+          "order": 1
+        },
+        {
+          "code": "The calendar",
+          "label": "The calendar",
+          "order": 2
+        }
+      ]
+    },
+    {
+      "name": "StepsTicked",
+      "help": "Whether a chore’s steps are ticked together or one by one.",
+      "values": [
+        {
+          "code": "As a whole",
+          "label": "As a whole",
+          "order": 1
+        },
+        {
+          "code": "One by one",
+          "label": "One by one",
+          "order": 2
+        }
+      ]
+    }
+  ]
+}

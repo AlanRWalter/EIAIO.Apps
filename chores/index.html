@@ -17,7 +17,7 @@
 <body>
   <header id="status">
     <span id="status-text" role="status">Loading…</span>
-    <button id="household-signin" class="signin" hidden title="Google sign-in lasts an hour; sharing waits until you sign in again">Sign in to share</button>
+    <button id="google-signin" class="signin" hidden title="Google sign-in lasts an hour; sharing and reminders wait until you sign in again">Sign in to Google</button>
     <details id="records" class="records">
       <summary>Records</summary>
       <div class="menu">
@@ -30,6 +30,8 @@
         <button id="household-start" title="Share these records with everyone in your household, through your Google Drive">Start a household…</button>
         <button id="household-invite">Invite your household…</button>
         <button id="household-leave">Stop sharing on this device</button>
+        <button id="reminders-on" hidden title="Your phone's calendar reminds you at the times you set in the app">Reminders in Google Calendar…</button>
+        <button id="reminders-off" hidden>Stop the reminders</button>
       </div>
       <input id="import-file" type="file" accept=".json,application/json" hidden />
     </details>

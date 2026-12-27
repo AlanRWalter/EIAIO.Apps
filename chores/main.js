@@ -4,6 +4,9 @@ import { dotnet } from './_framework/dotnet.js';
 import { recordKeeper } from './records.js';
 import { files } from './files.js';
 import { household } from './household.js';
+import { google, googleSettings } from './google.js';
+import { reminders } from './reminders.js';
+import { googleButton } from './google-button.js';
 
 // Avalonia.Browser 11.2 reads a screen's real pixel size from devicePixelContentBoxSize, which Chrome and Edge give
 // (Safari doesn't), then sizes its drawing surface wrongly: on a screen with more than one pixel per point (most
@@ -43,9 +46,15 @@ const show = html => {
 
 const bundle = await (await fetch('app/bundle.json')).json();
 const records = recordKeeper(bundle, status);
-const shared = await household(bundle, status);
-// After each Save the records are kept, and a household member's change is handed over shortly after.
-const saveRecords = (k, json) => { records.saveRecords(k, json); shared.changed(); };
+const settings = await googleSettings();
+const signIn = settings ? google(settings) : null;
+let googleNeedChanged = () => {};
+const shared = await household(bundle, status, signIn, () => googleNeedChanged());
+const reminding = reminders(bundle, signIn, settings);
+googleNeedChanged = googleButton([shared, reminding], status, bundle.title);
+// After each Save the records are kept, a household member's change is handed over shortly after, and reminders the
+// app planned go to the person's calendar.
+const saveRecords = (k, json) => { records.saveRecords(k, json); shared.changed(); reminding?.changed(); };
 
 const runtime = await dotnet.create();
 runtime.setModuleImports('main.js', { show, loadRecords: records.loadRecords, saveRecords });
@@ -79,6 +88,7 @@ await records.open();
 records.wire();
 await shared.open(exports);
 shared.wire();
+reminding?.wire(status, googleNeedChanged);
 const where = () => shared.where() ?? records.where();
 
 // The desktop look draws the same screen the desktop app shows; the light look is plain HTML, quicker on a phone.
@@ -90,5 +100,7 @@ if (problem) status(`${bundle.title} could not start: ${problem}`);
 else {
   status(`${bundle.title} · ready in ${Math.round(performance.now() - started)} ms · records ${where()}`);
   shared.follow();
+  reminding?.follow(exports);
+  googleNeedChanged();
   window.quieten = setTimeout(() => document.getElementById('status-text').classList.add('quiet'), 3000);
 }

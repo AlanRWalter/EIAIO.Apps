@@ -29,7 +29,7 @@ To show the code again later: **Records**, **Invite your household…**.
 
 ## Signing in again
 
-Google lets a web app stay signed in for an hour. After that, Chores still opens and works, and a **Sign in to share**
+Google lets a web app stay signed in for an hour. After that, Chores still opens and works, and a **Sign in to Google**
 button appears at the top. Tap it when you want your changes to reach the others: a Google window flashes up and
 closes, and Chores catches up. Until then your changes wait safely on your phone.
 

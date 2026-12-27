@@ -26,4 +26,4 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || new URL(event.request.url).origin !== location.origin) return;
   event.respondWith(caches.match(event.request, { ignoreSearch: true }).then(found => found || fetch(event.request)));
 });
-// eiaio-156c67de7144984c
+// eiaio-a4258258146afa1f
