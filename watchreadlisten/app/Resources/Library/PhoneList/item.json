@@ -1,0 +1,6 @@
+{
+  "title": "Phone list",
+  "description": "A list on your phone: add things, find them with a filter bar, tap one to see and change it, and go back. Starts with an Item that has a Name, a Status and Notes, a few example items and a short guide.",
+  "kind": "App",
+  "order": 6
+}

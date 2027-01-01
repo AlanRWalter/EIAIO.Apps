@@ -1,6 +1,6 @@
 {
   "title": "Blank",
-  "description": "One window holding an empty one-cell Grid. Start from nothing and add what you need.",
+  "description": "One window with the app's name at the top and room below for what you add. Start from nothing and add what you need.",
   "kind": "App",
   "order": 1
 }

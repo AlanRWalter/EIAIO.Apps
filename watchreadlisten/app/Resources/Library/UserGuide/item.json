@@ -1,0 +1,6 @@
+{
+  "title": "User guide",
+  "description": "A user guide read inside the app: pages written as Markdown files in the app's Guide folder, one shown at a time, picked by title or by a link in another page.",
+  "kind": "Fragment",
+  "order": 1
+}

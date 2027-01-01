@@ -1,0 +1,23 @@
+{
+  "format": "EIAIO World Model",
+  "version": 1,
+  "records": {
+    "Item": [
+      {
+        "Name": "Buy milk",
+        "Status": "ToDo",
+        "Notes": "Two litres"
+      },
+      {
+        "Name": "Ring the plumber",
+        "Status": "Doing",
+        "Notes": "About the dripping tap"
+      },
+      {
+        "Name": "Return library books",
+        "Status": "Done",
+        "Notes": ""
+      }
+    ]
+  }
+}

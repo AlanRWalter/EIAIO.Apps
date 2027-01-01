@@ -3,24 +3,23 @@
 {"s": "AppConfig", "n": "application.name", "v": "NewApp"}
 {"s": "AppConfig", "n": "application.appId", "v": "dev.eiaio.newapp"}
 {"s": "AppConfig", "n": "application.version", "v": "0.1.0"}
-{"s": "AppConfig", "n": "application.description", "v": "NewApp, created from the Workbench with File > New App."}
+{"s": "AppConfig", "n": "application.description", "v": "One window with the app's name at the top and room below for what you add. Start from nothing and add what you need."}
 {"d": 1, "t": "Assembly", "in": "AppConfig", "at": 0}
 {"s": 1, "n": "name", "v": "NewApp"}
 {"s": 1, "n": "path", "v": "NewApp.assembly.json"}
 {"s": "AppConfig", "n": "startup.behavior", "v": "Init"}
 {"s": "AppConfig", "n": "startup.function", "v": "RenderMainWindow"}
 {"s": "AppConfig", "n": "routing.initialScreen", "v": "MainWindow"}
-{"s": "AppConfig", "n": "capabilities.actions", "v": []}
+{"s": "AppConfig", "n": "capabilities.actions", "v": ["updateState"]}
 {"d": "NewApp", "t": "Document", "at": 1}
 {"s": "NewApp", "n": "$schema", "v": "https://eiaio.dev/schema/v5.1_Assembly.schema.json"}
 {"s": "NewApp", "n": "assembly.name", "v": "NewApp"}
 {"s": "NewApp", "n": "assembly.version", "v": "0.1.0"}
-{"s": "NewApp", "n": "assembly.description", "v": "NewApp, created from the Workbench with File > New App."}
+{"s": "NewApp", "n": "assembly.description", "v": "One window with the app's name at the top and room below for what you add. Start from nothing and add what you need."}
 {"d": 2, "t": "Behaviour", "in": "NewApp", "at": 0}
 {"s": 2, "n": "name", "v": "Init"}
-{"s": 2, "n": "trigger", "v": "AppStart"}
-{"s": 2, "n": "function", "v": "Init"}
-{"s": 2, "n": "parameters", "v": {}}
+{"s": 2, "n": "description", "v": "Runs as the app starts."}
+{"s": 2, "n": "type", "v": "Behavior"}
 {"d": 3, "t": "Function", "in": "NewApp", "at": 1}
 {"s": 3, "n": "name", "v": "RenderMainWindow"}
 {"s": 3, "n": "type", "v": "UIStateFunction"}
@@ -31,13 +30,12 @@
 {"s": 5, "n": "@in", "v": "uiModel.windows"}
 {"s": 5, "n": "name", "v": "MainWindow"}
 {"s": 5, "n": "title", "v": "NewApp"}
-{"d": 6, "t": "Grid", "in": 5, "at": 0}
+{"d": 6, "t": "StackPanel", "in": 5, "at": 0}
 {"s": 6, "n": "@as", "v": "content"}
-{"s": 6, "n": "name", "v": "MainGrid"}
-{"s": 6, "n": "rows", "v": 1}
-{"s": 6, "n": "columns", "v": 1}
-{"s": 6, "n": "rowHeights", "v": ["*"]}
-{"s": 6, "n": "columnWidths", "v": ["*"]}
-{"d": 7, "t": "Label", "in": 6, "at": 0}
-{"s": 7, "n": "name", "v": "WelcomeLabel"}
+{"s": 6, "n": "name", "v": "MainPanel"}
+{"s": 6, "n": "spaced", "v": "Loose"}
+{"s": 6, "n": "inset", "v": "Normal"}
+{"d": 7, "t": "TextBlock", "in": 6, "at": 0}
+{"s": 7, "n": "name", "v": "AppTitle"}
 {"s": 7, "n": "text", "v": "NewApp"}
+{"s": 7, "n": "role", "v": "Title"}

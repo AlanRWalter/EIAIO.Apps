@@ -1,0 +1,98 @@
+// EIAIO household: the shared records of one EIAIO app, for everyone in a household.
+//
+// One person (the owner) pastes this into a new Google Apps Script project and deploys it as a web app that runs
+// as them and that anyone with the link may use. The app on each phone then sends what it changed here and takes
+// back what the others changed. The records are kept in a spreadsheet in the owner's Google Drive, one row per
+// record, so the owner can always see them. Only someone holding the household's key (in the join link or QR code)
+// can read or change them.
+
+const RECORDS_SHEET = 'Records';
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    return answer(handle(JSON.parse(e.postData.contents), sheetPlace()));
+  } catch (problem) {
+    return answer({ ok: false, problem: String(problem) });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function doGet() {
+  return ContentService.createTextOutput('This is an EIAIO household. Open the app and join with its link or QR code.');
+}
+
+function answer(value) {
+  return ContentService.createTextOutput(JSON.stringify(value)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// The rules, kept apart from where the records are, so they can be tried anywhere. A request is
+// { op: 'start' | 'sync', app, key, since, changes: [record] }; a record is { id, modified, version, ... }.
+// Each record kept is numbered in the order it arrived, so a phone asks only for what came after the last number
+// it saw. Of two states of one record, the one changed later is kept, on every phone and here.
+function handle(request, place) {
+  const held = place.settings();
+  if (request.op === 'start') {
+    if (held.key && held.key !== request.key) return { ok: false, problem: 'started' };
+    if (!held.key) place.start(request.key, request.app);
+  } else if (!held.key) {
+    return { ok: false, problem: 'not started' };
+  } else if (request.key !== held.key) {
+    return { ok: false, problem: 'wrong key' };
+  }
+  if (held.app && request.app !== held.app) return { ok: false, problem: 'other app' };
+
+  const rows = place.rows();
+  let last = rows.reduce((most, row) => Math.max(most, row.number), 0);
+  const byId = new Map(rows.map(row => [row.id, row]));
+  for (const record of request.changes || []) {
+    const row = byId.get(record.id);
+    if (row && !isLater(record, JSON.parse(row.text))) continue;
+    const kept = { id: record.id, number: ++last, text: JSON.stringify(record), at: row ? row.at : undefined };
+    place.keep(kept);
+    byId.set(record.id, kept);
+  }
+  const since = Number(request.since) || 0;
+  const changes = [...byId.values()].filter(row => row.number > since)
+    .sort((a, b) => a.number - b.number).map(row => JSON.parse(row.text));
+  return { ok: true, upTo: last, changes };
+}
+
+// Times are round-trip UTC text, which sorts in time order.
+function isLater(a, b) {
+  return a.modified !== b.modified ? a.modified > b.modified : a.version > b.version;
+}
+
+// Where the records are: a spreadsheet made the first time the household starts, and the script's own properties
+// for the key and the app's name.
+function sheetPlace() {
+  const properties = PropertiesService.getScriptProperties();
+  let sheet = null;
+  const records = () => {
+    if (sheet) return sheet;
+    const id = properties.getProperty('sheet');
+    if (id) return sheet = SpreadsheetApp.openById(id).getSheetByName(RECORDS_SHEET);
+    const book = SpreadsheetApp.create('EIAIO household - ' + (properties.getProperty('app') || 'records'));
+    sheet = book.getSheets()[0].setName(RECORDS_SHEET);
+    // Record ids are text; a spreadsheet would read one such as 12e45 as a number.
+    sheet.getRange('A:A').setNumberFormat('@');
+    sheet.appendRow(['Record', 'Number', 'State']);
+    properties.setProperty('sheet', book.getId());
+    return sheet;
+  };
+  return {
+    settings: () => ({ key: properties.getProperty('key'), app: properties.getProperty('app') }),
+    start: (key, app) => { properties.setProperties({ key: key, app: app }); records(); },
+    rows: () => {
+      const values = records().getDataRange().getValues();
+      return values.slice(1).map((v, i) => ({ id: String(v[0]), number: Number(v[1]), text: String(v[2]), at: i + 2 }));
+    },
+    keep: row => {
+      const values = [[row.id, row.number, row.text]];
+      if (row.at) records().getRange(row.at, 1, 1, 3).setValues(values);
+      else { records().appendRow(values[0]); row.at = records().getLastRow(); }
+    }
+  };
+}

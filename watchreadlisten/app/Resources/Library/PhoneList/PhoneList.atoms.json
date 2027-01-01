@@ -1,0 +1,249 @@
+{"d": "AppConfig", "t": "Document", "at": 0}
+{"s": "AppConfig", "n": "$schema", "v": "https://eiaio.dev/schema/v5.1_ApplicationConfig.schema.json"}
+{"s": "AppConfig", "n": "application.name", "v": "NewApp"}
+{"s": "AppConfig", "n": "application.appId", "v": "dev.eiaio.newapp"}
+{"s": "AppConfig", "n": "application.version", "v": "0.1.0"}
+{"s": "AppConfig", "n": "application.description", "v": "A list on your phone: add things, find them with a filter bar, tap one to see and change it, and go back. Starts with an Item that has a Name, a Status and Notes, a few example items and a short guide."}
+{"d": 1, "t": "Assembly", "in": "AppConfig", "at": 0}
+{"s": 1, "n": "name", "v": "NewApp"}
+{"s": 1, "n": "path", "v": "NewApp.assembly.json"}
+{"s": "AppConfig", "n": "startup.behavior", "v": "Init"}
+{"s": "AppConfig", "n": "startup.function", "v": "RenderMainWindow"}
+{"s": "AppConfig", "n": "routing.initialScreen", "v": "MainWindow"}
+{"s": "AppConfig", "n": "capabilities.actions", "v": ["updateState"]}
+{"s": "AppConfig", "n": "lookAndFeel.detailerPath", "v": "/resources/LookAndFeel/Roomy.json"}
+{"d": "NewApp", "t": "Document", "at": 1}
+{"s": "NewApp", "n": "$schema", "v": "https://eiaio.dev/schema/v5.1_Assembly.schema.json"}
+{"s": "NewApp", "n": "assembly.name", "v": "NewApp"}
+{"s": "NewApp", "n": "assembly.version", "v": "0.1.0"}
+{"s": "NewApp", "n": "worldModel.recordsKept", "v": true}
+{"s": "NewApp", "n": "assembly.description", "v": "A list on your phone: add things, find them with a filter bar, tap one to see and change it, and go back. Starts with an Item that has a Name, a Status and Notes, a few example items and a short guide."}
+{"d": 2, "t": "Entity", "in": "NewApp", "at": 0}
+{"s": 2, "n": "@in", "v": "worldModel.entities"}
+{"s": 2, "n": "name", "v": "Item"}
+{"d": 3, "t": "Field", "in": 2, "at": 0}
+{"s": 3, "n": "name", "v": "Name"}
+{"s": 3, "n": "type", "v": "string"}
+{"s": 3, "n": "isKey", "v": true}
+{"s": 3, "n": "required", "v": true}
+{"s": 3, "n": "searchable", "v": true}
+{"d": 4, "t": "Field", "in": 2, "at": 1}
+{"s": 4, "n": "name", "v": "Status"}
+{"s": 4, "n": "type", "v": "string"}
+{"s": 4, "n": "codeType", "v": "Status"}
+{"s": 4, "n": "searchable", "v": true}
+{"d": 5, "t": "Field", "in": 2, "at": 2}
+{"s": 5, "n": "name", "v": "Notes"}
+{"s": 5, "n": "type", "v": "string"}
+{"d": 6, "t": "Entity", "in": "NewApp", "at": 1}
+{"s": 6, "n": "@in", "v": "worldModel.entities"}
+{"s": 6, "n": "name", "v": "GuidePage"}
+{"d": 7, "t": "Field", "in": 6, "at": 0}
+{"s": 7, "n": "name", "v": "Page"}
+{"s": 7, "n": "type", "v": "string"}
+{"s": 7, "n": "isKey", "v": true}
+{"d": 8, "t": "Field", "in": 6, "at": 1}
+{"s": 8, "n": "name", "v": "Title"}
+{"s": 8, "n": "type", "v": "string"}
+{"d": 9, "t": "Field", "in": 6, "at": 2}
+{"s": 9, "n": "name", "v": "Text"}
+{"s": 9, "n": "type", "v": "string"}
+{"d": 10, "t": "Field", "in": 6, "at": 3}
+{"s": 10, "n": "name", "v": "About"}
+{"s": 10, "n": "type", "v": "string"}
+{"d": 11, "t": "Field", "in": 6, "at": 4}
+{"s": 11, "n": "name", "v": "Position"}
+{"s": 11, "n": "type", "v": "int"}
+{"d": 12, "t": "DataSource", "in": "NewApp", "at": 2}
+{"s": 12, "n": "@in", "v": "worldModel.dataSources"}
+{"s": 12, "n": "type", "v": "json"}
+{"s": 12, "n": "path", "v": "apps/NewApp/data/Item.seed.json"}
+{"d": 13, "t": "Behaviour", "in": "NewApp", "at": 3}
+{"s": 13, "n": "name", "v": "Init"}
+{"s": 13, "n": "description", "v": "Opens the guide at its first page."}
+{"s": 13, "n": "type", "v": "Behavior"}
+{"d": 14, "t": "SetVariable", "in": 13, "at": 0}
+{"s": 14, "n": "target", "v": "GuidePageShown"}
+{"s": 14, "n": "valueExpression", "v": "Item(Pluck(Guide, 'Page'), 1)"}
+{"d": 15, "t": "Behaviour", "in": "NewApp", "at": 4}
+{"s": 15, "n": "name", "v": "OpenItem"}
+{"s": 15, "n": "description", "v": "Opens the item picked in the list on its own page."}
+{"s": 15, "n": "type", "v": "Behavior"}
+{"d": 16, "t": "Input", "in": 15, "at": 0}
+{"s": 16, "n": "name", "v": "key"}
+{"s": 16, "n": "type", "v": "Text"}
+{"d": 17, "t": "SetVariable", "in": 15, "at": 1}
+{"s": 17, "n": "@in", "v": "actions"}
+{"s": 17, "n": "target", "v": "ShowsItem"}
+{"s": 17, "n": "valueExpression", "v": "!IsEmpty(key)"}
+{"d": 18, "t": "Behaviour", "in": "NewApp", "at": 5}
+{"s": 18, "n": "name", "v": "AddItem"}
+{"s": 18, "n": "description", "v": "Opens an empty page for a new item."}
+{"s": 18, "n": "type", "v": "Behavior"}
+{"d": 19, "t": "SetVariable", "in": 18, "at": 0}
+{"s": 19, "n": "target", "v": "ShowsItem"}
+{"s": 19, "n": "valueExpression", "v": "true"}
+{"d": 20, "t": "Behaviour", "in": "NewApp", "at": 6}
+{"s": 20, "n": "name", "v": "ItemGone"}
+{"s": 20, "n": "description", "v": "Goes back to the list once the open item is deleted."}
+{"s": 20, "n": "type", "v": "Behavior"}
+{"d": 21, "t": "SetVariable", "in": 20, "at": 0}
+{"s": 21, "n": "target", "v": "ShowsItem"}
+{"s": 21, "n": "valueExpression", "v": "false"}
+{"d": 22, "t": "Behaviour", "in": "NewApp", "at": 7}
+{"s": 22, "n": "name", "v": "PickGuidePage"}
+{"s": 22, "n": "description", "v": "Turns the guide to the page picked by its title."}
+{"s": 22, "n": "type", "v": "Behavior"}
+{"d": 23, "t": "Input", "in": 22, "at": 0}
+{"s": 23, "n": "name", "v": "value"}
+{"s": 23, "n": "type", "v": "Text"}
+{"d": 24, "t": "SetVariable", "in": 22, "at": 1}
+{"s": 24, "n": "@in", "v": "actions"}
+{"s": 24, "n": "target", "v": "GuidePageShown"}
+{"s": 24, "n": "valueExpression", "v": "Field(First(Filter(Guide, 'Title', value)), 'Page')"}
+{"d": 25, "t": "Function", "in": "NewApp", "at": 8}
+{"s": 25, "n": "name", "v": "RenderMainWindow"}
+{"s": 25, "n": "type", "v": "UIStateFunction"}
+{"d": 26, "t": "DeclarativeUI", "in": 25, "at": 0}
+{"s": 26, "n": "@as", "v": "implementation"}
+{"s": 26, "n": "uiRoot", "v": "MainWindow"}
+{"d": 27, "t": "Window", "in": "NewApp", "at": 9}
+{"s": 27, "n": "@in", "v": "uiModel.windows"}
+{"s": 27, "n": "name", "v": "MainWindow"}
+{"s": 27, "n": "title", "v": "NewApp"}
+{"d": 28, "t": "DockPanel", "in": 27, "at": 0}
+{"s": 28, "n": "@as", "v": "content"}
+{"s": 28, "n": "name", "v": "MainPanel"}
+{"d": 29, "t": "TextBlock", "in": 28, "at": 0}
+{"s": 29, "n": "name", "v": "AppTitle"}
+{"s": 29, "n": "text", "v": "NewApp"}
+{"s": 29, "n": "dock", "v": "Top"}
+{"s": 29, "n": "role", "v": "Title"}
+{"d": 30, "t": "AppShell", "in": 28, "at": 1}
+{"s": 30, "n": "name", "v": "Sections"}
+{"s": 30, "n": "dock", "v": "Fill"}
+{"s": 30, "n": "chosen", "v": "{Section}"}
+{"d": 31, "t": "StackPanel", "in": 30, "at": 0}
+{"s": 31, "n": "name", "v": "ListTab"}
+{"s": 31, "n": "header", "v": "List"}
+{"s": 31, "n": "spaced", "v": "Loose"}
+{"s": 31, "n": "inset", "v": "Normal"}
+{"s": 31, "n": "icon", "v": "/resources/Assets/Icons/sections/todo.svg"}
+{"d": 32, "t": "Pages", "in": 31, "at": 0}
+{"s": 32, "n": "name", "v": "ItemPages"}
+{"s": 32, "n": "recordOpen", "v": "{ShowsItem}"}
+{"d": 33, "t": "StackPanel", "in": 32, "at": 0}
+{"s": 33, "n": "name", "v": "ListPanel"}
+{"s": 33, "n": "spaced", "v": "Loose"}
+{"d": 34, "t": "Criteria", "in": 33, "at": 0}
+{"s": 34, "n": "name", "v": "ItemFilters"}
+{"s": 34, "n": "orientation", "v": "Horizontal"}
+{"s": 34, "n": "triggerMode", "v": "Live"}
+{"s": 34, "n": "showsClear", "v": true}
+{"s": 34, "n": "showsCount", "v": true}
+{"s": 34, "n": "announces.Changed", "v": "ItemFiltersChanged"}
+{"d": 35, "t": "Filter", "in": 34, "at": 0}
+{"s": 35, "n": "kind", "v": "Filter"}
+{"s": 35, "n": "name", "v": "NameFilter"}
+{"s": 35, "n": "field", "v": "Name"}
+{"s": 35, "n": "label", "v": "Name"}
+{"s": 35, "n": "tooltip", "v": "Part of the item's name"}
+{"d": 36, "t": "Filter", "in": 34, "at": 1}
+{"s": 36, "n": "kind", "v": "Filter"}
+{"s": 36, "n": "name", "v": "StatusFilter"}
+{"s": 36, "n": "field", "v": "Status"}
+{"s": 36, "n": "label", "v": "Status"}
+{"s": 36, "n": "rule", "v": "Equals"}
+{"s": 36, "n": "any", "v": "Any"}
+{"s": 36, "n": "tooltip", "v": "Show only the items at this status"}
+{"d": 37, "t": "Collection", "in": 33, "at": 1}
+{"s": 37, "n": "name", "v": "ShownItems"}
+{"s": 37, "n": "entity", "v": "Item"}
+{"s": 37, "n": "producer", "v": "Filter"}
+{"s": 37, "n": "sourceCollection", "v": "Items"}
+{"s": 37, "n": "criteria", "v": "ItemFilters"}
+{"s": 37, "n": "showRecords", "v": true}
+{"s": 37, "n": "selectionSurface", "v": "Table"}
+{"s": 37, "n": "fields", "v": ["Name", "Status"]}
+{"s": 37, "n": "announces.Selected", "v": "ItemPicked"}
+{"s": 37, "n": "listens.Requery", "v": "ItemFiltersChanged"}
+{"d": 38, "t": "Button", "in": 33, "at": 2}
+{"s": 38, "n": "name", "v": "AddButton"}
+{"s": 38, "n": "text", "v": "Add"}
+{"s": 38, "n": "command", "v": "AddButtonPressed"}
+{"s": 38, "n": "tooltip", "v": "Add a new item"}
+{"s": 38, "n": "role", "v": "Primary"}
+{"s": 38, "n": "widthIs", "v": "Natural"}
+{"d": 39, "t": "StackPanel", "in": 32, "at": 1}
+{"s": 39, "n": "name", "v": "ItemPanel"}
+{"s": 39, "n": "spaced", "v": "Loose"}
+{"d": 40, "t": "Maintainer", "in": 39, "at": 0}
+{"s": 40, "n": "name", "v": "ItemMaintainer"}
+{"s": 40, "n": "entity", "v": "Item"}
+{"s": 40, "n": "commandsOrientation", "v": "Horizontal"}
+{"s": 40, "n": "listens.Edit", "v": "ItemPicked"}
+{"s": 40, "n": "listens.New", "v": "AddButtonPressed"}
+{"s": 40, "n": "announces.Deleted", "v": "ItemDeleted"}
+{"d": 41, "t": "StackPanel", "in": 30, "at": 1}
+{"s": 41, "n": "name", "v": "GuideTab"}
+{"s": 41, "n": "header", "v": "Guide"}
+{"s": 41, "n": "inset", "v": "Normal"}
+{"s": 41, "n": "icon", "v": "/resources/Assets/Icons/sections/guide.svg"}
+{"d": 42, "t": "Collection", "in": 41, "at": 0}
+{"s": 42, "n": "name", "v": "Guide"}
+{"s": 42, "n": "entity", "v": "GuidePage"}
+{"s": 42, "n": "producer", "v": "Imported"}
+{"s": 42, "n": "adapter", "v": "GuidePages"}
+{"s": 42, "n": "adapterSettings.Folder", "v": "apps/NewApp/Guide"}
+{"s": 42, "n": "fields", "v": ["Title"]}
+{"s": 42, "n": "chosenIn", "v": "GuidePageShown"}
+{"d": 43, "t": "ComboBox", "in": 41, "at": 1}
+{"s": 43, "n": "name", "v": "GuidePageBox"}
+{"s": 43, "n": "itemsCollection", "v": "Guide"}
+{"s": 43, "n": "text", "v": "{GuidePageTitle}"}
+{"s": 43, "n": "event", "v": "GuidePagePicked"}
+{"s": 43, "n": "widthIs", "v": "Fill"}
+{"d": 44, "t": "Markdown", "in": 41, "at": 2}
+{"s": 44, "n": "name", "v": "GuidePageView"}
+{"s": 44, "n": "text", "v": "{GuidePageText}"}
+{"s": 44, "n": "startsGroup", "v": true}
+{"s": 44, "n": "widthIs", "v": "Fill"}
+{"s": 44, "n": "editsTarget", "v": "GuidePageShown"}
+{"d": 45, "t": "Collection", "in": 28, "at": 2}
+{"s": 45, "n": "name", "v": "Items"}
+{"s": 45, "n": "entity", "v": "Item"}
+{"s": 45, "n": "producer", "v": "Static"}
+{"d": 46, "t": "Command", "in": "NewApp", "at": 10}
+{"s": 46, "n": "name", "v": "ItemPicked"}
+{"s": 46, "n": "behavior", "v": "OpenItem"}
+{"d": 47, "t": "Command", "in": "NewApp", "at": 11}
+{"s": 47, "n": "name", "v": "AddButtonPressed"}
+{"s": 47, "n": "behavior", "v": "AddItem"}
+{"d": 48, "t": "Command", "in": "NewApp", "at": 12}
+{"s": 48, "n": "name", "v": "ItemDeleted"}
+{"s": 48, "n": "behavior", "v": "ItemGone"}
+{"d": 49, "t": "Command", "in": "NewApp", "at": 13}
+{"s": 49, "n": "name", "v": "GuidePagePicked"}
+{"s": 49, "n": "behavior", "v": "PickGuidePage"}
+{"d": 50, "t": "Variable", "in": "NewApp", "at": 14}
+{"s": 50, "n": "name", "v": "Section"}
+{"s": 50, "n": "type", "v": "int"}
+{"s": 50, "n": "default", "v": 0}
+{"d": 51, "t": "Variable", "in": "NewApp", "at": 15}
+{"s": 51, "n": "name", "v": "ShowsItem"}
+{"s": 51, "n": "type", "v": "boolean"}
+{"s": 51, "n": "default", "v": false}
+{"d": 52, "t": "Variable", "in": "NewApp", "at": 16}
+{"s": 52, "n": "name", "v": "GuidePageShown"}
+{"s": 52, "n": "type", "v": "string"}
+{"s": 52, "n": "default", "v": ""}
+{"d": 53, "t": "Variable", "in": "NewApp", "at": 17}
+{"s": 53, "n": "name", "v": "GuidePageTitle"}
+{"s": 53, "n": "type", "v": "string"}
+{"s": 53, "n": "default", "v": ""}
+{"s": 53, "n": "derived", "v": "Field(First(Filter(Guide, 'Page', GuidePageShown)), 'Title')"}
+{"d": 54, "t": "Variable", "in": "NewApp", "at": 18}
+{"s": 54, "n": "name", "v": "GuidePageText"}
+{"s": 54, "n": "type", "v": "string"}
+{"s": 54, "n": "default", "v": ""}
+{"s": 54, "n": "derived", "v": "Field(First(Filter(Guide, 'Page', GuidePageShown)), 'Text')"}

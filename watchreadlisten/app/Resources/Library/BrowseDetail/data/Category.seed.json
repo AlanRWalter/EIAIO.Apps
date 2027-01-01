@@ -1,0 +1,17 @@
+{
+  "format": "EIAIO World Model",
+  "version": 1,
+  "records": {
+    "Category": [
+      {
+        "Name": "Books"
+      },
+      {
+        "Name": "Music"
+      },
+      {
+        "Name": "Films"
+      }
+    ]
+  }
+}

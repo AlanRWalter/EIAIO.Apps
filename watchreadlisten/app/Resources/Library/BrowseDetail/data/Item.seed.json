@@ -1,0 +1,33 @@
+{
+  "format": "EIAIO World Model",
+  "version": 1,
+  "records": {
+    "Item": [
+      {
+        "Name": "The Hobbit",
+        "Description": "A fantasy novel",
+        "Category": "Books"
+      },
+      {
+        "Name": "Dune",
+        "Description": "A science fiction novel",
+        "Category": "Books"
+      },
+      {
+        "Name": "Kind of Blue",
+        "Description": "A jazz album",
+        "Category": "Music"
+      },
+      {
+        "Name": "Abbey Road",
+        "Description": "A rock album",
+        "Category": "Music"
+      },
+      {
+        "Name": "Casablanca",
+        "Description": "A classic film",
+        "Category": "Films"
+      }
+    ]
+  }
+}

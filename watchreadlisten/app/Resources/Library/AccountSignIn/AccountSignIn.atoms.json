@@ -1,0 +1,91 @@
+{"d": 1, "t": "StackPanel", "in": "Here", "at": 0}
+{"s": 1, "n": "name", "v": "GooglePanel"}
+{"s": 1, "n": "spaced", "v": "Loose"}
+{"s": 1, "n": "startsGroup", "v": true}
+{"d": 2, "t": "Collection", "in": 1, "at": 0}
+{"s": 2, "n": "name", "v": "GoogleAccount"}
+{"s": 2, "n": "entity", "v": "ServiceAccount"}
+{"s": 2, "n": "producer", "v": "Imported"}
+{"s": 2, "n": "adapter", "v": "ServiceSignIn"}
+{"s": 2, "n": "adapterSettings.Name", "v": "Google"}
+{"s": 2, "n": "adapterSettings.SignInAt", "v": "https://accounts.google.com/o/oauth2/v2/auth"}
+{"s": 2, "n": "adapterSettings.TokensFrom", "v": "https://oauth2.googleapis.com/token"}
+{"s": 2, "n": "adapterSettings.Allow", "v": "openid email"}
+{"s": 2, "n": "adapterSettings.AppMay", "v": "see your email address"}
+{"s": 2, "n": "adapterSettings.AlsoAsk", "v": "access_type=offline; prompt=consent"}
+{"s": 2, "n": "adapterSettings.SignedIn", "v": "GoogleSignedIn"}
+{"s": 2, "n": "adapterSettings.State", "v": "GoogleState"}
+{"s": 2, "n": "adapterSettings.Problem", "v": "GoogleProblem"}
+{"d": 3, "t": "TextBlock", "in": 1, "at": 1}
+{"s": 3, "n": "name", "v": "GoogleHeading"}
+{"s": 3, "n": "text", "v": "Google account"}
+{"s": 3, "n": "role", "v": "Heading"}
+{"d": 4, "t": "TextBlock", "in": 1, "at": 2}
+{"s": 4, "n": "name", "v": "GoogleStateText"}
+{"s": 4, "n": "text", "v": "{GoogleState}"}
+{"d": 5, "t": "TextBlock", "in": 1, "at": 3}
+{"s": 5, "n": "name", "v": "GoogleAppMayText"}
+{"s": 5, "n": "text", "v": "{GoogleAppMay}"}
+{"s": 5, "n": "visible", "v": "{!GoogleSignedIn}"}
+{"s": 5, "n": "role", "v": "Note"}
+{"d": 6, "t": "TextBlock", "in": 1, "at": 4}
+{"s": 6, "n": "name", "v": "GoogleProblemText"}
+{"s": 6, "n": "text", "v": "{GoogleProblem}"}
+{"s": 6, "n": "visible", "v": "{!IsEmpty(GoogleProblem)}"}
+{"d": 7, "t": "StackPanel", "in": 1, "at": 5}
+{"s": 7, "n": "name", "v": "GoogleButtons"}
+{"s": 7, "n": "orientation", "v": "Horizontal"}
+{"d": 8, "t": "Button", "in": 7, "at": 0}
+{"s": 8, "n": "name", "v": "GoogleSignInButton"}
+{"s": 8, "n": "text", "v": "Sign in with Google"}
+{"s": 8, "n": "command", "v": "GoogleSignInPressed"}
+{"s": 8, "n": "tooltip", "v": "Opens Google's own page in your web browser"}
+{"s": 8, "n": "visible", "v": "{!GoogleSignedIn || !IsEmpty(GoogleProblem)}"}
+{"s": 8, "n": "role", "v": "Primary"}
+{"d": 9, "t": "Button", "in": 7, "at": 1}
+{"s": 9, "n": "name", "v": "GoogleSignOutButton"}
+{"s": 9, "n": "text", "v": "Sign out"}
+{"s": 9, "n": "command", "v": "GoogleSignOutPressed"}
+{"s": 9, "n": "tooltip", "v": "Forgets the sign-in on this device"}
+{"s": 9, "n": "visible", "v": "{GoogleSignedIn}"}
+{"s": 9, "n": "role", "v": "Secondary"}
+{"d": 10, "t": "Entity", "in": "NewApp", "at": 0}
+{"s": 10, "n": "@in", "v": "worldModel.entities"}
+{"s": 10, "n": "name", "v": "ServiceAccount"}
+{"d": 11, "t": "Field", "in": 10, "at": 0}
+{"s": 11, "n": "name", "v": "Name"}
+{"s": 11, "n": "type", "v": "string"}
+{"s": 11, "n": "isKey", "v": true}
+{"d": 12, "t": "Field", "in": 10, "at": 1}
+{"s": 12, "n": "name", "v": "SignedIn"}
+{"s": 12, "n": "type", "v": "bool"}
+{"d": 13, "t": "Field", "in": 10, "at": 2}
+{"s": 13, "n": "name", "v": "Account"}
+{"s": 13, "n": "type", "v": "string"}
+{"d": 14, "t": "Field", "in": 10, "at": 3}
+{"s": 14, "n": "name", "v": "AppMay"}
+{"s": 14, "n": "type", "v": "string"}
+{"d": 15, "t": "Route", "in": "NewApp", "at": 1}
+{"s": 15, "n": "@in", "v": "messageProcessor.routes"}
+{"s": 15, "n": "on", "v": "GoogleSignInPressed"}
+{"s": 15, "n": "post", "v": "GoogleAccountSignIn"}
+{"d": 16, "t": "Route", "in": "NewApp", "at": 2}
+{"s": 16, "n": "@in", "v": "messageProcessor.routes"}
+{"s": 16, "n": "on", "v": "GoogleSignOutPressed"}
+{"s": 16, "n": "post", "v": "GoogleAccountSignOut"}
+{"d": 17, "t": "Variable", "in": "NewApp", "at": 3}
+{"s": 17, "n": "name", "v": "GoogleSignedIn"}
+{"s": 17, "n": "type", "v": "bool"}
+{"s": 17, "n": "default", "v": false}
+{"d": 18, "t": "Variable", "in": "NewApp", "at": 4}
+{"s": 18, "n": "name", "v": "GoogleState"}
+{"s": 18, "n": "type", "v": "string"}
+{"s": 18, "n": "default", "v": ""}
+{"d": 19, "t": "Variable", "in": "NewApp", "at": 5}
+{"s": 19, "n": "name", "v": "GoogleProblem"}
+{"s": 19, "n": "type", "v": "string"}
+{"s": 19, "n": "default", "v": ""}
+{"d": 20, "t": "Variable", "in": "NewApp", "at": 6}
+{"s": 20, "n": "name", "v": "GoogleAppMay"}
+{"s": 20, "n": "type", "v": "string"}
+{"s": 20, "n": "derived", "v": "Join('This app asks to ', Field(First(GoogleAccount), 'AppMay'), '. You sign in with Google itself, so the app never sees your password.')"}

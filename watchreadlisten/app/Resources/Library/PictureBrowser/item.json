@@ -1,0 +1,6 @@
+{
+  "title": "Picture browser",
+  "description": "Pictures in a folder as a grid of thumbnails: narrow them with a filter bar, tick the ones you want, and open one to see it large. Starts on a folder of sample pictures; choose any other folder.",
+  "kind": "App",
+  "order": 7
+}

@@ -1,0 +1,115 @@
+{
+  "format": "EIAIO Lists of Values",
+  "lists": [
+    {
+      "name": "List",
+      "help": "The lists a title can be on.",
+      "values": [
+        { "code": "Watch", "label": "Watch", "order": 1 },
+        { "code": "Read", "label": "Read", "order": 2 },
+        { "code": "Listen", "label": "Listen", "order": 3 }
+      ]
+    },
+    {
+      "name": "Status",
+      "help": "How far a title has got.",
+      "values": [
+        { "code": "Planned", "label": "Planned", "order": 1 },
+        { "code": "Waiting", "label": "Waiting", "order": 2 },
+        { "code": "Started", "label": "Started", "order": 3 },
+        { "code": "Finished", "label": "Finished", "order": 4 },
+        { "code": "Gave up", "label": "Gave up", "order": 5 }
+      ]
+    },
+    {
+      "name": "Outcome",
+      "help": "How a time through a title ended.",
+      "values": [
+        { "code": "Finished", "label": "Finished", "order": 1 },
+        { "code": "Gave up", "label": "Gave up", "order": 2 }
+      ]
+    },
+    {
+      "name": "Kind",
+      "help": "What kind of title it is. Each list has kinds of its own.",
+      "itemName": "kind",
+      "usersMayAdd": true,
+      "values": [
+        { "code": "Film", "label": "Film", "parent": "Watch" },
+        { "code": "Series", "label": "Series", "parent": "Watch" },
+        { "code": "Documentary", "label": "Documentary", "parent": "Watch" },
+        { "code": "Book", "label": "Book", "parent": "Read" },
+        { "code": "Article", "label": "Article", "parent": "Read" },
+        { "code": "Podcast", "label": "Podcast", "parent": "Listen" },
+        { "code": "Album", "label": "Album", "parent": "Listen" },
+        { "code": "Audiobook", "label": "Audiobook", "parent": "Listen" }
+      ]
+    },
+    {
+      "name": "Provider",
+      "help": "Where a title can be found, such as a streaming service, a library or a shop. Each list has its own.",
+      "itemName": "provider",
+      "usersMayAdd": true,
+      "values": []
+    },
+    {
+      "name": "Person",
+      "help": "Someone who recommends titles.",
+      "itemName": "person",
+      "usersMayAdd": true,
+      "values": []
+    },
+    {
+      "name": "ChoicesOf",
+      "help": "The drop-downs people add choices to. The code is the list they are added to.",
+      "values": [
+        { "code": "Provider", "label": "Where", "order": 1 },
+        { "code": "Kind", "label": "Kind", "order": 2 },
+        { "code": "Person", "label": "Recommended by", "order": 3 }
+      ]
+    },
+    {
+      "name": "FindWhat",
+      "help": "What to look for.",
+      "values": [
+        { "code": "movie", "label": "Films", "order": 1 },
+        { "code": "tv", "label": "Series", "order": 2 },
+        { "code": "book", "label": "Books", "order": 3 }
+      ]
+    },
+    {
+      "name": "LeftOutWhy",
+      "help": "Why a title is not to be found again.",
+      "values": [
+        { "code": "Seen", "label": "Seen it", "order": 1 },
+        { "code": "NotForUs", "label": "Not for us", "order": 2 }
+      ]
+    },
+    {
+      "name": "BookGenre",
+      "help": "What a book is about. The code is what Open Library is asked for.",
+      "values": [
+        { "code": "Any", "label": "Any", "order": 1 },
+        { "code": "mystery OR detective OR crime", "label": "Crime and mystery", "order": 2 },
+        { "code": "\"science fiction\"", "label": "Science fiction", "order": 3 },
+        { "code": "fantasy", "label": "Fantasy", "order": 4 },
+        { "code": "thriller OR thrillers OR suspense", "label": "Thriller", "order": 5 },
+        { "code": "historical AND fiction", "label": "Historical fiction", "order": 6 },
+        { "code": "romance", "label": "Romance", "order": 7 },
+        { "code": "humor OR humorous", "label": "Humour", "order": 8 },
+        { "code": "biography", "label": "Biography", "order": 9 },
+        { "code": "history", "label": "History", "order": 10 },
+        { "code": "\"juvenile fiction\"", "label": "Children’s", "order": 11 }
+      ]
+    },
+    {
+      "name": "ReadsOn",
+      "help": "How a person reads, which says where a book is looked for.",
+      "values": [
+        { "code": "Kindle", "label": "Kindle", "order": 1 },
+        { "code": "Print", "label": "Printed books", "order": 2 },
+        { "code": "Library", "label": "Library", "order": 3 }
+      ]
+    }
+  ]
+}

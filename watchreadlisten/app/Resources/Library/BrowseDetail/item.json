@@ -1,6 +1,6 @@
 {
   "title": "Browse & Detail",
-  "description": "Three columns: Categories on the left, the Items in the selected Category in the middle, and the selected Item's details on the right. Starts with sample records you can rename or replace on the Model tab.",
+  "description": "Categories down the side, the items in the chosen category in the middle with a filter bar above them, and the chosen item's details beside them (stacked on a narrow screen). Starts with a few starter records, kept in the app's own store; change them in Studio's World Model.",
   "kind": "App",
   "order": 4
 }

@@ -121,11 +121,23 @@
       "$value": "{primitive.dimension.2}"
     }
   },
+  "layout": {
+    "$type": "dimension",
+    "narrowBelow": { "$value": "600", "$description": "A window narrower than this is laid out as a narrow one: one page at a time, with the sections along the bottom." }
+  },
   "space": {
     "$type": "dimension",
     "gap": {
       "$value": "{primitive.space.4}",
       "$description": "Between siblings in a stack."
+    },
+    "tight": {
+      "$value": "{primitive.space.2}",
+      "$description": "Between parts that belong closely together."
+    },
+    "loose": {
+      "$value": "{primitive.space.8}",
+      "$description": "Between parts that want more air."
     },
     "inset": {
       "$value": "{primitive.space.12}"

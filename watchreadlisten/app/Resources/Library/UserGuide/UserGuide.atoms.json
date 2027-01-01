@@ -1,0 +1,70 @@
+{"d": 1, "t": "StackPanel", "in": "Here", "at": 0}
+{"s": 1, "n": "name", "v": "GuidePanel"}
+{"s": 1, "n": "spaced", "v": "Loose"}
+{"d": 2, "t": "Collection", "in": 1, "at": 0}
+{"s": 2, "n": "name", "v": "Guide"}
+{"s": 2, "n": "entity", "v": "GuidePage"}
+{"s": 2, "n": "producer", "v": "Imported"}
+{"s": 2, "n": "adapter", "v": "GuidePages"}
+{"s": 2, "n": "adapterSettings.Folder", "v": "apps/NewApp/Guide"}
+{"s": 2, "n": "fields", "v": ["Title"]}
+{"s": 2, "n": "chosenIn", "v": "GuidePageShown"}
+{"d": 3, "t": "ComboBox", "in": 1, "at": 1}
+{"s": 3, "n": "name", "v": "GuidePageBox"}
+{"s": 3, "n": "itemsCollection", "v": "Guide"}
+{"s": 3, "n": "text", "v": "{GuidePageTitle}"}
+{"s": 3, "n": "event", "v": "GuidePagePicked"}
+{"s": 3, "n": "widthIs", "v": "Fill"}
+{"d": 4, "t": "Markdown", "in": 1, "at": 2}
+{"s": 4, "n": "name", "v": "GuidePageView"}
+{"s": 4, "n": "text", "v": "{GuidePageText}"}
+{"s": 4, "n": "startsGroup", "v": true}
+{"s": 4, "n": "widthIs", "v": "Fill"}
+{"s": 4, "n": "editsTarget", "v": "GuidePageShown"}
+{"d": 5, "t": "Entity", "in": "NewApp", "at": 0}
+{"s": 5, "n": "@in", "v": "worldModel.entities"}
+{"s": 5, "n": "name", "v": "GuidePage"}
+{"d": 6, "t": "Field", "in": 5, "at": 0}
+{"s": 6, "n": "name", "v": "Page"}
+{"s": 6, "n": "type", "v": "string"}
+{"s": 6, "n": "isKey", "v": true}
+{"d": 7, "t": "Field", "in": 5, "at": 1}
+{"s": 7, "n": "name", "v": "Title"}
+{"s": 7, "n": "type", "v": "string"}
+{"d": 8, "t": "Field", "in": 5, "at": 2}
+{"s": 8, "n": "name", "v": "Text"}
+{"s": 8, "n": "type", "v": "string"}
+{"d": 9, "t": "Field", "in": 5, "at": 3}
+{"s": 9, "n": "name", "v": "About"}
+{"s": 9, "n": "type", "v": "string"}
+{"d": 10, "t": "Field", "in": 5, "at": 4}
+{"s": 10, "n": "name", "v": "Position"}
+{"s": 10, "n": "type", "v": "int"}
+{"d": 11, "t": "Behaviour", "in": "NewApp", "at": 1}
+{"s": 11, "n": "name", "v": "PickGuidePage"}
+{"s": 11, "n": "description", "v": "Turns the guide to the page picked by its title."}
+{"s": 11, "n": "type", "v": "Behavior"}
+{"d": 12, "t": "Input", "in": 11, "at": 0}
+{"s": 12, "n": "name", "v": "value"}
+{"s": 12, "n": "type", "v": "Text"}
+{"d": 13, "t": "SetVariable", "in": 11, "at": 1}
+{"s": 13, "n": "@in", "v": "actions"}
+{"s": 13, "n": "target", "v": "GuidePageShown"}
+{"s": 13, "n": "valueExpression", "v": "Field(First(Filter(Guide, 'Title', value)), 'Page')"}
+{"d": 14, "t": "Command", "in": "NewApp", "at": 2}
+{"s": 14, "n": "name", "v": "GuidePagePicked"}
+{"s": 14, "n": "behavior", "v": "PickGuidePage"}
+{"d": 15, "t": "Variable", "in": "NewApp", "at": 3}
+{"s": 15, "n": "name", "v": "GuidePageShown"}
+{"s": 15, "n": "type", "v": "string"}
+{"s": 15, "n": "default", "v": ""}
+{"d": 16, "t": "Variable", "in": "NewApp", "at": 4}
+{"s": 16, "n": "name", "v": "GuidePageTitle"}
+{"s": 16, "n": "type", "v": "string"}
+{"s": 16, "n": "default", "v": ""}
+{"s": 16, "n": "derived", "v": "Field(If(IsEmpty(GuidePageShown), First(Guide), First(Filter(Guide, 'Page', GuidePageShown))), 'Title')"}
+{"d": 17, "t": "Variable", "in": "NewApp", "at": 5}
+{"s": 17, "n": "name", "v": "GuidePageText"}
+{"s": 17, "n": "type", "v": "string"}
+{"s": 17, "n": "default", "v": ""}
+{"s": 17, "n": "derived", "v": "Field(If(IsEmpty(GuidePageShown), First(Guide), First(Filter(Guide, 'Page', GuidePageShown))), 'Text')"}

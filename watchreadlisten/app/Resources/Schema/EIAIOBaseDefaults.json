@@ -30,7 +30,13 @@
     "SecondaryHorizontalAlignment": "Left",
     "IconOnlyWidth": "28",
     "IconOnlyHeight": "28",
-    "IconOnlyPadding": "0"
+    "IconOnlyPadding": "0",
+    "SymbolWidth": "36",
+    "SymbolHeight": "32",
+    "SymbolPadding": "0",
+    "SymbolFontSize": "{primitive.fontSize.16}",
+    "ProminentPadding": "16,7",
+    "ProminentFontWeight": "SemiBold"
   },
   "Label": {
     "Color": "{semantic.color.text.primary}",
@@ -41,7 +47,14 @@
     "FontWeight": "Normal",
     "HeadingFontSize": "{primitive.fontSize.18}",
     "HeadingFontWeight": "Bold",
-    "HeadingHeight": "30"
+    "HeadingHeight": "30",
+    "TitleFontSize": "{primitive.fontSize.24}",
+    "TitleFontWeight": "SemiBold",
+    "TitleHeight": "34",
+    "GroupLabelFontSize": "{primitive.fontSize.12}",
+    "GroupLabelFontWeight": "SemiBold",
+    "GroupLabelColor": "{semantic.color.text.secondary}",
+    "NoteColor": "{semantic.color.text.secondary}"
   },
   "ComboBox": {
     "Width": "200",
@@ -81,11 +94,12 @@
   "DataGrid": { "BorderBrush": "{semantic.color.border.subtle}", "FontFamily": "{primitive.fontFamily.sans}", "FontSize": "{primitive.fontSize.14}" },
   "TreeView": { "BorderBrush": "{semantic.color.border.subtle}", "FontFamily": "{primitive.fontFamily.sans}", "FontSize": "{primitive.fontSize.14}" },
   "GroupBox": { "BorderBrush": "{semantic.color.border.subtle}", "BorderThickness": "1", "Padding": "8", "CornerRadius": "{primitive.radius.4}", "FontFamily": "{primitive.fontFamily.sans}", "FontSize": "{primitive.fontSize.14}", "FontWeight": "Bold" },
+  "Window": { "NarrowBelow": "{semantic.layout.narrowBelow}" },
   "TabControl": { "FontFamily": "{primitive.fontFamily.sans}", "FontSize": "{primitive.fontSize.14}", "Background": "{semantic.color.surface.default}" },
   "SplitView": { "Background": "{semantic.color.surface.default}" },
   "TabHost": { "Background": "{semantic.color.surface.default}" },
   "Grid": { "Background": "{semantic.color.surface.default}" },
-  "StackPanel": { "Spacing": "{primitive.space.4}" },
+  "StackPanel": { "Spacing": "{primitive.space.4}", "TightSpacing": "{semantic.space.tight}", "LooseSpacing": "{semantic.space.loose}", "GroupSpacing": "{semantic.space.section}", "TightInset": "{semantic.space.gap}", "Inset": "{semantic.space.inset}", "LooseInset": "{semantic.space.section}" },
   "Toolbar": { "Spacing": "{primitive.space.4}", "Background": "{semantic.color.surface.muted}" },
   "StatusBar": { "Background": "{semantic.color.surface.muted}" },
   "MenuBar": { "Background": "{semantic.color.surface.default}", "Color": "{semantic.color.text.primary}", "FontFamily": "{primitive.fontFamily.sans}", "FontSize": "{primitive.fontSize.14}" },
@@ -97,7 +111,7 @@
   "Line": { "Color": "{semantic.color.text.primary}", "Length": "100", "Thickness": "1", "LineStyle": "Solid" },
   "Divider": { "Color": "{semantic.color.border.divider}" },
   "ProgressBar": { "Background": "{semantic.color.border.divider}", "Color": "{semantic.color.action.primary}" },
-  "Border": { "Color": "{semantic.color.border.subtle}", "Thickness": "1", "Padding": "0" },
+  "Border": { "Color": "{semantic.color.border.subtle}", "Thickness": "1", "Padding": "0", "TightInset": "{semantic.space.gap}", "Inset": "{semantic.space.inset}", "LooseInset": "{semantic.space.section}" },
   "ToolWindow": { "Background": "{semantic.color.surface.default}", "BorderBrush": "{semantic.color.border.subtle}", "BorderThickness": "1", "Padding": "8" },
   "FloatingPanel": { "Background": "{semantic.color.surface.default}", "BorderBrush": "{semantic.color.border.subtle}", "BorderThickness": "1", "Padding": "8" }
 }

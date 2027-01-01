@@ -3,6 +3,8 @@
 import { dotnet } from './_framework/dotnet.js';
 import { recordKeeper } from './records.js';
 import { files } from './files.js';
+import { keys } from './keys.js';
+import { household } from './household.js';
 
 // Avalonia.Browser 11.2 reads a screen's real pixel size from devicePixelContentBoxSize, which Chrome and Edge give
 // (Safari doesn't), then sizes its drawing surface wrongly: on a screen with more than one pixel per point (most
@@ -17,6 +19,13 @@ const started = performance.now();
 // A browser that keeps no offline copy (some built-in or private browsers refuse) still runs the app; it just needs
 // the network each time.
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('service-worker.js').catch(e => console.info('No offline copy:', e.message));
+// The page opens from its offline copy, so a newer version published since is fetched in the background and used
+// from the next open. Say so, or the person sees the old version and can't tell why.
+if (navigator.serviceWorker?.controller) navigator.serviceWorker.addEventListener('controllerchange', () => {
+  status('A newer version has been downloaded. Close the app and open it again to use it.');
+  document.getElementById('status-text').classList.remove('quiet');
+  clearTimeout(window.quieten);
+});
 // Asks the browser not to clear this page's records when the device runs short of space or the page goes unused
 // for a while (Safari otherwise may after seven days). A browser may say no; the records then stay as before.
 navigator.storage?.persist?.().catch(() => {});
@@ -35,10 +44,14 @@ const show = html => {
 
 const bundle = await (await fetch('app/bundle.json')).json();
 const records = recordKeeper(bundle, status);
+const shared = await household(bundle, status);
+// After each Save the records are kept, and a household member's change is handed over shortly after.
+const saveRecords = (k, json) => { records.saveRecords(k, json); shared.changed(); };
 
 const runtime = await dotnet.create();
-runtime.setModuleImports('main.js', { show, loadRecords: records.loadRecords, saveRecords: records.saveRecords });
+runtime.setModuleImports('main.js', { show, loadRecords: records.loadRecords, saveRecords });
 runtime.setModuleImports('files.js', files);
+runtime.setModuleImports('keys.js', keys);
 const exports = (await runtime.getAssemblyExports(runtime.getConfig().mainAssemblyName)).EIAIO.WebHost;
 const host = exports.WebHost;
 
@@ -66,6 +79,9 @@ if (missing) console.warn(missing);
 
 await records.open();
 records.wire();
+await shared.open(exports);
+shared.wire();
+const where = () => shared.where() ?? records.where();
 
 // The desktop look draws the same screen the desktop app shows; the light look is plain HTML, quicker on a phone.
 // The app's publisher picks one; ?look=light or ?look=desktop in the address overrides it.
@@ -74,6 +90,7 @@ document.body.classList.add(`look-${look}`);
 const problem = look === 'light' ? host.Start(bundle.app) : await host.StartWithDesktopLook(bundle.app, 'app');
 if (problem) status(`${bundle.title} could not start: ${problem}`);
 else {
-  status(`${bundle.title} · ready in ${Math.round(performance.now() - started)} ms · records ${records.where()}`);
-  setTimeout(() => document.getElementById('status-text').classList.add('quiet'), 3000);
+  status(`${bundle.title} · ready in ${Math.round(performance.now() - started)} ms · records ${where()}`);
+  shared.follow();
+  window.quieten = setTimeout(() => document.getElementById('status-text').classList.add('quiet'), 3000);
 }

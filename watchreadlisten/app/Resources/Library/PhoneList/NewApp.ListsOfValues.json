@@ -1,0 +1,26 @@
+{
+  "format": "EIAIO Lists of Values",
+  "lists": [
+    {
+      "name": "Status",
+      "help": "How far along an item is.",
+      "values": [
+        {
+          "code": "ToDo",
+          "label": "To do",
+          "order": 1
+        },
+        {
+          "code": "Doing",
+          "label": "Doing",
+          "order": 2
+        },
+        {
+          "code": "Done",
+          "label": "Done",
+          "order": 3
+        }
+      ]
+    }
+  ]
+}

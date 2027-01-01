@@ -22,6 +22,8 @@ async function removeOldCopies() {
 }
 
 self.addEventListener('fetch', event => {
+  // Only the app's own files are kept; anything sent elsewhere (a household's records) goes straight to the network.
+  if (event.request.method !== 'GET' || new URL(event.request.url).origin !== location.origin) return;
   event.respondWith(caches.match(event.request, { ignoreSearch: true }).then(found => found || fetch(event.request)));
 });
-// eiaio-207c5d1ba647b383
+// eiaio-9023ab569fdd0a87

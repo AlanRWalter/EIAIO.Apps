@@ -1,0 +1,6 @@
+{
+  "title": "Account sign-in",
+  "description": "A person signs in to a web service, such as Google, with their own account, sees how it stands, and signs out. Lists that read the service then use the sign-in by name, like a key.",
+  "kind": "Fragment",
+  "order": 2
+}

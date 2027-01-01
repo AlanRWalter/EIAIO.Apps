@@ -1,6 +1,6 @@
 {
   "title": "Data Manager",
-  "description": "A tab for each kind of record, each with a Manager to find, add, change and delete them. Starts with Items and Categories and sample records you can rename or replace on the Model tab.",
+  "description": "A section for each kind of record, each with a Manager to find, add, change and delete them, and a filter bar above its list. Starts with Items and Categories and a few starter records, kept in the app's own store; change them in Studio's World Model.",
   "kind": "App",
   "order": 5
 }

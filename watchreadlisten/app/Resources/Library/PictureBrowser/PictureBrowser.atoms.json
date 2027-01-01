@@ -1,0 +1,280 @@
+{"d": "AppConfig", "t": "Document", "at": 0}
+{"s": "AppConfig", "n": "$schema", "v": "https://eiaio.dev/schema/v5.1_ApplicationConfig.schema.json"}
+{"s": "AppConfig", "n": "application.name", "v": "NewApp"}
+{"s": "AppConfig", "n": "application.appId", "v": "dev.eiaio.newapp"}
+{"s": "AppConfig", "n": "application.version", "v": "0.1.0"}
+{"s": "AppConfig", "n": "application.description", "v": "Pictures in a folder as a grid of thumbnails: narrow them with a filter bar, tick the ones you want, and open one to see it large. Starts on a folder of sample pictures; choose any other folder."}
+{"d": 1, "t": "Assembly", "in": "AppConfig", "at": 0}
+{"s": 1, "n": "name", "v": "NewApp"}
+{"s": 1, "n": "path", "v": "NewApp.assembly.json"}
+{"s": "AppConfig", "n": "startup.behavior", "v": "Init"}
+{"s": "AppConfig", "n": "startup.function", "v": "RenderMainWindow"}
+{"s": "AppConfig", "n": "routing.initialScreen", "v": "MainWindow"}
+{"s": "AppConfig", "n": "capabilities.actions", "v": ["updateState"]}
+{"d": "NewApp", "t": "Document", "at": 1}
+{"s": "NewApp", "n": "$schema", "v": "https://eiaio.dev/schema/v5.1_Assembly.schema.json"}
+{"s": "NewApp", "n": "assembly.name", "v": "NewApp"}
+{"s": "NewApp", "n": "assembly.version", "v": "0.1.0"}
+{"s": "NewApp", "n": "assembly.description", "v": "Pictures in a folder as a grid of thumbnails: narrow them with a filter bar, tick the ones you want, and open one to see it large. Starts on a folder of sample pictures; choose any other folder."}
+{"d": 2, "t": "Entity", "in": "NewApp", "at": 0}
+{"s": 2, "n": "@in", "v": "worldModel.entities"}
+{"s": 2, "n": "name", "v": "Picture"}
+{"d": 3, "t": "Field", "in": 2, "at": 0}
+{"s": 3, "n": "name", "v": "Path"}
+{"s": 3, "n": "type", "v": "string"}
+{"s": 3, "n": "isKey", "v": true}
+{"d": 4, "t": "Field", "in": 2, "at": 1}
+{"s": 4, "n": "name", "v": "Name"}
+{"s": 4, "n": "type", "v": "string"}
+{"s": 4, "n": "searchable", "v": true}
+{"d": 5, "t": "Field", "in": 2, "at": 2}
+{"s": 5, "n": "name", "v": "FileName"}
+{"s": 5, "n": "type", "v": "string"}
+{"d": 6, "t": "Field", "in": 2, "at": 3}
+{"s": 6, "n": "name", "v": "Extension"}
+{"s": 6, "n": "type", "v": "string"}
+{"d": 7, "t": "Field", "in": 2, "at": 4}
+{"s": 7, "n": "name", "v": "Size"}
+{"s": 7, "n": "type", "v": "int"}
+{"d": 8, "t": "Field", "in": 2, "at": 5}
+{"s": 8, "n": "name", "v": "Modified"}
+{"s": 8, "n": "type", "v": "string"}
+{"d": 9, "t": "Entity", "in": "NewApp", "at": 1}
+{"s": 9, "n": "@in", "v": "worldModel.entities"}
+{"s": 9, "n": "name", "v": "GuidePage"}
+{"d": 10, "t": "Field", "in": 9, "at": 0}
+{"s": 10, "n": "name", "v": "Page"}
+{"s": 10, "n": "type", "v": "string"}
+{"s": 10, "n": "isKey", "v": true}
+{"d": 11, "t": "Field", "in": 9, "at": 1}
+{"s": 11, "n": "name", "v": "Title"}
+{"s": 11, "n": "type", "v": "string"}
+{"d": 12, "t": "Field", "in": 9, "at": 2}
+{"s": 12, "n": "name", "v": "Text"}
+{"s": 12, "n": "type", "v": "string"}
+{"d": 13, "t": "Field", "in": 9, "at": 3}
+{"s": 13, "n": "name", "v": "About"}
+{"s": 13, "n": "type", "v": "string"}
+{"d": 14, "t": "Field", "in": 9, "at": 4}
+{"s": 14, "n": "name", "v": "Position"}
+{"s": 14, "n": "type", "v": "int"}
+{"d": 15, "t": "Behaviour", "in": "NewApp", "at": 2}
+{"s": 15, "n": "name", "v": "Init"}
+{"s": 15, "n": "description", "v": "Opens the guide at its first page."}
+{"s": 15, "n": "type", "v": "Behavior"}
+{"d": 16, "t": "SetVariable", "in": 15, "at": 0}
+{"s": 16, "n": "target", "v": "GuidePageShown"}
+{"s": 16, "n": "valueExpression", "v": "Item(Pluck(Guide, 'Page'), 1)"}
+{"d": 17, "t": "Behaviour", "in": "NewApp", "at": 3}
+{"s": 17, "n": "name", "v": "OpenPicture"}
+{"s": 17, "n": "description", "v": "Opens the picture picked in the grid on its own page."}
+{"s": 17, "n": "type", "v": "Behavior"}
+{"d": 18, "t": "Input", "in": 17, "at": 0}
+{"s": 18, "n": "name", "v": "key"}
+{"s": 18, "n": "type", "v": "Text"}
+{"d": 19, "t": "SetVariable", "in": 17, "at": 1}
+{"s": 19, "n": "@in", "v": "actions"}
+{"s": 19, "n": "target", "v": "ShowsPicture"}
+{"s": 19, "n": "valueExpression", "v": "!IsEmpty(key)"}
+{"d": 20, "t": "Behaviour", "in": "NewApp", "at": 4}
+{"s": 20, "n": "name", "v": "ChooseAFolder"}
+{"s": 20, "n": "description", "v": "Asks for the folder of pictures to show."}
+{"s": 20, "n": "type", "v": "Behavior"}
+{"d": 21, "t": "ChooseFolder", "in": 20, "at": 0}
+{"s": 21, "n": "valueExpression", "v": "'Choose a folder of pictures'"}
+{"s": 21, "n": "storeResultIn", "v": "PictureFolder"}
+{"d": 22, "t": "Argument", "in": 21, "at": 0}
+{"s": 22, "n": "input", "v": "Folder"}
+{"s": 22, "n": "valueExpression", "v": "{PictureFolder}"}
+{"d": 23, "t": "Behaviour", "in": "NewApp", "at": 5}
+{"s": 23, "n": "name", "v": "PickGuidePage"}
+{"s": 23, "n": "description", "v": "Turns the guide to the page picked by its title."}
+{"s": 23, "n": "type", "v": "Behavior"}
+{"d": 24, "t": "Input", "in": 23, "at": 0}
+{"s": 24, "n": "name", "v": "value"}
+{"s": 24, "n": "type", "v": "Text"}
+{"d": 25, "t": "SetVariable", "in": 23, "at": 1}
+{"s": 25, "n": "@in", "v": "actions"}
+{"s": 25, "n": "target", "v": "GuidePageShown"}
+{"s": 25, "n": "valueExpression", "v": "Field(First(Filter(Guide, 'Title', value)), 'Page')"}
+{"d": 26, "t": "Function", "in": "NewApp", "at": 6}
+{"s": 26, "n": "name", "v": "RenderMainWindow"}
+{"s": 26, "n": "type", "v": "UIStateFunction"}
+{"d": 27, "t": "DeclarativeUI", "in": 26, "at": 0}
+{"s": 27, "n": "@as", "v": "implementation"}
+{"s": 27, "n": "uiRoot", "v": "MainWindow"}
+{"d": 28, "t": "Window", "in": "NewApp", "at": 7}
+{"s": 28, "n": "@in", "v": "uiModel.windows"}
+{"s": 28, "n": "name", "v": "MainWindow"}
+{"s": 28, "n": "title", "v": "NewApp"}
+{"d": 29, "t": "DockPanel", "in": 28, "at": 0}
+{"s": 29, "n": "@as", "v": "content"}
+{"s": 29, "n": "name", "v": "MainPanel"}
+{"d": 30, "t": "TextBlock", "in": 29, "at": 0}
+{"s": 30, "n": "name", "v": "AppTitle"}
+{"s": 30, "n": "text", "v": "NewApp"}
+{"s": 30, "n": "dock", "v": "Top"}
+{"s": 30, "n": "role", "v": "Title"}
+{"d": 31, "t": "AppShell", "in": 29, "at": 1}
+{"s": 31, "n": "name", "v": "Sections"}
+{"s": 31, "n": "dock", "v": "Fill"}
+{"s": 31, "n": "chosen", "v": "{Section}"}
+{"d": 32, "t": "StackPanel", "in": 31, "at": 0}
+{"s": 32, "n": "name", "v": "PicturesTab"}
+{"s": 32, "n": "header", "v": "Pictures"}
+{"s": 32, "n": "spaced", "v": "Loose"}
+{"s": 32, "n": "inset", "v": "Normal"}
+{"s": 32, "n": "icon", "v": "/resources/Assets/Icons/sections/pictures.svg"}
+{"d": 33, "t": "Pages", "in": 32, "at": 0}
+{"s": 33, "n": "name", "v": "PicturePages"}
+{"s": 33, "n": "recordOpen", "v": "{ShowsPicture}"}
+{"d": 34, "t": "StackPanel", "in": 33, "at": 0}
+{"s": 34, "n": "name", "v": "GridPanel"}
+{"s": 34, "n": "spaced", "v": "Loose"}
+{"d": 35, "t": "StackPanel", "in": 34, "at": 0}
+{"s": 35, "n": "name", "v": "FolderRow"}
+{"s": 35, "n": "spaced", "v": "Tight"}
+{"d": 36, "t": "TextBlock", "in": 35, "at": 0}
+{"s": 36, "n": "name", "v": "FolderText"}
+{"s": 36, "n": "text", "v": "{PictureFolder}"}
+{"s": 36, "n": "role", "v": "Note"}
+{"d": 37, "t": "Button", "in": 35, "at": 1}
+{"s": 37, "n": "name", "v": "ChooseFolderButton"}
+{"s": 37, "n": "widthIs", "v": "Natural"}
+{"s": 37, "n": "text", "v": "Choose a folder…"}
+{"s": 37, "n": "command", "v": "ChooseFolderButtonPressed"}
+{"s": 37, "n": "tooltip", "v": "Show the pictures in another folder"}
+{"d": 38, "t": "Criteria", "in": 34, "at": 1}
+{"s": 38, "n": "name", "v": "PictureFilters"}
+{"s": 38, "n": "orientation", "v": "Horizontal"}
+{"s": 38, "n": "triggerMode", "v": "Live"}
+{"s": 38, "n": "showsClear", "v": true}
+{"s": 38, "n": "showsCount", "v": true}
+{"s": 38, "n": "announces.Changed", "v": "PictureFiltersChanged"}
+{"d": 39, "t": "Filter", "in": 38, "at": 0}
+{"s": 39, "n": "kind", "v": "Filter"}
+{"s": 39, "n": "name", "v": "NameFilter"}
+{"s": 39, "n": "field", "v": "Name"}
+{"s": 39, "n": "label", "v": "Name"}
+{"s": 39, "n": "tooltip", "v": "Part of the picture's name"}
+{"d": 40, "t": "Filter", "in": 38, "at": 1}
+{"s": 40, "n": "kind", "v": "Filter"}
+{"s": 40, "n": "name", "v": "TickedFilter"}
+{"s": 40, "n": "field", "v": "Ticked"}
+{"s": 40, "n": "label", "v": "Ticked only"}
+{"s": 40, "n": "toggle", "v": true}
+{"s": 40, "n": "keeps", "v": "Position(Ticked('ShownPictures'), Picture.Path) > 0"}
+{"s": 40, "n": "tooltip", "v": "Show only the ticked pictures"}
+{"d": 41, "t": "Collection", "in": 34, "at": 2}
+{"s": 41, "n": "name", "v": "ShownPictures"}
+{"s": 41, "n": "entity", "v": "Picture"}
+{"s": 41, "n": "producer", "v": "Filter"}
+{"s": 41, "n": "sourceCollection", "v": "FolderPictures"}
+{"s": 41, "n": "criteria", "v": "PictureFilters"}
+{"s": 41, "n": "showRecords", "v": true}
+{"s": 41, "n": "selectionSurface", "v": "Grid"}
+{"s": 41, "n": "thumbnailField", "v": "Path"}
+{"s": 41, "n": "labelField", "v": "Name"}
+{"s": 41, "n": "fields", "v": ["Name"]}
+{"s": 41, "n": "showsTicks", "v": true}
+{"s": 41, "n": "chosenIn", "v": "ChosenPath"}
+{"s": 41, "n": "announces.Selected", "v": "PicturePicked"}
+{"s": 41, "n": "listens.Requery", "v": "PictureFiltersChanged"}
+{"d": 42, "t": "StackPanel", "in": 33, "at": 1}
+{"s": 42, "n": "name", "v": "PicturePanel"}
+{"s": 42, "n": "spaced", "v": "Loose"}
+{"d": 43, "t": "TextBlock", "in": 42, "at": 0}
+{"s": 43, "n": "name", "v": "PictureName"}
+{"s": 43, "n": "text", "v": "{ChosenName}"}
+{"s": 43, "n": "role", "v": "Heading"}
+{"d": 44, "t": "Image", "in": 42, "at": 1}
+{"s": 44, "n": "name", "v": "PictureView"}
+{"s": 44, "n": "source", "v": "{ChosenPath}"}
+{"s": 44, "n": "altText", "v": "{ChosenName}"}
+{"s": 44, "n": "widthIs", "v": "Fill"}
+{"d": 45, "t": "TextBlock", "in": 42, "at": 2}
+{"s": 45, "n": "name", "v": "PictureDetails"}
+{"s": 45, "n": "text", "v": "{ChosenDetails}"}
+{"s": 45, "n": "role", "v": "Note"}
+{"d": 46, "t": "StackPanel", "in": 31, "at": 1}
+{"s": 46, "n": "name", "v": "GuideTab"}
+{"s": 46, "n": "header", "v": "Guide"}
+{"s": 46, "n": "inset", "v": "Normal"}
+{"s": 46, "n": "icon", "v": "/resources/Assets/Icons/sections/guide.svg"}
+{"d": 47, "t": "Collection", "in": 46, "at": 0}
+{"s": 47, "n": "name", "v": "Guide"}
+{"s": 47, "n": "entity", "v": "GuidePage"}
+{"s": 47, "n": "producer", "v": "Imported"}
+{"s": 47, "n": "adapter", "v": "GuidePages"}
+{"s": 47, "n": "adapterSettings.Folder", "v": "apps/NewApp/Guide"}
+{"s": 47, "n": "fields", "v": ["Title"]}
+{"s": 47, "n": "chosenIn", "v": "GuidePageShown"}
+{"d": 48, "t": "ComboBox", "in": 46, "at": 1}
+{"s": 48, "n": "name", "v": "GuidePageBox"}
+{"s": 48, "n": "itemsCollection", "v": "Guide"}
+{"s": 48, "n": "text", "v": "{GuidePageTitle}"}
+{"s": 48, "n": "event", "v": "GuidePagePicked"}
+{"s": 48, "n": "widthIs", "v": "Fill"}
+{"d": 49, "t": "Markdown", "in": 46, "at": 2}
+{"s": 49, "n": "name", "v": "GuidePageView"}
+{"s": 49, "n": "text", "v": "{GuidePageText}"}
+{"s": 49, "n": "startsGroup", "v": true}
+{"s": 49, "n": "widthIs", "v": "Fill"}
+{"s": 49, "n": "editsTarget", "v": "GuidePageShown"}
+{"d": 50, "t": "Collection", "in": 29, "at": 2}
+{"s": 50, "n": "name", "v": "FolderPictures"}
+{"s": 50, "n": "entity", "v": "Picture"}
+{"s": 50, "n": "producer", "v": "Imported"}
+{"s": 50, "n": "adapter", "v": "Folder"}
+{"s": 50, "n": "adapterSettings.Folder", "v": "{PictureFolder}"}
+{"s": 50, "n": "adapterSettings.Pattern", "v": "*.jpg;*.jpeg;*.png;*.webp;*.bmp;*.gif;*.JPG;*.JPEG;*.PNG"}
+{"s": 50, "n": "adapterSettings.SortBy", "v": "Name"}
+{"d": 51, "t": "Command", "in": "NewApp", "at": 8}
+{"s": 51, "n": "name", "v": "PicturePicked"}
+{"s": 51, "n": "behavior", "v": "OpenPicture"}
+{"d": 52, "t": "Command", "in": "NewApp", "at": 9}
+{"s": 52, "n": "name", "v": "ChooseFolderButtonPressed"}
+{"s": 52, "n": "behavior", "v": "ChooseAFolder"}
+{"d": 53, "t": "Command", "in": "NewApp", "at": 10}
+{"s": 53, "n": "name", "v": "GuidePagePicked"}
+{"s": 53, "n": "behavior", "v": "PickGuidePage"}
+{"d": 54, "t": "Variable", "in": "NewApp", "at": 11}
+{"s": 54, "n": "name", "v": "Section"}
+{"s": 54, "n": "type", "v": "int"}
+{"s": 54, "n": "default", "v": 0}
+{"d": 55, "t": "Variable", "in": "NewApp", "at": 12}
+{"s": 55, "n": "name", "v": "PictureFolder"}
+{"s": 55, "n": "type", "v": "string"}
+{"s": 55, "n": "default", "v": "apps/NewApp/Pictures"}
+{"d": 56, "t": "Variable", "in": "NewApp", "at": 13}
+{"s": 56, "n": "name", "v": "ShowsPicture"}
+{"s": 56, "n": "type", "v": "boolean"}
+{"s": 56, "n": "default", "v": false}
+{"d": 57, "t": "Variable", "in": "NewApp", "at": 14}
+{"s": 57, "n": "name", "v": "ChosenPath"}
+{"s": 57, "n": "type", "v": "string"}
+{"s": 57, "n": "default", "v": ""}
+{"d": 58, "t": "Variable", "in": "NewApp", "at": 15}
+{"s": 58, "n": "name", "v": "ChosenName"}
+{"s": 58, "n": "type", "v": "string"}
+{"s": 58, "n": "default", "v": ""}
+{"s": 58, "n": "derived", "v": "Field(First(Filter(FolderPictures, 'Path', ChosenPath)), 'Name')"}
+{"d": 59, "t": "Variable", "in": "NewApp", "at": 16}
+{"s": 59, "n": "name", "v": "ChosenDetails"}
+{"s": 59, "n": "type", "v": "string"}
+{"s": 59, "n": "default", "v": ""}
+{"s": 59, "n": "derived", "v": "Join(Field(First(Filter(FolderPictures, 'Path', ChosenPath)), 'FileName'), ', changed ', Field(First(Filter(FolderPictures, 'Path', ChosenPath)), 'Modified'))"}
+{"d": 60, "t": "Variable", "in": "NewApp", "at": 17}
+{"s": 60, "n": "name", "v": "GuidePageShown"}
+{"s": 60, "n": "type", "v": "string"}
+{"s": 60, "n": "default", "v": ""}
+{"d": 61, "t": "Variable", "in": "NewApp", "at": 18}
+{"s": 61, "n": "name", "v": "GuidePageTitle"}
+{"s": 61, "n": "type", "v": "string"}
+{"s": 61, "n": "default", "v": ""}
+{"s": 61, "n": "derived", "v": "Field(First(Filter(Guide, 'Page', GuidePageShown)), 'Title')"}
+{"d": 62, "t": "Variable", "in": "NewApp", "at": 19}
+{"s": 62, "n": "name", "v": "GuidePageText"}
+{"s": 62, "n": "type", "v": "string"}
+{"s": 62, "n": "default", "v": ""}
+{"s": 62, "n": "derived", "v": "Field(First(Filter(Guide, 'Page', GuidePageShown)), 'Text')"}
